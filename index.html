@@ -72,6 +72,11 @@ button.big{background:var(--red);color:#fff;font-size:30px;padding:16px 34px;tex
 .touch #prompt{bottom:calc(276px + var(--b))}.touch #buffs{top:calc(150px + var(--t))}
 @media(max-height:480px){.touch #prompt{bottom:calc(14px + var(--b));max-width:46vw}.touch .round-btn{bottom:calc(178px + var(--b));width:60px;height:60px}.touch #btn-swap{right:86px}.touch #hud-tl{left:max(16px,env(safe-area-inset-left))}.touch #zone-move,.touch #zone-aim{top:30%}#round-card{top:18%}.touch #hud-br{top:calc(64px + var(--t))}}
 
+/* controller */
+#pad-note{position:fixed;left:50%;top:calc(14px + var(--t));transform:translate(-50%,-90px);transition:transform .25s;z-index:9;background:var(--ink);color:var(--gold);font-size:19px;padding:7px 18px;border-radius:10px;width:max-content;max-width:90vw;text-align:center;pointer-events:none}#pad-note.on{transform:translate(-50%,0)}
+.pad #touch{display:none!important}.pad{cursor:none}.pad .screen :focus{outline:5px solid #fff;outline-offset:3px;box-shadow:0 0 0 12px var(--red)}.pad .card :focus{outline-color:var(--red);box-shadow:0 5px 0 var(--ink)}
+.touch.pad #prompt{bottom:calc(34px + var(--b));max-width:min(560px,calc(100vw - 24px))}.touch.pad #prompt:not(.blocked) kbd{display:block}
+
 /* screens */
 .maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.maps button{display:grid;gap:4px;padding:10px 10px 14px;background:#fff;text-align:center}.maps button:hover{background:#ffeeb8}.maps canvas{width:100%;border:3px solid var(--ink);border-radius:9px;display:block}.maps b{font-size:28px;font-weight:400;color:var(--red);margin-top:6px}.maps span{font:19px/1.2 var(--hand)}.maps i{font:normal 17px var(--hand);color:var(--plum)}
 .screen{position:fixed;inset:0;display:none;z-index:5;overflow:auto;touch-action:pan-y;padding:calc(18px + var(--t)) 16px calc(18px + var(--b))}.screen.on{display:flex;flex-direction:column;align-items:center}
@@ -114,6 +119,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <button class="round-btn" id="btn-reload" data-act="reload">Reload</button>
   <button class="round-btn" id="btn-swap" data-act="next">Swap</button>
 </div>
+<div id="pad-note" role="status"></div>
 <button id="prompt"><kbd>E</kbd><span id="prompt-label"></span><b id="prompt-price"></b></button>
 
 <section class="screen" id="menu">
@@ -134,7 +140,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <h2>How to play</h2>
   <p>Survive each round. Hits and kills earn tickets. Spend them on guns, ammo, health, perks and new areas, or try the Lucky Dip box for a surprise. Aim for the head. Every tenth round, a statue wakes up. In Soggy Bottom, water slows you down, so don't stand in it.</p>
   <div class="cols"><div><h3>Computer</h3><dl><dt>WASD</dt><dd>Move</dd><dt>Mouse</dt><dd>Aim, click to shoot</dd><dt>Shift</dt><dd>Sprint</dd><dt>R</dt><dd>Reload</dd><dt>E</dt><dd>Buy or open</dd><dt>Q, 1–5, wheel</dt><dd>Swap weapon</dd><dt>Esc</dt><dd>Pause</dd></dl></div>
-  <div><h3>Phone</h3><dl><dt>Left thumb</dt><dd>Move, push all the way to sprint</dd><dt>Right thumb</dt><dd>Aim and shoot</dd><dt>Reload, Swap</dt><dd>Buttons on the right</dd><dt>Yellow sign</dt><dd>Tap to buy or open</dd></dl><p class="tip">Your flame is your health. When it burns low, find a pink heart machine.</p></div></div>
+  <div><h3>Phone</h3><dl><dt>Left thumb</dt><dd>Move, push all the way to sprint</dd><dt>Right thumb</dt><dd>Aim and shoot</dd><dt>Reload, Swap</dt><dd>Buttons on the right</dd><dt>Yellow sign</dt><dd>Tap to buy or open</dd></dl></div><div><h3>Controller</h3><dl><dt>Left stick</dt><dd>Move</dd><dt>Right stick</dt><dd>Aim</dd><dt>Right trigger</dt><dd>Shoot</dd><dt>Left trigger</dt><dd>Sprint</dd><dt>A or ✕</dt><dd>Buy or open</dd><dt>X or □</dt><dd>Reload</dd><dt>Y, bumpers</dt><dd>Swap weapon</dd><dt>Start</dt><dd>Pause</dd></dl><p class="tip">Pair it in your Bluetooth settings, then press any button here.</p></div></div>
+  <p class="tip">Your flame is your health. When it burns low, find a pink heart machine.</p>
   <button id="b-how-back">Back</button></div></section>
 
 <section class="screen panel" id="get"><div class="card small"><h2>Take it home</h2>
@@ -154,6 +161,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <label>Screen scale<input id="s5" type="range" min=".7" max="1.4" step=".05" data-set="zoom"><output></output></label>
   <label>Sharpness<input id="s6" type="range" min=".5" max="1" step=".1" data-set="resolution"><output></output></label>
   <label>Screen shake<input id="s7" type="range" min="0" max="1.5" step=".1" data-set="shake"><output></output></label>
+  <label class="check">Controller vibration<input id="s9" type="checkbox" data-set="rumble"></label>
   <label class="check">Blood<input id="s8" type="checkbox" data-set="blood"></label>
   <div class="row"><button id="b-set-back">Done</button><button id="b-reset" class="plain">Reset</button></div></div></section>
 
@@ -282,7 +290,7 @@ window.G = window.G || {};
   const KEY = 'grinwood.settings', BEST = 'grinwood.best';
   const read = (k, d) => { try { return Object.assign({}, d, JSON.parse(localStorage.getItem(k) || '{}')); } catch { return { ...d }; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
-  const defaults = { master: 0.8, music: 0.55, sfx: 0.85, sensitivity: 1, zoom: 1, resolution: 1, shake: 1, blood: 1 };
+  const defaults = { master: 0.8, music: 0.55, sfx: 0.85, sensitivity: 1, zoom: 1, resolution: 1, shake: 1, blood: 1, rumble: 1 };
   G.Settings = {
     defaults, data: read(KEY, defaults), bests: Object.assign({ grinwood: read(BEST, { round: 0, kills: 0, points: 0 }) }, read('grinwood.bests', {})), listeners: [],
     get(k) { return this.data[k]; },
@@ -397,14 +405,14 @@ window.G = window.G || {};
       if (x || y) { const l = Math.hypot(x, y); return { x: x / l, y: y / l }; }
       return { x: this.move.x, y: this.move.y };
     },
-    sprinting() { return this.keys.has('ShiftLeft') || this.keys.has('ShiftRight') || this.move.mag > 0.93; },
-    firing() { return this.touch ? this.aim.mag > 0.35 : this.mouse.down; },
+    sprinting() { if (this.pad) return this.padSprint; return this.keys.has('ShiftLeft') || this.keys.has('ShiftRight') || this.move.mag > 0.93; },
+    firing() { if (this.pad) return this.padFire; return this.touch ? this.aim.mag > 0.35 : this.mouse.down; },
 
     init(canvas) {
       const map = { KeyR: 'reload', KeyE: 'interact', KeyQ: 'next', Escape: 'pause', KeyP: 'pause', Digit1: 'w0', Digit2: 'w1', Digit3: 'w2', Digit4: 'w3', Digit5: 'w4' };
       addEventListener('keydown', e => {
         if (/^(Arrow|Space|Tab)/.test(e.code) && G.game?.state === 'playing') e.preventDefault();
-        if (e.repeat) return;
+        if (e.repeat) return; if (this.pad && performance.now() - this.padAt < 600) return;       // some phones send controller buttons as keys too
         if (e.code.startsWith('Key') || e.code.startsWith('Arrow')) this.setTouch(false);
         this.keys.add(e.code); if (map[e.code]) this.pressed.add(map[e.code]);
       });
@@ -450,6 +458,71 @@ window.G = window.G || {};
       In.sticks[name] = { up };
     }
   };
+})();
+</script>
+<script>/* js/gamepad.js */
+/* Game controllers, by Bluetooth or cable. Read once per frame into the same fields the keyboard and thumbs use, and also drives the menus.
+   Standard layout: 0 bottom, 1 right, 2 left, 3 top, 4/5 bumpers, 6/7 triggers, 8 back, 9 start, 10/11 stick clicks, 12-15 d-pad. */
+window.G = window.G || {};
+(() => {
+  const In = G.Input, $ = id => document.getElementById(id), BACK = { how: 'b-how-back', get: 'b-get-back', settings: 'b-set-back', maps: 'b-maps-back', pause: 'b-resume', over: 'b-menu' };
+  const PLAY = { 0: 'interact', 2: 'reload', 3: 'next', 5: 'next', 4: 'prev', 15: 'next', 14: 'prev', 9: 'pause', 8: 'pause' };
+  Object.assign(In, {
+    pad: false, padFire: false, padSprint: false, was: {}, active: -1, padAt: 0, navT: 0, navDir: '', keepOn: false, lock: null,
+    setPad(on, gp) {
+      if (gp) { const s = gp.id.toLowerCase(), k = /054c|dualshock|dualsense|playstation|^wireless controller/.test(s) ? '✕' : /057e|nintendo|joy-con|^pro controller/.test(s) ? 'B' : 'A'; if (k !== this.face) { this.face = k; if (this.pad) document.querySelector('#prompt kbd').textContent = k; } }
+      if (this.pad === on) return; this.pad = on; this.padFire = this.padSprint = false; this.move.x = this.move.y = this.move.mag = this.aim.mag = 0; document.body.classList.toggle('pad', on); document.querySelector('#prompt kbd').textContent = on ? this.face : 'E';
+      if (on) { this.releaseSticks(); this.mouse.down = false; this.note('Controller ready'); if (G.game.state !== 'playing') this.focusFirst(); }
+    },
+    note(s, ms = 2600) { const e = $('pad-note'); e.textContent = s; e.classList.add('on'); clearTimeout(this.noteT); this.noteT = setTimeout(() => e.classList.remove('on'), ms); },
+    rumble(power, ms) { if (!this.pad || !G.Settings.get('rumble')) return; try { this.gp?.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: Math.min(1, power), weakMagnitude: Math.min(1, power * 0.8) })?.catch?.(() => { }); } catch { /* no motors */ } },
+    // right stick and triggers sit on different axes when the browser does not know the controller
+    read(gp) {
+      const A = gp.axes, B = gp.buttons, on = i => !!B[i] && (B[i].pressed || B[i].value > 0.4); let rx = A[2] || 0, ry = A[3] || 0, lt = on(6), rt = on(7), dx = on(15) - on(14), dy = on(13) - on(12);
+      if (gp.mapping !== 'standard' && A.length >= 6) { const seen = this.rest = this.rest || {}; for (let i = 2; i < 6; i++) if (A[i] < -0.95) seen[i] = (seen[i] || 0) + 1; const r = i => (seen[i] || 0) > 20; if (r(2) && r(5)) { rx = A[3]; ry = A[4]; lt = lt || A[2] > 0; rt = rt || A[5] > 0; } else if (r(3) && r(4)) { rx = A[2]; ry = A[5]; lt = lt || A[3] > 0; rt = rt || A[4] > 0; } if (A.length >= 8) { dx = dx || Math.round(A[6]); dy = dy || Math.round(A[7]); } }
+      return { lx: A[0] || 0, ly: A[1] || 0, rx, ry, lt, rt, dx, dy, on };
+    },
+    poll(dt) {
+      let list = []; try { list = [...(navigator.getGamepads?.() || [])].filter(g => g && g.connected && g.axes.length >= 2 && g.buttons.length >= 4); } catch { return; }       // blocked inside some embedded pages
+      const g = G.game, playing = g.state === 'playing';
+      if (!list.length) { if (this.pad) { this.setPad(false); this.gp = null; this.note('Controller disconnected', 3500); if (playing) g.pause(); } this.wake(false); return; }
+      for (const q of list) if (q.index !== this.active && (this.active < 0 || !list.some(x => x.index === this.active) || q.buttons.some(b => b.pressed))) { this.active = q.index; this.rest = null; this.was = {}; q.buttons.forEach((b, i) => { this.was[i] = this.was[i] || false; }); break; }
+      const gp = this.gp = list.find(q => q.index === this.active) || list[0], s = this.read(gp), now = performance.now(), hit = {}; let any = false;
+      gp.buttons.forEach((b, i) => { const d = s.on(i); if (d && !this.was[i]) { hit[i] = true; any = true; } this.was[i] = d; });
+      if (any || Math.hypot(s.lx, s.ly) > 0.5 || (this.pad && (Math.hypot(s.rx, s.ry) > 0.3 || s.rt))) { this.padAt = now; if (!this.pad) { this.setPad(true, gp); if (!playing) for (const k in hit) delete hit[k]; } }       // the first press only wakes it up
+      this.wake(this.pad && playing); if (!this.pad) return; this.setPad(true, gp);
+      if (any) this.sound();
+      if (playing) {
+        const m = Math.hypot(s.lx, s.ly), k = m < 0.2 ? 0 : Math.min(1, (m - 0.2) / 0.72); this.move.mag = k; this.move.x = k ? s.lx / m * k : 0; this.move.y = k ? s.ly / m * k : 0;
+        const a = Math.hypot(s.rx, s.ry); this.aim.mag = a < 0.28 ? 0 : Math.min(1, a); if (this.aim.mag) { this.aim.x = s.rx / a; this.aim.y = s.ry / a; }
+        if (hit[10]) this.runT = !this.runT; if (k < 0.4) this.runT = false; this.padSprint = s.lt || !!s.on(1) || !!this.runT; this.padFire = s.rt; for (const i in PLAY) if (hit[i]) this.pressed.add(PLAY[i]);
+      } else if (g.state !== 'loading') this.menu(s, hit, dt);
+    },
+    sound() { const a = G.game.audio; a.unlock(); if (this.told) return; setTimeout(() => { if (!this.told && a.ctx && a.ctx.state !== 'running') { this.told = true; this.note(this.touch ? 'Tap the screen once to turn on sound' : 'Click once to turn on sound', 5000); } }, 700); },
+    // phones dim when nobody touches the glass
+    wake(on) { if (on === this.keepOn) return; this.keepOn = on; if (on) navigator.wakeLock?.request('screen').then(l => { if (this.keepOn) this.lock = l; else l.release(); }).catch(() => { }); else { this.lock?.release().catch(() => { }); this.lock = null; } },
+
+    /* ---- menus ---- */
+    spots() { const id = G.game.menus.current; return id ? [...document.querySelectorAll(`#${id} button, #${id} a.btn, #${id} input`)].filter(e => e.offsetParent !== null || e.getClientRects().length) : []; },
+    focusFirst() { const L = this.spots(); if (!L.includes(document.activeElement)) L[0]?.focus({ preventScroll: true }); },
+    menu(s, hit, dt) {
+      if (hit[1] || hit[8]) { const id = BACK[G.game.menus.current]; if (id) $(id).click(); return; }
+      if (hit[9] && G.game.state === 'paused' && G.game.menus.current === 'pause') return G.game.resume();
+      this.focusFirst(); const cur = document.activeElement, L = this.spots(); if (!L.includes(cur)) return;
+      if (hit[0] || hit[9]) return cur.type === 'range' ? undefined : cur.click();
+      const x = s.dx || (Math.abs(s.lx) > 0.55 && Math.abs(s.lx) > Math.abs(s.ly) ? Math.sign(s.lx) : 0), y = x ? 0 : s.dy || (Math.abs(s.ly) > 0.55 ? Math.sign(s.ly) : 0), dir = x + ',' + y; if (dir === '0,0') { this.navDir = ''; return; }
+      if (dir !== this.navDir) { this.navDir = dir; this.navT = 0.38; } else { this.navT -= dt; if (this.navT > 0) return; this.navT = 0.11; }
+      if (x && cur.type === 'range') { x > 0 ? cur.stepUp() : cur.stepDown(); cur.dispatchEvent(new Event('input', { bubbles: true })); return; }
+      const box = e => (e.closest('label') || e).getBoundingClientRect(), c = box(cur), mx = c.left + c.width / 2, my = c.top + c.height / 2; let best = null, bd = 1e9;
+      for (const e of L) { if (e === cur) continue; const r = box(e), dx = r.left + r.width / 2 - mx, dy = r.top + r.height / 2 - my, f = dx * x + dy * y; if (f < 8) continue; const gapX = Math.max(0, r.left - c.right, c.left - r.right), gapY = Math.max(0, r.top - c.bottom, c.top - r.bottom), side = x ? gapY : gapX, d = f + side * 5 + (x && gapX === 0 ? 1e5 : 0); if (d < bd) { bd = d; best = e; } }
+      if (best && bd < 1e5) { best.focus(); best.scrollIntoView({ block: 'nearest' }); G.game.audio.play('hover'); } else if (y) { const w = cur.closest('.screen'), was = w.scrollTop; w.scrollBy(0, y * 90); if (w.scrollTop === was && L.length > 1) { const n = L[L.indexOf(cur) + y]; if (n) { n.focus(); G.game.audio.play('hover'); } } }
+    }
+  });
+  const vis = () => { if (!document.hidden && In.keepOn) { In.keepOn = false; } }; document.addEventListener('visibilitychange', vis);       // the lock drops when the page is hidden, so ask again
+  // picking up anything else hands control back
+  let last = null; addEventListener('pointermove', e => { if (!In.pad || e.pointerType !== 'mouse') return; if (!last) last = [e.clientX, e.clientY, performance.now()]; if (performance.now() - last[2] > 700) last = [e.clientX, e.clientY, performance.now()]; if (Math.hypot(e.clientX - last[0], e.clientY - last[1]) > 40) { last = null; In.setPad(false); } });
+  addEventListener('pointerdown', () => In.pad && In.setPad(false), true);
+  addEventListener('keydown', () => { if (In.pad && performance.now() - In.padAt > 600) In.setPad(false); }, true);
 })();
 </script>
 <script>/* js/camera.js */
@@ -1694,8 +1767,9 @@ G.Player = class {
     if (this.moving && Math.floor(old / Math.PI) !== Math.floor(this.stride / Math.PI)) { g.audio.play(this.wet ? 'splash' : 'step'); if (this.sprinting) g.fx.dust(this.x, this.y, 1); }
     if (this.anim.state !== 'hurt') this.anim.set(this.moving ? (this.sprinting ? 'run' : 'walk') : 'idle');
     // aim
-    if (In.touch) {
+    if (In.touch || In.pad) {
       if (In.aim.mag > 0) { let a = Math.atan2(In.aim.y, In.aim.x); const t = this.assist(a); if (t !== null) a += G.U.angDiff(a, t) * 0.85; this.aim += G.U.angDiff(this.aim, a) * (1 - Math.exp(-22 * dt * G.Settings.get('sensitivity'))); }
+      else if (In.pad && In.padFire) { const t = this.assist(this.aim); this.aim += G.U.angDiff(this.aim, t ?? (mag > 0.2 ? Math.atan2(v.y, v.x) : this.aim)) * (1 - Math.exp(-12 * dt)); }
       else if (mag > 0.2) this.aim += G.U.angDiff(this.aim, Math.atan2(v.y, v.x)) * (1 - Math.exp(-9 * dt));
     } else { const m = g.cam.toWorld(g.cursor.x, g.cursor.y); this.aim = Math.atan2(m.y - (this.y - G.Bullets.LIFT), m.x - this.x); }
     // weapons
@@ -1705,7 +1779,7 @@ G.Player = class {
     if (In.hit('reload')) this.reload();
     const w = this.weapon;
     if (this.reloadT > 0) { this.reloadT -= dt; this.reloadK = 1 - Math.max(0, this.reloadT) / this.reloadLen; if (this.reloadT <= 0) { w.load(); this.cancelReload(); g.audio.play('reloaded'); } }
-    const trigger = w.def.auto || In.touch ? In.firing() || In.mouse.clicked : In.mouse.clicked || (this.buffer = Math.max(0, (this.buffer || 0) - dt)) > 0;
+    const trigger = w.def.auto || In.touch || In.pad ? In.firing() || In.mouse.clicked : In.mouse.clicked || (this.buffer = Math.max(0, (this.buffer || 0) - dt)) > 0;
     if (!w.def.auto && In.mouse.clicked) this.buffer = 0.14;          // remember a click that came a hair too early
     if (trigger && w.cool <= 0) {
       if (w.ammo > 0 && this.reloadT <= 0) this.shoot(w);
@@ -1717,10 +1791,10 @@ G.Player = class {
     if (this.hp < this.maxHp * 0.32) { this.beat -= dt; if (this.beat <= 0) { this.beat = 0.75; g.audio.play('heart'); } }
   }
   assist(a) { let best = null, bd = 0.24; for (const e of this.g.enemies.list) { if (!e.hittable) continue; const dx = e.x - this.x, dy = e.y - e.height * 0.45 - (this.y - 34); if (Math.hypot(dx, dy) > 620) continue; const t = Math.atan2(dy, dx), d = Math.abs(G.U.angDiff(a, t)); if (d < bd) { bd = d; best = t; } } return best; }
-  shoot(w) { this.buffer = 0; w.ammo--; w.cool = 1 / w.def.rate; this.recoil = 1; this.g.stats.shots++; this.g.bullets.fire(this, w); this.g.cam.shake(w.def.shake); this.vx -= Math.cos(this.aim) * w.def.shake * 7; this.vy -= Math.sin(this.aim) * w.def.shake * 7; this.g.audio.play('shot_' + w.id); }
+  shoot(w) { this.buffer = 0; w.ammo--; w.cool = 1 / w.def.rate; this.recoil = 1; G.Input.rumble(0.12 + w.def.shake * 0.07, 70); this.g.stats.shots++; this.g.bullets.fire(this, w); this.g.cam.shake(w.def.shake); this.vx -= Math.cos(this.aim) * w.def.shake * 7; this.vy -= Math.sin(this.aim) * w.def.shake * 7; this.g.audio.play('shot_' + w.id); }
   hurt(n, from, dot) {
     if (this.dead || (this.invuln > 0 && !dot)) return; this.hp -= n; this.sinceHit = 0; const g = this.g;
-    if (!dot) { this.invuln = G.Config.player.invuln; this.flash = 0.09; this.hurtT = 0.28; this.anim.set('hurt', true); g.cam.shake(7 + n * 0.2); g.audio.play('hurt'); const a = from ? Math.atan2(this.y - from.y, this.x - from.x) : 0; this.vx += Math.cos(a) * 260; this.vy += Math.sin(a) * 260; g.fx.blood(this.x, this.y, 44, a, 7); g.hurtFlash = 1; }
+    if (!dot) { this.invuln = G.Config.player.invuln; this.flash = 0.09; this.hurtT = 0.28; this.anim.set('hurt', true); g.cam.shake(7 + n * 0.2); g.audio.play('hurt'); G.Input.rumble(0.8, 220); const a = from ? Math.atan2(this.y - from.y, this.x - from.x) : 0; this.vx += Math.cos(a) * 260; this.vy += Math.sin(a) * 260; g.fx.blood(this.x, this.y, 44, a, 7); g.hurtFlash = 1; }
     if (this.hp <= 0) this.die();
   }
   die() {
@@ -2135,7 +2209,7 @@ G.Menus = class {
   show(id) {
     this.current = id; for (const s of document.querySelectorAll('.screen')) s.classList.toggle('on', s.id === id); document.body.classList.toggle('in-game', !id);
     if (id === 'menu') { const L = Object.keys(G.Maps).map(k => [k, G.Settings.best(k)]).sort((a, b) => b[1].round - a[1].round), [k, b] = L[0]; document.getElementById('best').textContent = b.round ? `Best night: round ${b.round} in ${G.Maps[k].name}` : 'Nobody has lasted a night yet'; }
-    if (id && !G.Input.touch) document.querySelector(`#${id} button`)?.focus({ preventScroll: true });
+    if (id && G.Input.pad) G.Input.focusFirst(); else if (id && !G.Input.touch) document.querySelector(`#${id} button`)?.focus({ preventScroll: true });
   }
   // a little painting and the best score on each map's card
   thumbs() {
@@ -2209,7 +2283,7 @@ G.Game = class {
     this.step(raw); this.render(t / 1000, raw);
   }
   step(raw) {
-    const In = G.Input, S = G.Settings.get('sensitivity'); this.cursor.x = G.U.clamp(this.w / 2 + (In.mouse.x - this.w / 2) * S, 4, this.w - 4); this.cursor.y = G.U.clamp(this.h / 2 + (In.mouse.y - this.h / 2) * S, 4, this.h - 4); this.audio.update(raw);
+    G.Input.poll(raw); const In = G.Input, S = G.Settings.get('sensitivity'); this.cursor.x = G.U.clamp(this.w / 2 + (In.mouse.x - this.w / 2) * S, 4, this.w - 4); this.cursor.y = G.U.clamp(this.h / 2 + (In.mouse.y - this.h / 2) * S, 4, this.h - 4); this.audio.update(raw);
     if (this.state === 'playing') { if (In.hit('pause')) this.pause(); else { let dt = raw * (this.player.dead ? 0.45 : 1); if (this.hitStop > 0) { this.hitStop -= raw; dt *= 0.12; } const n = Math.ceil(dt / 0.0175) || 1; for (let i = 0; i < n; i++) { this.update(dt / n); In.endFrame(); if (this.state !== 'playing') break; } if (this.state === 'playing') this.ui.update(); } }
     else if (this.state === 'paused' && In.hit('pause') && this.menus.current === 'pause') this.resume(); In.endFrame();
   }
@@ -2234,7 +2308,7 @@ G.Game = class {
     const L = []; for (const it of m.items) if (cam.sees(it.x, it.y - it.h / 2, Math.max(it.w, it.h) / 2 + 40)) L.push(it); for (const e of this.enemies.list) if (cam.sees(e.x, e.y - 60, 170)) L.push(e); L.push(p); L.sort((a, b) => (a.def?.flat ? a.y - 40 : a.dead && a !== p ? a.y - 18 : a.y) - (b.def?.flat ? b.y - 40 : b.dead && b !== p ? b.y - 18 : b.y));
     for (const it of L) it.drawShadow ? it.drawShadow(c) : m.drawShadow(c, it);
     for (const it of L) it.kind ? m.drawItem(c, it, env) : (it.draw(c), this.water.wade(c, it, T)); this.drops.draw(c, T); this.box.draw(c, T); this.boss.draw(c, T, true); this.hazards.drawAir(c); this.bullets.draw(c); this.fx.draw(c, cam);
-    if (G.Input.touch && G.Input.aim.mag > 0.2 && !p.dead) { c.setLineDash([9, 13]); c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.65)'; c.beginPath(); c.moveTo(p.x + Math.cos(p.aim) * 60, p.y - 34 + Math.sin(p.aim) * 60); c.lineTo(p.x + Math.cos(p.aim) * 300, p.y - 34 + Math.sin(p.aim) * 300); c.stroke(); c.setLineDash([]); }
+    if ((G.Input.touch || G.Input.pad) && G.Input.aim.mag > 0.2 && !p.dead) { c.setLineDash([9, 13]); c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.65)'; c.beginPath(); c.moveTo(p.x + Math.cos(p.aim) * 60, p.y - 34 + Math.sin(p.aim) * 60); c.lineTo(p.x + Math.cos(p.aim) * 300, p.y - 34 + Math.sin(p.aim) * 300); c.stroke(); c.setLineDash([]); }
     // slow cloud shade, and low sun from the left while the day lasts
     const cl = this.cloud || (this.cloud = (() => { const q = G.U.canvas(128, 128), x = q.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(14,14,34,1)'); g.addColorStop(0.5, 'rgba(14,14,34,.6)'); g.addColorStop(1, 'rgba(14,14,34,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return q; })()); c.globalAlpha = 0.2; for (let i = 0; i < 4; i++) c.drawImage(cl, (i * 1130 + T * 17) % (m.w + 1500) - 1200, (i * 733) % m.h - 260, 1100, 640); c.globalAlpha = 1;
     if (this.rot < 0.9) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); const q = this.sun && this.sunH === H ? this.sun : (this.sunH = H, this.sun = (() => { const g = c.createLinearGradient(0, 0, W * 0.75, H); g.addColorStop(0, 'rgba(255,196,110,.3)'); g.addColorStop(0.5, 'rgba(255,170,90,.08)'); g.addColorStop(1, 'rgba(40,40,90,0)'); return g; })()); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.75 * (1 - this.rot); c.fillStyle = q; c.fillRect(0, 0, W, H); c.restore(); }
@@ -2242,7 +2316,7 @@ G.Game = class {
     const n = Math.max(this.rot, hush ? 0.85 : 0); if (n > 0.02) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'multiply'; const f = (a, b) => Math.round(G.U.lerp(a, b, n)); c.fillStyle = `rgb(${this.nightTint.map(v => f(255, v))})`; c.fillRect(0, 0, W, H); c.restore(); c.globalCompositeOperation = 'lighter'; const gl = (x, y, r, a) => { c.globalAlpha = a * n; c.drawImage(this.glow, x - r, y - r, r * 2, r * 2); }; gl(p.x, p.y - 80, 190, p.dead ? 0 : 0.42); for (const l of m.lights) if (cam.sees(l.x, l.y, l.def.light[2]) && flick(l.o)) gl(l.x + l.def.light[0], l.y + l.def.light[1], l.def.light[2], 0.36); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
     c.setTransform(1, 0, 0, 1, 0, 0); const D = this.dpr; if (this.dizzy > 0) { c.globalAlpha = 0.3 * Math.min(1, this.dizzy); const o = Math.sin(T * 5) * 16 * D; c.drawImage(this.canvas, o, 0); c.drawImage(this.canvas, -o, 6 * D); c.globalAlpha = 1; }
     const low = !p.dead && p.hp < p.maxHp * 0.32 ? 0.14 + Math.sin(T * 8) * 0.06 : 0, red = this.hurtFlash * 0.34 + low; if (red > 0.01) { c.fillStyle = `rgba(200,16,40,${red})`; c.fillRect(0, 0, W, H); } if (this.whiteout > 0) { c.fillStyle = `rgba(255,248,220,${this.whiteout * 0.8})`; c.fillRect(0, 0, W, H); }
-    this.vignette(c, W, H, 0.5 + n * 0.36); if (this.quality > 0.8 && !G.Input.touch) this.grain(c, W, H, 0.06 + n * 0.06); c.scale(D, D); if (this.state === 'playing' && !p.dead) { this.arrows(c); if (!G.Input.touch) this.crosshair(c); }
+    this.vignette(c, W, H, 0.5 + n * 0.36); if (this.quality > 0.8 && !G.Input.touch) this.grain(c, W, H, 0.06 + n * 0.06); c.scale(D, D); if (this.state === 'playing' && !p.dead) { this.arrows(c); if (!G.Input.touch && !G.Input.pad) this.crosshair(c); }
     if (this.iris > 0) { const s = cam.scale, x = (p.x - cam.x + cam.w / 2) * s, y = (p.y - 20 - cam.y + cam.h / 2) * s, r = Math.max(0.1, (1 - G.U.ease(this.iris)) * Math.hypot(this.w, this.h)); c.beginPath(); c.rect(0, 0, this.w, this.h); c.arc(x, y, r, 0, 7, true); c.fillStyle = '#14060f'; c.fill(); }
   }
   // the woods behind the north fence, and whoever is standing in them
