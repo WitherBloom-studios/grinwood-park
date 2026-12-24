@@ -2804,7 +2804,7 @@ window.G = window.G || {};
         ws.onclose = () => { clearTimeout(late); if (!up) no(new Error('server')); else if (!this.dead) setTimeout(() => { if (!this.dead) this.open().catch(() => { }); }, 3000); };
       });
     }
-    send(type, dst, payload) { if (this.ws.readyState === 1) this.ws.send(JSON.stringify({ type, dst, payload })); }
+    send(type, dst, payload) { if (this.ws.readyState === 1) this.ws.send(JSON.stringify({ type, dst, payload: { type: 'data', ...payload } })); }      // the server hangs up on messages without type and connectionId
     close() { this.dead = true; clearInterval(this.beat); try { this.ws.close(); } catch { /* already shut */ } }
   }
   /* One other player: "r" arrives always and in order, "u" is only ever the newest positions. */
@@ -2813,10 +2813,10 @@ window.G = window.G || {};
       this.sig = sig; this.dst = dst; this.cid = cid; this.out = []; this.held = []; this.seen = performance.now(); this.lag = 0; const pc = this.pc = new RTCPeerConnection({ iceServers: G.Config.net.ice });
       const wire = ch => { this[ch.label] = ch; ch.onmessage = e => { this.seen = performance.now(); let m; try { m = JSON.parse(e.data); } catch { return; } this.on?.(m); }; ch.onclose = () => this.close(); if (ch.label === 'r') { const up = () => this.up?.(); ch.readyState === 'open' ? up() : ch.onopen = up; } };
       wire(pc.createDataChannel('r', { negotiated: true, id: 0 })); wire(pc.createDataChannel('u', { negotiated: true, id: 1, ordered: false, maxRetransmits: 0 }));
-      pc.onicecandidate = e => { if (e.candidate) sig.send('CANDIDATE', dst, { cid, candidate: e.candidate.toJSON() }); }; pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') this.close(); };
+      pc.onicecandidate = e => { if (e.candidate) sig.send('CANDIDATE', dst, { connectionId: cid, candidate: e.candidate.toJSON() }); }; pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') this.close(); };
     }
-    async offer() { await this.pc.setLocalDescription(await this.pc.createOffer()); this.sig.send('OFFER', this.dst, { cid: this.cid, sdp: this.pc.localDescription }); }
-    async take(sdp, answer) { await this.pc.setRemoteDescription(sdp); for (const c of this.held) this.pc.addIceCandidate(c).catch(() => { }); this.held = null; if (answer) { await this.pc.setLocalDescription(await this.pc.createAnswer()); this.sig.send('ANSWER', this.dst, { cid: this.cid, sdp: this.pc.localDescription }); } }
+    async offer() { await this.pc.setLocalDescription(await this.pc.createOffer()); this.sig.send('OFFER', this.dst, { connectionId: this.cid, sdp: this.pc.localDescription }); }
+    async take(sdp, answer) { await this.pc.setRemoteDescription(sdp); for (const c of this.held) this.pc.addIceCandidate(c).catch(() => { }); this.held = null; if (answer) { await this.pc.setLocalDescription(await this.pc.createAnswer()); this.sig.send('ANSWER', this.dst, { connectionId: this.cid, sdp: this.pc.localDescription }); } }
     ice(c) { if (this.held) this.held.push(c); else this.pc.addIceCandidate(c).catch(() => { }); }
     say(m) { if (this.r.readyState === 'open') this.r.send(JSON.stringify(m)); }
     fling(m) { if (this.u.readyState === 'open' && this.u.bufferedAmount < 60000) this.u.send(JSON.stringify(m)); }
@@ -2837,16 +2837,16 @@ window.G = window.G || {};
       } throw new Error('server');
     },
     knock(m) {
-      const p = m.payload; if (!p || typeof p.cid !== 'string') return; const key = m.src + p.cid; let L = this.links.get(key);
-      if (m.type === 'OFFER' && !L) { if (this.links.size > 6) return; L = new Link(this.sig, m.src, p.cid); this.links.set(key, L); L.on = q => this.fromGuest(L, q); L.down = () => this.dropped(key, L); setTimeout(() => { if (L.id === undefined) L.close(); }, 25000); L.take(p.sdp, true).catch(() => L.close()); }
+      const p = m.payload; if (!p || typeof p.connectionId !== 'string') return; const key = m.src + p.connectionId; let L = this.links.get(key);
+      if (m.type === 'OFFER' && !L) { if (this.links.size > 6) return; L = new Link(this.sig, m.src, p.connectionId); this.links.set(key, L); L.on = q => this.fromGuest(L, q); L.down = () => this.dropped(key, L); setTimeout(() => { if (L.id === undefined) L.close(); }, 25000); L.take(p.sdp, true).catch(() => L.close()); }
       else if (m.type === 'CANDIDATE' && L && p.candidate) L.ice(p.candidate);
     },
     async join(code, name) {
       this.leave(true); const me = this.job = {}, stale = () => this.job !== me, sig = new Signal(G.Config.net.prefix + 'g' + pick(12)); try { await sig.open(); } catch (e) { sig.close(); throw e; } if (stale()) return sig.close();
-      const dst = G.Config.net.prefix + code, L = new Link(sig, dst, pick(8)); this.sig = sig;
+      const dst = G.Config.net.prefix + code, L = new Link(sig, dst, 'dc_' + pick(10)); this.sig = sig;
       await new Promise((ok, no) => {
         const late = setTimeout(() => no(new Error('link')), 22000), end = e => { clearTimeout(late); e ? no(new Error(e)) : ok(); };
-        sig.on = m => { if (m.type === 'EXPIRE') end('room'); else if (m.payload?.cid !== L.cid) return; else if (m.type === 'ANSWER') L.take(m.payload.sdp).catch(() => end('link')); else if (m.type === 'CANDIDATE' && m.payload.candidate) L.ice(m.payload.candidate); };
+        sig.on = m => { if (m.type === 'EXPIRE') end('room'); else if (m.payload?.connectionId !== L.cid) return; else if (m.type === 'ANSWER') L.take(m.payload.sdp).catch(() => end('link')); else if (m.type === 'CANDIDATE' && m.payload.candidate) L.ice(m.payload.candidate); };
         L.up = () => L.say({ t: 'hi', name: clean(name), v: PROTO }); L.down = () => end('link');
         L.on = m => { if (m.t === 'no') end(m.why); else if (m.t === 'in') { this.role = 'guest'; this.id = m.id; this.room = code; this.roster = m.roster; this.map = m.map; this.links.set('host', L); L.on = q => this.fromHost(q); L.down = () => this.lost(); this.watch(); end(); } };
         L.offer().catch(() => end('link'));
