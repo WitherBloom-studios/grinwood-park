@@ -2804,7 +2804,7 @@ window.G = window.G || {};
         ws.onclose = () => { clearTimeout(late); if (!up) no(new Error('server')); else if (!this.dead) setTimeout(() => { if (!this.dead) this.open().catch(() => { }); }, 3000); };
       });
     }
-    send(type, dst, payload) { if (this.ws.readyState === 1) this.ws.send(JSON.stringify({ type, dst, payload: { type: 'data', ...payload } })); }      // the server hangs up on messages without type and connectionId
+    send(type, dst, payload) { if (this.ws.readyState === 1) this.ws.send(JSON.stringify({ type, dst, payload: { type: 'data', ...payload } })); }      // the server hangs up on anything without type and connectionId, and on offers without label and serialization
     close() { this.dead = true; clearInterval(this.beat); try { this.ws.close(); } catch { /* already shut */ } }
   }
   /* One other player: "r" arrives always and in order, "u" is only ever the newest positions. */
@@ -2815,7 +2815,7 @@ window.G = window.G || {};
       wire(pc.createDataChannel('r', { negotiated: true, id: 0 })); wire(pc.createDataChannel('u', { negotiated: true, id: 1, ordered: false, maxRetransmits: 0 }));
       pc.onicecandidate = e => { if (e.candidate) sig.send('CANDIDATE', dst, { connectionId: cid, candidate: e.candidate.toJSON() }); }; pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') this.close(); };
     }
-    async offer() { await this.pc.setLocalDescription(await this.pc.createOffer()); this.sig.send('OFFER', this.dst, { connectionId: this.cid, sdp: this.pc.localDescription }); }
+    async offer() { await this.pc.setLocalDescription(await this.pc.createOffer()); this.sig.send('OFFER', this.dst, { connectionId: this.cid, label: this.cid, serialization: 'json', reliable: true, sdp: this.pc.localDescription }); }
     async take(sdp, answer) { await this.pc.setRemoteDescription(sdp); for (const c of this.held) this.pc.addIceCandidate(c).catch(() => { }); this.held = null; if (answer) { await this.pc.setLocalDescription(await this.pc.createAnswer()); this.sig.send('ANSWER', this.dst, { connectionId: this.cid, sdp: this.pc.localDescription }); } }
     ice(c) { if (this.held) this.held.push(c); else this.pc.addIceCandidate(c).catch(() => { }); }
     say(m) { if (this.r.readyState === 'open') this.r.send(JSON.stringify(m)); }
