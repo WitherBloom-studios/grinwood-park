@@ -91,8 +91,14 @@ h2{font:clamp(35px,6vw,50px)/1 var(--show);color:var(--red);-webkit-text-stroke:
 label{display:grid;grid-template-columns:minmax(118px,1fr) minmax(0,1.5fr) 54px;align-items:center;gap:12px;font-size:20px;min-height:36px}label.check{grid-template-columns:1fr auto}output{text-align:right}.row{display:flex;gap:12px;justify-content:center;margin-top:6px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:none;touch-action:pan-x}input[type=range]::-webkit-slider-runnable-track{height:13px;background:var(--teal);border:3px solid var(--ink);border-radius:8px}input[type=range]::-moz-range-track{height:8px;background:var(--teal);border:3px solid var(--ink);border-radius:8px}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;background:var(--red);border:4px solid var(--ink);border-radius:50%}input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--red);border:4px solid var(--ink);border-radius:50%}input[type=checkbox]{width:32px;height:32px;accent-color:var(--red)}
-@media(max-height:520px){#menu{padding-top:10px}h1{font-size:min(19vh,12vw)}.tag{margin:14px 0 10px;font-size:17px}nav{grid-auto-flow:column;width:auto;align-items:center}button.big{font-size:24px;padding:11px 24px}.best{margin-top:10px}.card{gap:8px;padding-block:14px}#over-round{font-size:60px}}
+@media(max-height:520px){#menu{padding-top:10px}h1{font-size:min(19vh,12vw)}.tag{margin:14px 0 10px;font-size:17px}nav{grid-auto-flow:column;width:auto;align-items:center;gap:9px}nav button{font-size:18px;padding:11px 14px}button.big{font-size:24px;padding:11px 24px}.best{margin-top:10px}.card{gap:8px;padding-block:14px}#over-round{font-size:60px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#coop p,#lobby p{font-size:18px}.or{color:var(--plum)}.note{color:#a02b1e;min-height:1.3em}
+input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;padding:8px 14px;border:4px solid var(--ink);border-radius:12px 15px 11px 16px;background:#fff;color:var(--ink);text-align:center;user-select:text;-webkit-user-select:text;touch-action:manipulation}input[type=text]:focus{outline:4px solid var(--teal)}#in-code{font-family:var(--show);letter-spacing:.14em;text-transform:uppercase}.joinrow{display:grid;grid-template-columns:1fr auto;gap:10px}button:disabled{opacity:.55;cursor:default}
+#room{color:var(--teal);letter-spacing:.08em;user-select:text;-webkit-user-select:text}#seats{list-style:none;padding:0;display:grid;gap:6px;text-align:left}#seats li{display:flex;gap:10px;align-items:center;font:22px/1.2 var(--show);background:#fff;border:3px solid var(--ink);border-radius:10px;padding:7px 12px}#seats i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);flex:none}#seats .empty{opacity:.5;font-family:var(--hand)}
+.col{display:grid;gap:12px;align-content:start;text-align:center}#lobby-hint{text-align:center}#lobby-hint:empty,#coop-note:empty{display:none}#coop-note{background:#fff;border:3px solid var(--red);border-radius:10px;padding:5px 10px}@media(max-height:480px){#coop .card{gap:7px;padding-block:10px}}@media(max-height:480px){#lobby .cols,#coop .cols{grid-template-columns:1fr 1fr}#seats li{padding:4px 12px;font-size:19px}#lobby-maps button{min-height:42px;font-size:15px;padding:5px}#lobby .card{gap:8px}}
+#lobby-maps{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lobby-maps button{font-size:16px;padding:8px 6px;min-height:48px;background:#fff;box-shadow:none;border-width:3px;opacity:1}#lobby-maps button:active{transform:none}#lobby-maps .locked{background:#d9cfc0;color:#8d8378}#lobby-maps .sel{background:var(--teal);color:#fff}
+#team{left:16px;top:calc(104px + var(--t));display:grid;gap:6px;width:130px}#team b{display:block;font-size:17px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#team .bar{height:12px;border-width:3px;border-radius:6px}#team .bar i{background:linear-gradient(#ffb02e,#ff6a1f)}#team .down .bar{background:#8d1420}#team .down .bar i{background:#7bd651}#team .down b::after{content:' - down!';color:#ff6a5c}#team .out{opacity:.45}.touch #team{top:calc(160px + var(--t));width:112px}.touch #team b{font-size:15px}@media(max-height:480px){.touch #team{top:calc(148px + var(--t));left:max(16px,env(safe-area-inset-left));grid-auto-flow:column;width:auto;grid-auto-columns:88px}}
 .load{height:26px;border:4px solid var(--ink);border-radius:11px;background:#4a2230;overflow:hidden}.load i{display:block;height:100%;width:0;background:linear-gradient(#ffb02e,#ff6a1f)}
 @media(max-height:480px){.maps{grid-template-columns:1fr 1fr}.maps canvas{height:92px;object-fit:cover}.maps span{font-size:16px}}
 </style>
@@ -105,6 +111,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <div id="hud-tl"><div class="badge"><small>Round</small><b id="round">1</b></div><div class="stack"><span id="left"></span><span><b id="kills">0</b> kills</span></div></div>
   <div id="hud-tr"><div class="ticket"><b id="points">500</b><small>tickets</small></div><button id="b-pause" aria-label="Pause">II</button></div>
   <div id="hud-bl"><div id="perks"></div><div class="bar hp"><i id="hp"></i><b id="hp-num">100</b></div><div class="bar stam"><i id="stam"></i></div></div>
+  <div id="team"></div>
   <div id="hud-br"><span id="gun"></span><div id="ammo"><b id="mag">6</b><span>/</span><span id="reserve">∞</span></div><div class="bar rel"><i id="reload-bar"></i></div></div>
   <div id="boss"><b id="boss-name"></b><div class="bar"><i id="boss-hp"></i></div></div>
   <div id="buffs"></div>
@@ -125,7 +132,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 <section class="screen" id="menu">
   <h1><span>Grinwood</span> <span>Park</span></h1>
   <p class="tag">Fun for all the family. What's left of it.</p>
-  <nav><button id="b-new" class="big">New game</button><button id="b-how">How to play</button><button id="b-set">Settings</button><button id="b-get" hidden>Download</button></nav>
+  <nav><button id="b-new" class="big">New game</button><button id="b-coop">Play together</button><button id="b-how">How to play</button><button id="b-set">Settings</button><button id="b-get" hidden>Download</button></nav>
   <p class="best" id="best"></p>
 </section>
 
@@ -136,11 +143,27 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
   <button id="m-aquarium"><canvas id="t-aquarium" width="560" height="320"></canvas><b>The Drowned Aquarium</b><span>Dark, half flooded and full of eels</span><i id="r-aquarium"></i></button></div>
   <button id="b-maps-back">Back</button></div></section>
 
+<section class="screen panel" id="coop"><div class="card small"><h2>Play together</h2>
+  <p>Up to 3 players, each on their own phone or computer.</p>
+  <p id="coop-note" class="note" role="status"></p>
+  <input id="in-name" type="text" maxlength="12" placeholder="Your name" aria-label="Your name" autocomplete="off">
+  <button id="b-host" class="big">Host a game</button>
+  <p class="or">or join a friend</p>
+  <div class="joinrow"><input id="in-code" type="text" maxlength="8" placeholder="CODE" aria-label="Room code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="b-join">Join</button></div>
+  <button id="b-coop-back" class="plain">Back</button></div></section>
+
+<section class="screen panel" id="lobby"><div class="card"><h2>Room <span id="room"></span></h2>
+  <div class="cols"><div class="col"><ul id="seats"></ul><button id="b-share">Invite friends</button></div>
+  <div class="col"><div id="lobby-maps"></div><button id="b-start" class="big">Start</button><p id="lobby-wait">Waiting for the host to start.</p></div></div>
+  <p id="lobby-hint" class="note" role="status"></p>
+  <button id="b-leave" class="plain">Leave</button></div></section>
+
 <section class="screen panel" id="loading"><div class="card small"><h2>Opening the gates</h2><p>Painting the park. This takes a few seconds the first time.</p><div class="load"><i id="load-bar"></i></div></div></section>
 
 <section class="screen panel" id="how"><div class="card">
   <h2>How to play</h2>
   <p>Survive each round. Hits and kills earn tickets. Spend them on guns, ammo, health, perks and new areas, or try the Lucky Dip box for a surprise. Aim for the head. Every tenth round, a statue wakes up. In Soggy Bottom, water slows you down, so don't stand in it.</p>
+  <p>With friends, choose <b>Play together</b>. If someone goes down, stand next to them for 3 seconds to get them up. Anyone still down comes back when the round ends.</p>
   <div class="cols"><div><h3>Computer</h3><dl><dt>WASD</dt><dd>Move</dd><dt>Mouse</dt><dd>Aim, click to shoot</dd><dt>Shift</dt><dd>Sprint</dd><dt>R</dt><dd>Reload</dd><dt>E</dt><dd>Buy or open</dd><dt>Q, 1–7, wheel</dt><dd>Swap weapon</dd><dt>Esc</dt><dd>Pause</dd></dl></div>
   <div><h3>Phone</h3><dl><dt>Left thumb</dt><dd>Move, push all the way to sprint</dd><dt>Right thumb</dt><dd>Aim and shoot</dd><dt>Reload, Swap</dt><dd>Buttons on the right</dd><dt>Yellow sign</dt><dd>Tap to buy or open</dd></dl></div><div><h3>Controller</h3><dl><dt>Left stick</dt><dd>Move</dd><dt>Right stick</dt><dd>Aim</dd><dt>Right trigger</dt><dd>Shoot</dd><dt>Left trigger</dt><dd>Sprint</dd><dt>A or ✕</dt><dd>Buy or open</dd><dt>X or □</dt><dd>Reload</dd><dt>Y, bumpers</dt><dd>Swap weapon</dd><dt>Start</dt><dd>Pause</dd></dl><p class="tip">Pair it in your Bluetooth settings, then press any button here.</p></div></div>
   <p class="tip">Your flame is your health. When it burns low, find a pink heart machine.</p>
@@ -169,9 +192,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 
 <section class="screen panel" id="pause"><div class="card small"><h2>Intermission</h2><button id="b-resume" class="big">Resume</button><button id="b-pset">Settings</button><button id="b-restart">Start over</button><button id="b-quit">Main menu</button></div></section>
 
-<section class="screen panel" id="over"><div class="card small"><h2>That's all, Wick</h2><p>Your flame went out in round</p><div id="over-round"></div>
+<section class="screen panel" id="over"><div class="card small"><h2 id="over-title">That's all, Wick</h2><p id="over-line">Your flame went out in round</p><div id="over-round"></div>
   <dl class="score"><dt>Kills</dt><dd id="over-kills"></dd><dt>Headshot kills</dt><dd id="over-heads"></dd><dt>Accuracy</dt><dd id="over-acc"></dd><dt>Tickets earned</dt><dd id="over-points"></dd></dl><p id="over-note"></p>
-  <button id="b-again" class="big">Light another</button><button id="b-menu">Main menu</button></div></section>
+  <button id="b-again" class="big">Light another</button><button id="b-lobby" hidden>Back to the room</button><button id="b-menu">Main menu</button></div></section>
 
 <script>/* js/config.js */
 /* All tunable numbers live here: weapons, monsters, rounds, prices. */
@@ -202,6 +225,10 @@ G.Config = {
     harpoon: { name: 'Old Barnacle', kind: 'Harpoon', damage: 165, rate: 1.7, reload: 2.1, mag: 4, reserve: 36,
       pellets: 1, spread: 0.004, speed: 1500, range: 1200, knock: 260, pierce: 6, keep: 0.88, auto: false, shake: 7, len: 62, price: 1900, ammoPrice: 600, bolt: true, clean: true }
   },
+  // online co-op. rate = position updates a second; more = what each extra player adds to a round
+  net: { server: 'wss://0.peerjs.com/peerjs', prefix: 'grinwood-park-', rate: 20, coats: [['#19b5b0', '#17a2a2', '#0f8585'], ['#e58a34', '#d07a28', '#a45c1a'], ['#a06be0', '#8c58cc', '#6c3fa6']],
+    ice: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }, { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }],
+    more: { count: 0.45, hp: 0.25, alive: 5, boss: 0.6 }, bleed: 30, help: 3, reach: 76 },
   weaponOrder: ['revolver', 'shotgun', 'smg', 'rifle', 'heavy', 'dart', 'harpoon'],
   punchUp: { maxLevel: 3, damage: 0.6, mag: 0.25, prices: [2000, 3500, 6000] },   // bonus added per level
 
@@ -388,7 +415,7 @@ window.G = window.G || {};
     noise({ t = 0.2, vol = 0.2, f = 1000, f2, q = 0.8, type = 'bandpass', at, out, a = 0.002, d = 0 }) { const c = this.ctx; at = (at || c.currentTime) + d; const n = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); n.buffer = this.noiseBuf; b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f, at); if (f2) b.frequency.exponentialRampToValueAtTime(f2, at + t); this.env(g, at, a, t, vol); n.connect(b).connect(g).connect(out || this.bus); n.start(at, Math.random()); n.stop(at + t + 0.02); }
     play(name, x) {
       const c = this.ctx; if (!c || c.state !== 'running') return; const now = c.currentTime; if (now - (this.last[name] || 0) < (/^(hit|step|voice|emerge)/.test(name) ? 0.06 : 0.025)) return; this.last[name] = now;
-      let vol = 1, pan = 0; if (x !== undefined && G.game?.player) { const d = x - G.game.player.x; pan = G.U.clamp(d / 700, -0.85, 0.85); vol = 1 / (1 + (d / 620) ** 2); } const g = c.createGain(); g.gain.value = vol; if (c.createStereoPanner && pan) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p).connect(this.sfx); } else g.connect(this.sfx); this.bus = g;
+      let vol = 1, pan = 0; if (x !== undefined && G.game?.me) { const d = x - G.game.me.x; pan = G.U.clamp(d / 700, -0.85, 0.85); vol = 1 / (1 + (d / 620) ** 2); } const g = c.createGain(); g.gain.value = vol; if (c.createStereoPanner && pan) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p).connect(this.sfx); } else g.connect(this.sfx); this.bus = g;
       if (this.files[name]) { const s = c.createBufferSource(); s.buffer = this.files[name]; s.connect(g); s.start(); return; } const f = SFX[name]; if (f) f(this, R(0.93, 1.07));
     }
   };
@@ -804,7 +831,7 @@ window.G = window.G || {};
 
   /* ---------- hero: Wick, a candle in an usher's jacket. The flame is his health. ---------- */
   Art.player = (c, p, part) => {
-    const body = part !== 'live', live = part !== 'body';
+    const body = part !== 'live', live = part !== 'body', coat = G.Config.net.coats[p.coat || 0];
     const a = p.anim, st = a.state, k = a.k, hp = U.clamp(p.hp / p.maxHp, 0, 1), dir = cos(p.aim) < 0 ? -1 : 1, T = p.clock;
     I.begin(3, p.flash > 0);
     c.save();
@@ -819,13 +846,13 @@ window.G = window.G || {};
     };
     const recoil = p.recoil * 9, rl = p.reloadK, dip = rl > 0 ? sin(min(1, rl * 1.1) * PI) : 0;
     const arms = () => {
-      if (st === 'death') { I.hose(c, [[-11, -40], [-24, -34], [-30, -20]], 6, '#17a2a2', 2.5); I.hose(c, [[11, -40], [24, -36], [30, -24]], 6, '#17a2a2', 2.5); return; }
+      if (st === 'death') { I.hose(c, [[-11, -40], [-24, -34], [-30, -20]], 6, coat[1], 2.5); I.hose(c, [[11, -40], [24, -36], [30, -24]], 6, coat[1], 2.5); return; }
       const hx = gx * (15 - recoil), hy = -34 + bob + gy * (13 - recoil) + dip * 5, ang = p.aim + dip * 0.7 * dir - p.recoil * 0.25 * dir;
-      I.hose(c, [[-10 * dir, -40 + bob], [hx * 0.4 - 9 * dir, -28 + bob], [hx, hy]], 6, '#0f8585', 2.5);
+      I.hose(c, [[-10 * dir, -40 + bob], [hx * 0.4 - 9 * dir, -28 + bob], [hx, hy]], 6, coat[2], 2.5);
       c.save(); c.translate(hx, hy); c.rotate(ang); if (dir < 0) c.scale(1, -1); G.Paint ? G.Paint.put(c, G.Paint.gun(p.weapon.id, p.weapon.level)) : Art.gun(c, p.weapon.id, p.weapon.level); c.restore();
       let ox = hx + cos(ang) * 15, oy = hy + sin(ang) * 15 + 3;                      // off hand; dives to the pocket and back to reload
       if (rl > 0) { const q = sin(rl * PI * 2) ** 2; ox = U.lerp(ox, -8 * dir, q); oy = U.lerp(oy, -20, q); }
-      I.hose(c, [[10 * dir, -40 + bob], [(10 * dir + ox) / 2, max(oy, -36) + 7], [ox, oy]], 6, '#17a2a2', 2.5);
+      I.hose(c, [[10 * dir, -40 + bob], [(10 * dir + ox) / 2, max(oy, -36) + 7], [ox, oy]], 6, coat[1], 2.5);
       I.blob(c, hx, hy + 2, 6, 6, '#fff', 2.4, 0, 0.3); I.blob(c, ox, oy, 6, 6, '#fff', 2.4, 0, 0.3);
     };
     if (up && live) arms();
@@ -833,7 +860,7 @@ window.G = window.G || {};
     const top = -84 - hp * 8 + bob + br * 0.6, y = v => U.lerp(-46 + bob, top, v), lean = run ? p.vx * 0.012 : 0;
     if (body) {
     leg(-1); leg(1);
-    I.shape(c, [[-12, -45 + bob], [0, -47 + bob], [12, -45 + bob], [15, -30 + bob], [13 + br, -17 + bob], [0, -15 + bob], [-13 - br, -17 + bob], [-15, -30 + bob]], '#19b5b0', 3);
+    I.shape(c, [[-12, -45 + bob], [0, -47 + bob], [12, -45 + bob], [15, -30 + bob], [13 + br, -17 + bob], [0, -15 + bob], [-13 - br, -17 + bob], [-15, -30 + bob]], coat[0], 3);
     if (!up) { I.line(c, [[gx * 4, -43 + bob], [gx * 5, -18 + bob]], 2); for (let i = 0; i < 3; i++) I.dot(c, gx * 4 + 5 * dir, -38 + i * 7 + bob, 1.9, '#ffe27a'); }
     I.shape(c, [[-13, -47 + bob], [0, -43 + bob], [13, -47 + bob], [11, -40 + bob], [0, -37 + bob], [-11, -40 + bob]], '#e8412f', 2.6);
     // wax head: melts lower as health falls
@@ -1255,7 +1282,7 @@ window.G = window.G || {};
   P.hero = p => {
     const st = p.anim.state === 'death' ? 'death' : p.moving ? 'walk' : 'idle', a8 = Math.round(p.aim / (Math.PI / 4)) & 7, f = st === 'walk' ? Math.floor(((p.stride / U.TAU % 1) + 1) % 1 * 12) : st === 'idle' ? Math.floor(p.clock * 3) % 6 : 0, hp = Math.ceil(U.clamp(p.hp / p.maxHp, 0, 1) * 4) / 4, mx = p.vx > 12 ? 1 : p.vx < -12 ? -1 : 0, face = p.hurtT > 0 ? 2 : (p.clock % 3.4) < 0.12 ? 1 : 0;
     const q = { ...p, hp: hp * 100, maxHp: 100, aim: a8 * Math.PI / 4, clock: st === 'idle' ? 0.5 + f / 6 * 2.094 : face === 1 ? 0.05 : 1, stride: f / 12 * U.TAU, vx: mx * 200, vy: 0, moving: st === 'walk', flash: 0, hurtT: face === 2 ? 0.1 : 0, still: true, anim: { state: st === 'death' ? 'dead' : 'idle', k: 0 }, x: 0, y: 0 }; if (face === 1) q.clock = 0.05;
-    return P.get(`h/${st}/${a8}/${f}/${hp}/${mx}/${face}`, () => P.bake([-42, -124, 42, 14], P.res * 1.2, c => G.Art.player(c, q, 'body'), 'wax'), true);
+    return P.get(`h${p.coat || 0}/${st}/${a8}/${f}/${hp}/${mx}/${face}`, () => P.bake([-42, -124, 42, 14], P.res * 1.2, c => G.Art.player(c, q, 'body'), 'wax'), true);
   };
 })();
 </script>
@@ -1556,12 +1583,12 @@ window.G = window.G || {};
     slow(o, amount) { return o.wet ? amount : 1; }
     current(p, x, y) { const [a, b, w, h] = p.hole, R = a + w, B = b + h; return y < b && x < R ? [1, 0] : x > R && y < B ? [0, 1] : y > B && x > a ? [-1, 0] : [0, -1]; }
     update(dt) {
-      if (!this.pools.length) return; const g = this.g, W = G.Config.water, p = g.player, all = [p, ...g.enemies.list]; this.ripT -= dt; const drip = this.ripT <= 0; if (drip) this.ripT = 0.22;
+      if (!this.pools.length) return; const g = this.g, W = G.Config.water, p = g.me, all = [...g.players, ...g.enemies.list]; this.ripT -= dt; const drip = this.ripT <= 0; if (drip) this.ripT = 0.22;
       const v = this.wave, big = this.big; let front = null;
       if (big && g.map.open.has('wave') && g.rounds.phase === 'wave') { const was = v.t; v.t += dt; const near = Math.hypot(p.x - big.x - big.w / 2, p.y - big.y - big.h / 2) < 1000; if (was < 0 && v.t >= 0 && near) { g.audio.play('siren', big.x + big.w / 2); g.ui.toast('Wave coming!'); } if (was < W.warn && v.t >= W.warn) g.audio.play('wave', big.x + big.w / 2); }
       if (v.t > W.warn + W.roll) v.t = -U.rand(W.gap[0], W.gap[1]); v.k = (v.t - W.warn) / W.roll; if (v.k > 0) front = big.y + 40 + v.k * (big.h + 60);
       for (const o of all) {
-        o.wet = o.z > 1 ? null : this.at(o.x, o.y); if (o.dead) continue; const heavy = o.boss ? 0.15 : 1;
+        o.wet = o.z > 1 ? null : this.at(o.x, o.y); if (o.dead) continue; const heavy = o.boss ? 0.15 : 1; if (o.puppet || o.remote) { if (o.wet && drip && !o.under && Math.hypot(o.vx, o.vy) > 30) this.rip.push([o.x, o.y, 0, 9]); continue; }
         if (o.wet?.flow) { const f = this.current(o.wet, o.x, o.y); o.x += f[0] * W.current * heavy * dt; o.y += f[1] * W.current * heavy * dt; }
         if (front !== null && o.x > big.x && o.x < big.x + big.w && o.y > front - 60 && o.y < front + 46) { o.y += W.push * heavy * dt; if (Math.random() < dt * 8) this.splash(o.x, o.y, 2); }
         if (o.wet && drip && Math.hypot(o.vx, o.vy) > 30) this.rip.push([o.x, o.y, 0, 9]);
@@ -1579,7 +1606,7 @@ window.G = window.G || {};
       else if (b && v.t > 0 && v.t < G.Config.water.warn) { c.globalAlpha = 0.35 + 0.35 * Math.sin(T * 14); c.lineWidth = 7; c.strokeStyle = '#ffdf6a'; path(c, b, 8); c.stroke(); c.globalAlpha = 1; }
     }
     // water over the feet of whoever is wading
-    wade(c, o, T) { if (!o.wet || o.under || o.dead && o !== this.g.player) return; const w = (o.def ? o.def.hit * o.scale : 17) * 1.25; c.globalAlpha = 0.72; c.fillStyle = o.wet.deep ? '#1d4c55' : '#4b8f89'; c.beginPath(); c.ellipse(o.x, o.y + 1, w, w * 0.36 + 3, 0, 0, 7); c.fill(); c.globalAlpha = 0.8; c.lineWidth = 2; c.strokeStyle = '#dffaf3'; c.beginPath(); c.ellipse(o.x, o.y + 1, w + 2 + Math.sin(T * 5 + o.x) * 2, w * 0.36 + 4, 0, 0, 7); c.stroke(); c.globalAlpha = 1; }
+    wade(c, o, T) { if (!o.wet || o.under || o.dead && o.def) return; const w = (o.def ? o.def.hit * o.scale : 17) * 1.25; c.globalAlpha = 0.72; c.fillStyle = o.wet.deep ? '#1d4c55' : '#4b8f89'; c.beginPath(); c.ellipse(o.x, o.y + 1, w, w * 0.36 + 3, 0, 0, 7); c.fill(); c.globalAlpha = 0.8; c.lineWidth = 2; c.strokeStyle = '#dffaf3'; c.beginPath(); c.ellipse(o.x, o.y + 1, w + 2 + Math.sin(T * 5 + o.x) * 2, w * 0.36 + 4, 0, 0, 7); c.stroke(); c.globalAlpha = 1; }
 
     /* ---- painted once into the ground ---- */
     static colliders(p) { if (!p.deep) return []; const q = Math.min(p.r, p.h / 2) * 0.3; return [{ x: p.x + q, y: p.y, w: p.w - q * 2, h: p.h, low: 1 }, { x: p.x, y: p.y + q, w: p.w, h: p.h - q * 2, low: 1 }]; }
@@ -2103,14 +2130,15 @@ G.Weapon = class {
 G.Bullets = class {
   static LIFT = 34;
   constructor(game) { this.g = game; this.list = []; }
-  fire(p, w) {
+  // ghost: somebody else's shot, drawn here but only counted on their screen
+  fire(p, w, ghost) {
     const d = w.def, L = G.Bullets.LIFT, dx = Math.cos(p.aim), dy = Math.sin(p.aim), reach = 14 + d.len, shot = { hit: new Set() };
     // if the muzzle pokes through a wall, start from the hand instead
     let m = reach; while (m > 6 && this.g.map.col.blocksShot(p.x + dx * m, p.y + dy * m)) m -= 8;
     const x = p.x + dx * m, y = p.y - L + dy * m;
     for (let i = 0; i < d.pellets; i++) {
       const a = p.aim + (d.pellets > 1 ? ((i + 0.5) / d.pellets - 0.5) * d.spread * 2 : 0) + G.U.rand(-d.spread, d.spread) * (d.pellets > 1 ? 0.35 : 1) * (p.sprinting ? 2 : 1);
-      this.list.push({ x, y, px: x, py: y, vx: Math.cos(a) * d.speed, vy: Math.sin(a) * d.speed, left: d.range * G.U.rand(0.92, 1.06), w, dmg: w.damage, pierce: d.pierce, shot, seen: new Set() });
+      this.list.push({ x, y, px: x, py: y, vx: Math.cos(a) * d.speed, vy: Math.sin(a) * d.speed, left: d.range * G.U.rand(0.92, 1.06), w, dmg: w.damage, pierce: d.pierce, shot, ghost, seen: new Set() });
     }
     const fx = this.g.fx; fx.add({ type: 'flash', x, y: y + L, z: L, rot: p.aim, size: 10 + d.shake * 1.4, life: 0.06 }); fx.smoke(x, y + L, L, d.pellets > 1 ? 3 : 1, 6);
     if (w.id !== 'heavy' && !d.clean) fx.shell(p.x, p.y, 34, dx < 0 ? -1 : 1, w.id === 'shotgun' ? '#e8412f' : '#f3b53a');
@@ -2124,8 +2152,8 @@ G.Bullets = class {
         for (const e of foes) {
           if (!e.hittable || b.seen.has(e)) continue; const part = e.hitTest(b.x, b.y); if (!part) continue;
           b.seen.add(e);
-          if (b.w.def.splash) { this.explode(b); alive = false; break; }
-          e.takeDamage(b.dmg * (part === 'head' ? 1.6 : 1), { ang: Math.atan2(uy, ux), knock: b.w.def.knock, head: part === 'head', first: !b.shot.hit.has(e), x: b.x, y: b.y }); b.shot.hit.add(e); if (b.w.def.sleep) e.drug(b.w);
+          if (b.w.def.splash) { this.explode(b); alive = false; break; } if (b.ghost) { if (b.pierce-- <= 0) { alive = false; break; } continue; }
+          e.takeDamage(b.dmg * (part === 'head' ? 1.6 : 1), { ang: Math.atan2(uy, ux), knock: b.w.def.knock, head: part === 'head', first: !b.shot.hit.has(e), x: b.x, y: b.y }); b.shot.hit.add(e); if (b.w.def.sleep) e.drug(b.w, this.g.me);
           if (b.pierce-- <= 0) { alive = false; break; } b.dmg *= b.w.def.keep || 0.7;
         }
         if (alive && col.blocksShot(b.x, b.y + L)) {
@@ -2139,7 +2167,7 @@ G.Bullets = class {
   }
   explode(b) {
     const R = b.w.def.splash, x = b.x, y = b.y + G.Bullets.LIFT, g = this.g; g.fx.ring(x, y, 20, R, '#fff', 0.35, 14); g.fx.ring(x, y, 10, R * 0.8, '#ffb02e', 0.5, 10); g.fx.smoke(x, y, 20, 12, 22, '#ffe0a8'); g.fx.sparks(x, y, 20, 0, 10); g.fx.confetti(x, y, 30, 14); g.cam.shake(12); g.audio.play('explode', x);
-    for (const e of g.enemies.list) { if (!e.hittable) continue; const d = Math.hypot(e.x - x, e.y - y); if (d < R + e.def.hit) e.takeDamage(b.dmg * (1 - 0.55 * Math.min(1, d / R)), { ang: Math.atan2(e.y - y, e.x - x), knock: b.w.def.knock, blast: true, first: true, x: e.x, y: e.y - 40 }); }
+    if (b.ghost) return; for (const e of g.enemies.list) { if (!e.hittable) continue; const d = Math.hypot(e.x - x, e.y - y); if (d < R + e.def.hit) e.takeDamage(b.dmg * (1 - 0.55 * Math.min(1, d / R)), { ang: Math.atan2(e.y - y, e.x - x), knock: b.w.def.knock, blast: true, first: true, x: e.x, y: e.y - 40 }); }
   }
   draw(c) {
     c.lineCap = 'round'; const tint = ['#fff3a6', '#ffb347', '#ff6a5c', '#c9a0ff'];
@@ -2156,7 +2184,7 @@ window.G = window.G || {};
 G.Player = class {
   constructor(game, pos) {
     const C = G.Config.player; this.g = game; Object.assign(this, { x: pos.x, y: pos.y, vx: 0, vy: 0, aim: 0, hp: C.maxHp, maxHp: C.maxHp, stamina: C.stamina, tired: false, clock: 0, stride: 0, recoil: 0, flash: 0, hurtT: 0, invuln: 0, sinceHit: 99, reloadK: 0, reloadT: 0, dead: false, perks: {}, furyT: 0, moving: false, sprinting: false, beat: 0 });
-    this.weapons = [new G.Weapon('revolver')]; this.slot = 0;
+    this.weapons = [new G.Weapon('revolver')]; this.slot = 0; this.id = G.Net.id; this.coat = this.id; this.name = G.Net.on ? G.Net.nameOf(this.id) : ''; this.down = 0; this.rev = 0;
     this.anim = new G.Animator({ idle: { dur: 2, loop: true }, walk: { dur: 0.6, loop: true }, run: { dur: 0.4, loop: true }, hurt: { dur: 0.25, next: 'idle' }, death: { dur: 1.6 } });
   }
   get weapon() { return this.weapons[this.slot]; }
@@ -2167,7 +2195,7 @@ G.Player = class {
   reload() { const w = this.weapon; if (this.reloadT > 0 || w.ammo >= w.magSize || w.reserve <= 0) return false; this.reloadLen = this.reloadT = w.def.reload * (this.perks.fizz ? 0.55 : 1); this.g.audio.play('reload'); return true; }
   update(dt, In) {
     const C = G.Config.player, g = this.g; this.clock += dt; this.anim.update(dt); this.recoil = Math.max(0, this.recoil - dt * 8); this.flash = Math.max(0, this.flash - dt); this.hurtT = Math.max(0, this.hurtT - dt); this.invuln = Math.max(0, this.invuln - dt); this.furyT = Math.max(0, this.furyT - dt); this.sinceHit += dt;
-    if (this.dead) return;
+    if (this.dead) return this.waiting(dt);
     // move
     const v = In.vector(), mag = Math.hypot(v.x, v.y), zoom = this.perks.zoom, want = In.sprinting() && mag > 0.6;
     if (this.stamina <= 0) this.tired = true; if (this.stamina > 30) this.tired = false; this.sprinting = want && !this.tired;
@@ -2203,16 +2231,28 @@ G.Player = class {
     if (this.hp < this.maxHp * 0.32) { this.beat -= dt; if (this.beat <= 0) { this.beat = 0.75; g.audio.play('heart'); } }
   }
   assist(a) { let best = null, bd = 0.24; for (const e of this.g.enemies.list) { if (!e.hittable) continue; const dx = e.x - this.x, dy = e.y - e.height * 0.45 - (this.y - 34); if (Math.hypot(dx, dy) > 620) continue; const t = Math.atan2(dy, dx), d = Math.abs(G.U.angDiff(a, t)); if (d < bd) { bd = d; best = t; } } return best; }
-  shoot(w) { this.buffer = 0; w.ammo--; w.cool = 1 / w.def.rate; this.recoil = 1; G.Input.rumble(0.12 + w.def.shake * 0.07, 70); this.g.stats.shots++; this.g.bullets.fire(this, w); this.g.cam.shake(w.def.shake); this.vx -= Math.cos(this.aim) * w.def.shake * 7; this.vy -= Math.sin(this.aim) * w.def.shake * 7; this.g.audio.play('shot_' + w.id); }
-  hurt(n, from, dot) {
+  shoot(w) { this.buffer = 0; w.ammo--; w.cool = 1 / w.def.rate; this.recoil = 1; G.Input.rumble(0.12 + w.def.shake * 0.07, 70); this.g.stats.shots++; this.g.bullets.fire(this, w); G.Net.shot(this, w); this.g.cam.shake(w.def.shake); this.vx -= Math.cos(this.aim) * w.def.shake * 7; this.vy -= Math.sin(this.aim) * w.def.shake * 7; this.g.audio.play('shot_' + w.id); }
+  daze(t) { this.g.dizzy = Math.max(this.g.dizzy, t); }
+  // what the others need to know about me, twenty times a second
+  pack() { const w = this.weapon, r = Math.round; return [this.id, r(this.x), r(this.y), r(this.vx), r(this.vy), r(this.aim * 100), r(this.hp), this.maxHp, (this.moving ? 1 : 0) | (this.sprinting ? 2 : 0) | (this.dead ? 4 : 0) | (this.perks.wick ? 8 : 0) | (this.hurtT > 0 ? 16 : 0), G.Config.weaponOrder.indexOf(w.id), w.level, r(this.reloadK * 100), r(this.down * 10), r(this.rev * 100)]; }
+  // online: lying down until a friend stands close for a few seconds, or until the round is over
+  waiting(dt) {
+    if (!G.Net.on || this.g.ending || this.down <= 0) return; const C = G.Config.net, near = this.g.players.some(p => p !== this && !p.dead && G.U.dist(p, this) < C.reach);
+    if (near) { this.rev += dt / C.help; if (this.rev >= 1) { this.getUp(0.5); G.Net.guest ? G.Net.ask(['say', 'up']) : G.Net.put(['said', this.id, 'up'], null); } } else { this.rev = Math.max(0, this.rev - dt / C.help); this.down -= dt; if (this.down <= 0) { this.down = this.rev = 0; this.g.ui.banner('BURNED OUT', 'You come back when the round is over'); } }
+  }
+  getUp(k) { this.dead = false; this.down = this.rev = 0; this.hp = this.maxHp * k; this.invuln = 2.5; this.sinceHit = 0; this.anim.set('idle', true); this.g.audio.play('perk'); this.g.fx.ring(this.x, this.y, 20, 120, '#ffe667', 0.5, 12); }
+  comeBack() { if (!this.dead || !G.Net.on || this.g.ending) return; const f = this.g.players.find(p => !p.dead); if (f && this.down <= 0) { this.x = f.x + 40; this.y = f.y + 16; this.g.map.col.resolve(this, 14); } G.Net.hush_(() => this.getUp(1)); }
+  hurt(n, from, dot) { G.Net.hush_(() => this.ouch(n, from, dot)); }
+  ouch(n, from, dot) {
     if (this.dead || (this.invuln > 0 && !dot)) return; this.hp -= n; this.sinceHit = 0; const g = this.g;
     if (!dot) { this.invuln = G.Config.player.invuln; this.flash = 0.09; this.hurtT = 0.28; this.anim.set('hurt', true); g.cam.shake(7 + n * 0.2); g.audio.play('hurt'); G.Input.rumble(0.8, 220); const a = from ? Math.atan2(this.y - from.y, this.x - from.x) : 0; this.vx += Math.cos(a) * 260; this.vy += Math.sin(a) * 260; g.fx.blood(this.x, this.y, 44, a, 7); g.hurtFlash = 1; }
     if (this.hp <= 0) this.die();
   }
   die() {
     const g = this.g;
-    if (this.perks.wick) { this.perks.wick = false; this.hp = this.maxHp * 0.6; this.invuln = 3; g.audio.play('perk'); g.ui.banner('RELIT!', 'Your spare wick is used up'); g.fx.ring(this.x, this.y, 20, 260, '#4fb4ff', 0.6, 16); for (const e of g.enemies.list) if (e.hittable && G.U.dist(e, this) < 260) { const a = Math.atan2(e.y - this.y, e.x - this.x); e.kx += Math.cos(a) * 700; e.ky += Math.sin(a) * 700; } return; }
-    this.hp = 0; this.dead = true; this.vx = this.vy = 0; this.cancelReload(); this.anim.set('death', true); g.audio.play('death'); g.fx.smoke(this.x, this.y, 95, 8, 12, '#cfc6d8'); g.onPlayerDeath();
+    if (this.perks.wick) { this.perks.wick = false; this.hp = this.maxHp * 0.6; this.invuln = 3; g.audio.play('perk'); g.ui.banner('RELIT!', 'Your spare wick is used up'); g.fx.ring(this.x, this.y, 20, 260, '#4fb4ff', 0.6, 16); for (const e of g.enemies.list) if (e.hittable && G.U.dist(e, this) < 260) { const a = Math.atan2(e.y - this.y, e.x - this.x); if (e.puppet) { G.Net.ask(['h', e.id, 0.1, a, 700 * e.def.mass, 8, e.x | 0, e.y | 0]); continue; } e.kx += Math.cos(a) * 700; e.ky += Math.sin(a) * 700; } return; }
+    this.hp = 0; this.dead = true; this.vx = this.vy = 0; this.cancelReload(); this.anim.set('death', true); g.audio.play('death'); g.fx.smoke(this.x, this.y, 95, 8, 12, '#cfc6d8');
+    if (!G.Net.on) return g.onPlayerDeath(); g.ui.prompt(null); if (g.players.length > 1) { this.down = G.Config.net.bleed; g.ui.banner("YOU'RE DOWN", 'A friend can relight you by standing close'); G.Net.guest ? G.Net.ask(['say', 'down']) : G.Net.put(['said', this.id, 'down'], null); }
   }
   drawShadow(c) { if (!G.Sprites.sheets.player) G.Paint.shadow(c, G.Paint.hero(this), this.x, this.y, 1, 1, 0.4); }
   draw(c) { c.save(); c.translate(this.x, this.y); c.globalAlpha = this.invuln > 0.8 && Math.floor(this.clock * 14) % 2 ? 0.55 : 1; if (!G.Sprites.draw(c, 'player', this.anim.state, this.anim.t, this.anim.k)) G.Art.player(c, this, 'live'); c.restore(); G.Ink.flash = false; }
@@ -2245,7 +2285,7 @@ window.G = window.G || {};
       think(e, dt, g) {
         if (melee(e, dt)) return; const p = g.player, d = gap(e), m = e.mem; facing(e); m.stare -= dt; m.lunge -= dt;
         if (e.anim.state === 'stare') { stop(e, dt, 20); if (e.anim.done) { e.anim.set('walk'); m.lunge = 1.5; g.audio.play('giggle', e.x); } return; }
-        if (m.stare <= 0 && d > 130 && d < 520 && g.cam.sees(e.x, e.y, -20)) { m.stare = U.rand(7, 13); e.anim.set('stare'); return; }
+        if (m.stare <= 0 && d > 130 && d < 520 && g.seen(e.x, e.y, -20)) { m.stare = U.rand(7, 13); e.anim.set('stare'); return; }
         if (d < e.def.range * e.scale * 0.92) return begin(e);
         const jerk = m.lunge > 0 ? 2.1 : 0.45 + 1.1 * Math.max(0, Math.sin(e.clock * 5.2)) ** 0.6; go(e, steer(e, p.x, p.y), e.speed * jerk, dt, 11);
       }
@@ -2267,7 +2307,7 @@ window.G = window.G || {};
     // Slow, tireless wall of meat; shoves the others along and leans its weight into the swing.
     bloated: {
       think(e, dt, g) {
-        if (melee(e, dt, () => { g.cam.shake(5); g.fx.dust(e.x + e.dir * 50, e.y, 4); if (gap(e) < e.def.range * e.scale * 1.15) g.player.hurt(e.damage, e); })) return;
+        if (melee(e, dt, () => { g.cam.shake(5); g.fx.dust(e.x + e.dir * 50, e.y, 4); g.hitAll(e.x, e.y, e.def.range * e.scale * 1.15, e.damage, e); })) return;
         const p = g.player, d = gap(e); facing(e); if (d < e.def.range * e.scale * 0.85) return begin(e); go(e, steer(e, p.x, p.y), e.speed * (0.6 + 0.7 * Math.abs(Math.sin(e.stride))), dt, 4); if (Math.random() < dt * 1.4) g.map.splat(e.x + U.rand(-16, 16), e.y, U.rand(3, 7), '#a6c93a');
       }
     },
@@ -2276,7 +2316,7 @@ window.G = window.G || {};
       init(e) { e.mem.cd = U.rand(1.5, 4); e.mem.turn = Math.random() < 0.5 ? 1 : -1; },
       think(e, dt, g) {
         const C = G.Config.screamer, p = g.player, a = e.anim, m = e.mem, d = gap(e); if (melee(e, dt)) return; facing(e); m.cd -= dt;
-        if (a.state === 'inhale') { stop(e, dt); if (a.done) { a.set('scream'); m.cd = U.rand(...C.cooldown); g.audio.play('scream', e.x); g.audio.duck(1.6); for (let i = 0; i < 3; i++) g.fx.ring(e.x, e.y, 90, C.radius * (0.45 + i * 0.25), i % 2 ? '#fff' : '#c9a0ff', 0.6 + i * 0.25, 9); if (d < C.radius) g.dizzy = Math.max(g.dizzy, C.disorient * (1 - 0.4 * d / C.radius)); for (const o of g.enemies.list) if (!o.dead && o !== e && U.dist(o, e) < C.radius * 1.6) o.rally = C.rally; } return; }
+        if (a.state === 'inhale') { stop(e, dt); if (a.done) { a.set('scream'); m.cd = U.rand(...C.cooldown); g.audio.play('scream', e.x); g.audio.duck(1.6); for (let i = 0; i < 3; i++) g.fx.ring(e.x, e.y, 90, C.radius * (0.45 + i * 0.25), i % 2 ? '#fff' : '#c9a0ff', 0.6 + i * 0.25, 9); for (const q of g.players) { const z = U.dist(e, q); if (z < C.radius) q.daze(C.disorient * (1 - 0.4 * z / C.radius)); } for (const o of g.enemies.list) if (!o.dead && o !== e && U.dist(o, e) < C.radius * 1.6) o.rally = C.rally; } return; }
         if (a.state === 'scream') { m.brave = 3.2; return stop(e, dt); } m.brave = (m.brave || 0) - dt;
         const see = g.map.col.clear(e.x, e.y, p.x, p.y); if (m.cd <= 0 && d < C.radius * 0.95 && see) return a.set('inhale'); if (d < e.def.range * e.scale) return begin(e);
         let v = steer(e, p.x, p.y); if (see && d < 330 && m.brave <= 0) { const back = d < 210 ? -1 : 0.15; v = { x: v.x * back - v.y * m.turn * 0.8, y: v.y * back + v.x * m.turn * 0.8 }; if (e.bumped) m.turn *= -1; } go(e, v, e.speed * (m.brave > 0 ? 1.5 : 1), dt, 5);
@@ -2293,7 +2333,7 @@ window.G = window.G || {};
           if (e.bump > 2.5 && a.t > 0.12) { a.set('stunned'); e.vx = e.vy = 0; g.cam.shake(16); g.audio.play('slam', e.x); g.fx.dust(e.x, e.y, 10); m.cd = 6; } else if (a.done) { a.set('recover'); m.cd = U.rand(5, 8); } return;
         }
         if (a.state === 'stunned') return stop(e, dt);
-        if (melee(e, dt, () => { const x = e.x + e.dir * 62 * e.scale; g.cam.shake(15); g.audio.play('slam', e.x); g.fx.ring(x, e.y, 4, 110 * e.scale, '#fff4dc', 0.4, 12); g.fx.dust(x, e.y, 12); if (Math.hypot(p.x - x, (p.y - e.y) * 1.2) < 100 * e.scale) p.hurt(e.damage, e); })) return;
+        if (melee(e, dt, () => { const x = e.x + e.dir * 62 * e.scale; g.cam.shake(15); g.audio.play('slam', e.x); g.fx.ring(x, e.y, 4, 110 * e.scale, '#fff4dc', 0.4, 12); g.fx.dust(x, e.y, 12); g.hitAll(x, e.y, 100 * e.scale, e.damage, e, 1.2); })) return;
         facing(e); if (d < e.def.range * e.scale * 0.85) return begin(e); if (m.cd <= 0 && d > 190 && d < 520 && g.map.col.clear(e.x, e.y, p.x, p.y)) { g.audio.play('windup_butcher', e.x); return a.set('rev'); }
         const s = e.stride; go(e, steer(e, p.x, p.y), e.speed * (0.7 + 0.5 * Math.abs(Math.sin(s))), dt, 5); if (Math.floor(s / Math.PI) !== m.foot) { m.foot = Math.floor(s / Math.PI); if (d < 600) { g.cam.shake(2.2); g.audio.play('stomp', e.x); } }
       }
@@ -2327,30 +2367,32 @@ window.G = window.G || {};
       const r = this.def.hit * s, top = Math.min(-r, -this.height + r); return U.segDist(x, y + lift, this.x, this.y - Math.min(r, 14), this.x, this.y + top).d < r ? 'body' : null;
     }
     // a dart: slower for a while, and losing health all the time it lasts
-    drug(w) { this.sleepT = w.def.sleep; this.venom = w.def.venom * (1 + w.level * 0.5); }
-    drugged(dt) { if (this.sleepT <= 0) return; this.sleepT -= dt; this.venomT -= dt; if (this.venomT <= 0) { this.venomT = 0.45; this.g.fx.smoke(this.x, this.y, this.height * 0.8, 1, 5, '#c98af0'); this.takeDamage(this.venom * 0.45, { quiet: true, x: this.x, y: this.y, seep: true }); } }
-    takeDamage(n, o = {}) {
-      if (this.dead) return; const g = this.g, E = G.Config.economy; if (this.boss) { n = Math.min(n, this.maxHp * 0.12) * (g.player.furyT > 0 ? 1.6 : 1); if (o.head && this.anim.state === 'tired') n *= G.Config.boss.weak / 1.6; else if (o.head) n *= 0.75; } else if (g.player.furyT > 0) n = 1e6; this.hp -= n; if (!o.seep) { this.flash = 0.06; g.hitMark = 0.12; g.stats.hits++; }
+    drug(w, by) { if (this.puppet) return G.Net.ask(['d', this.id, w.level]); this.drugBy = by; this.sleepT = w.def.sleep; this.venom = w.def.venom * (1 + w.level * 0.5); }
+    drugged(dt) { if (this.sleepT <= 0) return; this.sleepT -= dt; this.venomT -= dt; if (this.venomT <= 0) { this.venomT = 0.45; this.g.fx.smoke(this.x, this.y, this.height * 0.8, 1, 5, '#c98af0'); this.takeDamage(this.venom * 0.45, { quiet: true, x: this.x, y: this.y, seep: true, by: this.drugBy }); } }
+    takeDamage(n, o = {}) { if (this.puppet) return G.Net.hit(this, n, o); const N = G.Net, at = N.at; N.at = this; N.world_(() => this.wound(n, o)); N.at = at; }
+    // o.by = whoever did it; they get the tickets
+    wound(n, o) {
+      if (this.dead) return; const g = this.g, by = o.by || g.me, mine = by === g.me, E = G.Config.economy; if (this.boss) { n = Math.min(n, this.maxHp * 0.12) * (by.furyT > 0 ? 1.6 : 1); if (o.head && this.anim.state === 'tired') n *= G.Config.boss.weak / 1.6; else if (o.head) n *= 0.75; } else if (by.furyT > 0) n = 1e6; this.hp -= n; if (!o.seep) { this.flash = 0.06; if (mine) { g.hitMark = 0.12; g.stats.hits++; } }
       const m = this.def.mass; this.kx += Math.cos(o.ang || 0) * (o.knock || 0) / m; this.ky += Math.sin(o.ang || 0) * (o.knock || 0) / m;
-      if (!o.quiet) { g.fx.blood(this.x, this.y, Math.max(8, this.y - o.y), o.ang || 0, o.head ? 9 : 4, this.type === 'bloated' && Math.random() < 0.3 ? '#a6c93a' : undefined); g.audio.play(o.head ? 'headhit' : 'hit', this.x); }
+      if (!o.quiet) { G.Net.skip = mine ? null : by.id; g.fx.blood(this.x, this.y, Math.max(8, this.y - o.y), o.ang || 0, o.head ? 9 : 4, this.type === 'bloated' && Math.random() < 0.3 ? '#a6c93a' : undefined); g.audio.play(o.head ? 'headhit' : 'hit', this.x); G.Net.skip = null; }
       if (this.hp <= 0) return this.die(o);
-      if (o.seep) return; if (o.first) g.economy.earn(E.hit);
+      if (o.seep) return; if (o.first) g.pay(by, E.hit);
       if (!this.boss && this.stagger <= 0 && ['walk', 'idle', 'stare', 'inhale'].includes(this.anim.state)) { this.anim.set('hurt', true); this.stagger = m > 2 ? 2.6 : 0.7; } else if (this.stagger <= 0 && m < 2 && this.anim.state === 'windup' && (o.knock || 0) > 85) { this.anim.set('hurt', true); this.stagger = 0.9; }
     }
     die(o) {
-      const g = this.g, E = G.Config.economy; this.dead = true; this.hp = 0; this.deathT = 0; this.anim.set('death', true); this.vx = this.vy = 0; g.stats.kills++; g.audio.play('death_' + this.type, this.x);
-      let p = this.def.kill * this.points; if (o.head) { p += E.headKillBonus; g.stats.heads++; g.fx.confetti(this.x, this.y, this.height * 0.8, 12); g.audio.play('ding', this.x); } if (o.blast) p += E.explosiveBonus;
-      g.killTimes = g.killTimes.filter(t => g.time - t < 0.7); g.killTimes.push(g.time); if (g.killTimes.length === 3) { p += E.multiKillBonus; g.fx.text(this.x, this.y - this.height - 26, 'TRIPLE!', '#ff8fd0', 24); }
-      g.economy.earn(p, this.x, this.y - this.height, o.head ? '#ff8f5c' : '#ffe667'); g.fx.gibs(this.x, this.y, this.height * 0.4, o.blast ? 9 : o.head ? 5 : 3, GIBS[this.type]); g.fx.blood(this.x, this.y, this.height * 0.5, o.ang || 0, 10); g.map.splat(this.x, this.y, U.rand(16, 26) * this.scale, G.Settings.get('blood') ? null : '#ffd23f');
-      g.hitStop = Math.max(g.hitStop, this.def.mass > 5 ? 0.12 : o.head ? 0.045 : 0.02); g.cam.shake(this.def.mass > 5 ? 14 : 2); g.drops.roll(this);
+      const g = this.g, E = G.Config.economy, by = o.by || g.me; this.killer = by; this.dead = true; this.hp = 0; this.deathT = 0; this.anim.set('death', true); this.vx = this.vy = 0; if (by === g.me) g.stats.kills++; else G.Net.to(by.id, ['k', o.head ? 1 : 0]); g.audio.play('death_' + this.type, this.x);
+      let p = this.def.kill * this.points; if (o.head) { p += E.headKillBonus; if (by === g.me) g.stats.heads++; g.fx.confetti(this.x, this.y, this.height * 0.8, 12); g.audio.play('ding', this.x); } if (o.blast) p += E.explosiveBonus;
+      by.kills = (by.kills || []).filter(t => g.time - t < 0.7); by.kills.push(g.time); if (by.kills.length === 3) { p += E.multiKillBonus; g.fx.text(this.x, this.y - this.height - 26, 'TRIPLE!', '#ff8fd0', 24); }
+      g.pay(by, p, this.x, this.y - this.height, o.head ? '#ff8f5c' : '#ffe667'); g.fx.gibs(this.x, this.y, this.height * 0.4, o.blast ? 9 : o.head ? 5 : 3, GIBS[this.type]); g.fx.blood(this.x, this.y, this.height * 0.5, o.ang || 0, 10); g.map.splat(this.x, this.y, U.rand(16, 26) * this.scale, G.Settings.get('blood') ? null : '#ffd23f');
+      if (!G.Net.on) g.hitStop = Math.max(g.hitStop, this.def.mass > 5 ? 0.12 : o.head ? 0.045 : 0.02); g.cam.shake(this.def.mass > 5 ? 14 : 2); g.drops.roll(this);
     }
     burst() { // the Bloated goes off like a party popper full of organs
-      this.burstDone = true; const g = this.g, B = G.Config.bloatedBurst, d = U.dist(this, g.player); g.fx.gibs(this.x, this.y, 50, 14, GIBS.bloated); g.fx.blood(this.x, this.y, 60, 0, 14, '#a6c93a'); g.fx.confetti(this.x, this.y, 60, 20); g.fx.ring(this.x, this.y, 10, B.radius * this.scale, '#c8f07a', 0.4, 12); g.cam.shake(9); g.audio.play('burst', this.x); g.puddles.push({ x: this.x, y: this.y, r: 58 * this.scale, t: B.puddle });
-      if (d < B.radius * this.scale) g.player.hurt(B.damage, this);
-      for (const e of g.enemies.list) if (e !== this && e.hittable && U.dist(e, this) < B.radius * this.scale) e.takeDamage(90, { ang: Math.atan2(e.y - this.y, e.x - this.x), knock: 200, blast: true, x: e.x, y: e.y - 30 });
+      this.burstDone = true; const g = this.g, B = G.Config.bloatedBurst; g.fx.gibs(this.x, this.y, 50, 14, GIBS.bloated); g.fx.blood(this.x, this.y, 60, 0, 14, '#a6c93a'); g.fx.confetti(this.x, this.y, 60, 20); g.fx.ring(this.x, this.y, 10, B.radius * this.scale, '#c8f07a', 0.4, 12); g.cam.shake(9); g.audio.play('burst', this.x); g.puddles.push({ x: this.x, y: this.y, r: 58 * this.scale, t: B.puddle }); G.Net.put(['pd', this.x | 0, this.y | 0, Math.round(58 * this.scale), B.puddle]);
+      g.hitAll(this.x, this.y, B.radius * this.scale, B.damage, this);
+      for (const e of g.enemies.list) if (e !== this && e.hittable && U.dist(e, this) < B.radius * this.scale) e.takeDamage(90, { ang: Math.atan2(e.y - this.y, e.x - this.x), knock: 200, blast: true, x: e.x, y: e.y - 30, by: this.killer });
     }
     update(dt) {
-      this.clock += dt; this.flash = Math.max(0, this.flash - dt); this.anim.update(dt);
+      if (this.puppet) return this.follow(dt); this.clock += dt; this.flash = Math.max(0, this.flash - dt); this.anim.update(dt);
       if (this.dead) { this.deathT += dt; if (this.type === 'bloated' && !this.burstDone && this.anim.k > 0.38) this.burst(); if (this.deathT > DEATH[this.type] + 1.4) { this.fade -= dt * 1.4; if (this.fade <= 0) this.gone = true; } return; }
       this.drugged(dt); if (this.dead) return;
       this.stagger -= dt; this.rally = Math.max(0, this.rally - dt); this.twitchT -= dt; if (this.twitchT <= 0) { this.twitchT = U.rand(0.12, this.type === 'grinning' ? 0.9 : 2); this.twitch = Math.random() < 0.55 ? 0 : U.rand(-0.35, 0.35); }
@@ -2364,7 +2406,7 @@ window.G = window.G || {};
     unstick(dt) {
       if (this.boss) return;
       this.stuckT += dt; if (this.stuckT < 5) return; const moved = Math.hypot(this.x - this.ax, this.y - this.ay), far = U.dist(this, this.g.player); this.stuckT = 0; this.ax = this.x; this.ay = this.y;
-      if (((moved < 24 && far > 170) || far > 1500) && !this.g.cam.sees(this.x, this.y - 40, 60)) { const s = this.g.rounds.pickSpawn(); if (s) { this.x = this.ax = s.x; this.y = this.ay = s.y; this.kx = this.ky = 0; this.anim.set('emerge', true); } }
+      if (((moved < 24 && far > 170) || far > 1500) && !this.g.seen(this.x, this.y - 40, 60)) { const s = this.g.rounds.pickSpawn(); if (s) { this.x = this.ax = s.x; this.y = this.ay = s.y; this.kx = this.ky = 0; this.anim.set('emerge', true); } }
     }
     drawShadow(c) { if (this.under) return; const sp = !G.Sprites.sheets[this.type] && G.Paint.monsterSprite(this); if (!sp || this.anim.state === 'emerge') return; G.Paint.shadow(c, sp, this.x, this.y, this.scale * this.dir, this.scale, 0.38 * this.fade); c.globalAlpha = 0.4 * this.fade; c.fillStyle = '#0d0812'; c.beginPath(); c.ellipse(this.x, this.y, this.def.hit * this.scale, this.def.hit * this.scale * 0.3, 0, 0, 7); c.fill(); c.globalAlpha = 1; }
     draw(c) {
@@ -2377,15 +2419,18 @@ window.G = window.G || {};
   G.EnemyManager = class {
     constructor(game) { this.g = game; this.list = []; this.flowT = 0; }
     get alive() { let n = 0; for (const e of this.list) if (!e.dead) n++; return n; }
-    spawn(type, pos, variant) { const e = new G.Enemy(this.g, type, pos.x, pos.y, variant, this.g.rounds.scaling()); this.list.push(e); this.g.audio.play(type === 'butcher' ? 'arrive_butcher' : e.boss ? 'roar_' + type : 'emerge', e.x); if (e.boss) { e.maxHp = e.hp = Math.round(e.def.hp * (1 + G.Config.boss.hpStep * (this.g.rounds.round / G.Config.boss.every - 1))); e.damage = e.def.damage; e.speed = e.def.speed; this.g.boss.start(e); } return e; }
+    spawn(type, pos, variant) { const e = new G.Enemy(this.g, type, pos.x, pos.y, variant, this.g.rounds.scaling()); this.list.push(e); this.g.audio.play(type === 'butcher' ? 'arrive_butcher' : e.boss ? 'roar_' + type : 'emerge', e.x); if (e.boss) { e.maxHp = e.hp = Math.round(e.def.hp * (1 + G.Config.net.more.boss * (this.g.players.length - 1)) * (1 + G.Config.boss.hpStep * (this.g.rounds.round / G.Config.boss.every - 1))); e.damage = e.def.damage; e.speed = e.def.speed; this.g.boss.start(e); } return e; }
+    target(e) { let best = null, bd = 1e9; for (const p of this.g.players) { if (p.dead) continue; const d = U.dist(e, p) * (e.prey === p ? 0.75 : 1); if (d < bd) { bd = d; best = p; } } e.prey = best; return best || this.g.me; }
     update(dt) {
-      const g = this.g, L = this.list; this.flowT -= dt; if (this.flowT <= 0) { this.flowT = 0.2; g.map.col.buildFlow(g.player.x, g.player.y); }
-      for (const e of L) e.update(dt);
+      const g = this.g, L = this.list; this.flowT -= dt; if (this.flowT <= 0) { this.flowT = 0.2; if (!G.Net.guest) for (const p of g.players) if (!p.dead || p === g.me) { p.flow = p.flow && p.flow.length === g.map.col.flow.length ? p.flow : new Int32Array(g.map.col.flow.length); g.map.col.flow = p.flow; g.map.col.buildFlow(p.x, p.y); } }
+      if (g.players.length < 2 || G.Net.guest) for (const e of L) e.update(dt);
+      else { for (const e of L) { const t = this.target(e); g.player = t; if (t.flow) g.map.col.flow = t.flow; G.Net.at = e; e.update(dt); } g.player = g.me; G.Net.at = null; }      // each monster thinks about its own nearest player
+      if (G.Net.guest) { this.list = L.filter(e => !e.gone); return; }
       for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {        // shoulder room
         const a = L[i], b = L[j]; if (a.dead || b.dead || a.under || b.under) continue; const m = (a.def.body * a.scale + b.def.body * b.scale) * 1.15, dx = b.x - a.x, dy = b.y - a.y; if (Math.abs(dx) > m || Math.abs(dy) > m) continue; const d = Math.hypot(dx, dy) || 0.1; if (d >= m) continue;
         const p = (m - d) * Math.min(1, dt * 12), t = a.def.mass + b.def.mass; a.x -= dx / d * p * b.def.mass / t; a.y -= dy / d * p * b.def.mass / t; b.x += dx / d * p * a.def.mass / t; b.y += dy / d * p * a.def.mass / t;
       }
-      const p = g.player; if (!p.dead) for (const e of L) {      // nobody stands inside the player
+      for (const p of g.players) if (!p.dead) for (const e of L) {      // nobody stands inside the player
         if (e.dead || e.under || e.z > 10) continue; const m = e.def.body * e.scale + 12, dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy); if (d >= m) continue;
         const a = d > 0.01 ? Math.atan2(dy, dx) : e.id * 2.4; e.x = p.x + Math.cos(a) * m; e.y = p.y + Math.sin(a) * m; g.map.col.resolve(e, e.def.body);
       }
@@ -2399,12 +2444,12 @@ window.G = window.G || {};
 window.G = window.G || {};
 G.Rounds = class {
   constructor(game) { this.g = game; this.round = 0; this.phase = 'rest'; this.timer = G.Config.rounds.firstDelay; this.queue = []; this.spawnT = 0; this.hushT = 0; this.hushIn = 40; }
-  scaling() { const C = G.Config.rounds, r = Math.max(0, this.round - 1); return { hp: 1 + C.hpPerRound * r + C.hpCurve * r * r, speed: Math.min(C.speedMax, 1 + C.speedPerRound * r), damage: Math.min(C.damageMax, 1 + C.damagePerRound * r) }; }
+  scaling() { const C = G.Config.rounds, r = Math.max(0, this.round - 1); return { hp: (1 + C.hpPerRound * r + C.hpCurve * r * r) * (1 + G.Config.net.more.hp * (this.g.players.length - 1)), speed: Math.min(C.speedMax, 1 + C.speedPerRound * r), damage: Math.min(C.damageMax, 1 + C.damagePerRound * r) }; }
   get bossType() { return this.g.map.data.boss || 'giggles'; }
   get weights() { return { ...G.Config.rounds.weights, ...this.g.map.data.weights }; }
-  get remaining() { return this.queue.length + this.g.enemies.alive; }
+  get remaining() { return G.Net.guest ? this.left || 0 : this.queue.length + this.g.enemies.alive; }
   plan(r) {
-    const C = G.Config.rounds, E = G.Config.enemies, V = G.Config.variants, n = Math.min(C.maxCount, Math.round(C.baseCount + C.perRound * (r - 1) + C.curve * r * r)), q = []; let title = '', w = {}; const W = this.weights; if (r % G.Config.boss.every === 0) return { q: [[this.bossType, null]], title: E[this.bossType].name.toUpperCase() };
+    const C = G.Config.rounds, E = G.Config.enemies, V = G.Config.variants, n = Math.round(Math.min(C.maxCount, Math.round(C.baseCount + C.perRound * (r - 1) + C.curve * r * r)) * (1 + G.Config.net.more.count * (this.g.players.length - 1))), q = []; let title = '', w = {}; const W = this.weights; if (r % G.Config.boss.every === 0) return { q: [[this.bossType, null]], title: E[this.bossType].name.toUpperCase() };
     if (r % C.stampedeEvery === 0) { title = 'THE STAMPEDE'; w = { crawler: 1 }; }
     else { for (const k in W) if (r >= E[k].from) w[k] = W[k] * (k === 'grinning' ? 1 : Math.min(1.5, 0.45 + (r - E[k].from) * 0.2)); const fresh = Object.keys(E).find(k => E[k].from === r && r > 1 && (W[k] || k === 'butcher')); if (fresh) title = E[fresh].name.toUpperCase(); }
     const vc = r < 3 ? 0 : Math.min(C.variantMax, C.variantChance * r);
@@ -2417,9 +2462,9 @@ G.Rounds = class {
   begin() { this.round++; this.progress(); const { q, title } = this.next || this.plan(this.round); this.next = null; this.queue = q; this.phase = 'wave'; this.spawnT = 0.4; this.g.ui.roundCard(this.round, title); this.g.audio.play(title ? 'round_special' : 'round_start'); this.g.audio.setRound(this.round); this.hushIn = this.round > 2 ? G.U.rand(12, 40) : 999; }
   // remember how far this park has been taken, and say so when it opens another one
   progress() { const S = G.Settings, key = this.g.mapKey, was = Object.keys(G.Maps).filter(k => !S.unlocked(k)); S.reach(key, this.round); const now = was.filter(k => S.unlocked(k)); if (now.length) setTimeout(() => { this.g.ui.toast(`New park unlocked: ${G.Maps[now[0]].name}!`, 4200); this.g.audio.play('perk'); }, 2700); }
-  cap() { const C = G.Config.rounds; return Math.min(G.Input.touch ? C.aliveMaxTouch : C.aliveMax, Math.round(C.aliveBase + C.alivePerRound * this.round)); }
+  cap() { const C = G.Config.rounds; return Math.min(G.Input.touch ? C.aliveMaxTouch : C.aliveMax, Math.round(C.aliveBase + C.alivePerRound * this.round)) + G.Config.net.more.alive * (this.g.players.length - 1); }
   pickSpawn() {
-    const g = this.g, p = g.player, S = g.map.spawns.filter(s => g.map.open.has(s.zone) && s.cool <= 0).map(s => ({ s, d: G.U.dist(s, p), seen: g.cam.sees(s.x, s.y - 30, 30) })); if (!S.length) return null; S.sort((a, b) => a.d - b.d);
+    const g = this.g, p = g.someone(), S = g.map.spawns.filter(s => g.map.open.has(s.zone) && s.cool <= 0).map(s => ({ s, d: G.U.dist(s, p), seen: g.seen(s.x, s.y - 30, 30) })); if (!S.length) return null; S.sort((a, b) => a.d - b.d);
     const hid = S.filter(o => !o.seen && o.d > 240); if (hid.length) return G.U.pick(hid.slice(0, 4)).s; const far = S.filter(o => o.d > 300); return (far.length ? G.U.pick(far.slice(-3)) : S[S.length - 1]).s;
   }
   update(dt) {
@@ -2428,31 +2473,37 @@ G.Rounds = class {
     if (this.phase === 'rest') { this.timer -= dt; if (this.timer <= 0) this.begin(); return; }
     this.hushIn -= dt; if (this.hushIn <= 0) { this.hushIn = 999; this.hushT = 3.6; g.audio.duck(3.8); g.audio.play('creak'); }        // the music dies and the lights go with it
     this.spawnT -= dt;
-    if (this.queue.length && this.spawnT <= 0 && G.Config.bosses[this.queue[0][0]]) { const boss = this.queue[0][0]; const p = g.player, a = Math.random() * 6.28, s = { x: p.x + Math.cos(a) * 270, y: p.y + Math.sin(a) * 200 }; if (this.round_t === undefined) { this.round_t = 1.8; g.ui.toast(G.Config.bosses[boss].gone); g.audio.duck(2.6); g.audio.play('laugh'); } if ((this.round_t -= dt) > 0) return; this.round_t = undefined; g.map.col.resolve(s, 60); this.queue.shift(); g.enemies.spawn(boss, s, null); return; }
+    if (this.queue.length && this.spawnT <= 0 && G.Config.bosses[this.queue[0][0]]) { const boss = this.queue[0][0]; const p = g.someone(), a = Math.random() * 6.28, s = { x: p.x + Math.cos(a) * 270, y: p.y + Math.sin(a) * 200 }; if (this.round_t === undefined) { this.round_t = 1.8; g.ui.toast(G.Config.bosses[boss].gone); g.audio.duck(2.6); g.audio.play('laugh'); } if ((this.round_t -= dt) > 0) return; this.round_t = undefined; g.map.col.resolve(s, 60); this.queue.shift(); g.enemies.spawn(boss, s, null); return; }
     if (this.queue.length && this.spawnT <= 0 && g.enemies.alive < this.cap()) { const s = this.pickSpawn(); if (s) { const [t, v] = this.queue.shift(); g.enemies.spawn(t, s, v); s.cool = 1.3; } this.spawnT = Math.max(C.spawnGapMin, C.spawnGap - C.spawnGapStep * this.round) * G.U.rand(0.6, 1.3); }
     if (!this.queue.length && !g.enemies.alive) this.end();
   }
   // paint the next round's special monsters during the break, and let go of ones no longer needed
-  warm() {
-    this.next = this.plan(this.round + 1); const P = G.Paint, need = new Set(this.next.q.filter(x => x[1]).map(x => x[0] + '/' + x[1])); for (const k of [...P.cache.keys()]) { const m = k.split('/'); if (m[0] === 'm' && m[2] && m[2] !== 'torn' && !need.has(m[1] + '/' + m[2])) P.cache.delete(k); }
+  warm() { this.next = this.plan(this.round + 1); this.need = [...new Set(this.next.q.filter(x => x[1]).map(x => x[0] + '/' + x[1]))]; G.Net.put(['nx', this.need]); this.paint(this.need); }
+  paint(list) {
+    const P = G.Paint, need = new Set(list); for (const k of [...P.cache.keys()]) { const m = k.split('/'); if (m[0] === 'm' && m[2] && m[2] !== 'torn' && !need.has(m[1] + '/' + m[2])) P.cache.delete(k); }
     const till = -this.round % G.Config.boss.every + G.Config.boss.every; if (till <= 2) P.queue([...P.monsterJobs(this.bossType, null), ...P.monsterJobs(this.bossType, 'torn')]);
     P.queue([...need].flatMap(k => P.monsterJobs(...k.split('/'))));
   }
   end() {
-    const g = this.g, E = G.Config.economy, b = E.roundBonus + E.roundBonusStep * (this.round - 1); this.phase = 'rest'; this.timer = G.Config.rounds.intermission; g.economy.earn(b); g.ui.banner('ROUND ' + this.round + ' SURVIVED', '+' + b + ' tickets. Shop while you can'); g.audio.play('round_end'); g.map.fadeDecals(); this.warm();
-    if (this.round % G.Config.rounds.stampedeEvery === 0 && this.round % G.Config.boss.every) g.drops.spawn('ammo', g.player.x + 60, g.player.y);
+    const g = this.g, E = G.Config.economy, b = E.roundBonus + E.roundBonusStep * (this.round - 1); this.phase = 'rest'; this.timer = G.Config.rounds.intermission; g.payAll(b); g.me.comeBack(); g.ui.banner('ROUND ' + this.round + ' SURVIVED', '+' + b + ' tickets. Shop while you can'); g.audio.play('round_end'); g.map.fadeDecals(); this.warm();
+    if (this.round % G.Config.rounds.stampedeEvery === 0 && this.round % G.Config.boss.every) { const p = g.someone(); g.drops.spawn('ammo', p.x + 60, p.y); }
   }
 };
 /* Power-ups that fall from monsters. */
 G.Drops = class {
   constructor(game) { this.g = game; this.list = []; this.since = 0; }
   roll(e) { this.since++; const E = G.Config.economy; if (Math.random() < E.dropChance * (e.variant ? 3 : 1) || this.since >= E.dropPity) this.spawn(G.U.pick(Object.keys(G.Config.drops)), e.x, e.y); }
-  spawn(type, x, y) { this.since = 0; const o = { type, x, y, t: 20 }; this.g.map.col.resolve(o, 24); this.list.push(o); this.g.audio.play('drop', x); }
-  update(dt) { const g = this.g, p = g.player; this.list = this.list.filter(d => { d.t -= dt; if (!p.dead && Math.hypot(d.x - p.x, d.y - p.y) < 46) { this.take(d); return false; } return d.t > 0; }); }
-  take(d) {
+  spawn(type, x, y) { this.since = 0; const o = { id: this.n = (this.n || 0) + 1, type, x, y, t: 20 }; this.g.map.col.resolve(o, 24); this.list.push(o); G.Net.hush_(() => this.g.audio.play('drop', x)); G.Net.put(['dr', o.id, type, o.x | 0, o.y | 0], null); }
+  update(dt) { const g = this.g; this.list = this.list.filter(d => { d.t -= dt; const p = !G.Net.guest && g.players.find(p => !p.dead && Math.hypot(d.x - p.x, d.y - p.y) < 46); if (p) { this.take(d, p); return false; } return d.t > 0; }); }
+  take(d, p) {
+    const g = this.g; G.Net.put(['tk', d.id], null); this.apply(d); if (d.type === 'fury') for (const q of g.players) q.furyT = G.Config.drops.fury.time;
+    if (d.type === 'boom') for (const e of [...g.enemies.list]) if (!e.dead) e.takeDamage(e.type === 'butcher' ? e.maxHp * 0.6 : e.boss ? e.maxHp * 0.12 : 1e6, { ang: Math.random() * 6, knock: 100, quiet: true, x: e.x, y: e.y, by: p });
+  }
+  // the good it does, for everybody in the park
+  apply(d) {
     const g = this.g, D = G.Config.drops[d.type]; g.audio.play('powerup'); g.ui.banner(D.name + '!', { ammo: 'All weapons refilled', double: 'Everything pays twice', boom: 'Every monster on stage drops dead', fury: 'One hit kills' }[d.type]); g.fx.confetti(d.x, d.y, 40, 24);
-    if (d.type === 'ammo') g.player.weapons.forEach(w => w.refill()); else if (d.type === 'double') g.economy.doubleT = D.time; else if (d.type === 'fury') g.player.furyT = D.time;
-    else { g.cam.shake(18); g.audio.play('explode'); g.whiteout = 0.6; for (const e of [...g.enemies.list]) if (!e.dead) e.takeDamage(e.type === 'butcher' ? e.maxHp * 0.6 : e.boss ? e.maxHp * 0.12 : 1e6, { ang: Math.random() * 6, knock: 100, quiet: true, x: e.x, y: e.y }); }
+    if (d.type === 'ammo') g.me.weapons.forEach(w => w.refill()); else if (d.type === 'double') g.economy.doubleT = D.time; else if (d.type === 'fury') g.me.furyT = D.time;
+    else { g.cam.shake(18); g.audio.play('explode'); g.whiteout = 0.6; }
   }
   draw(c, t) { const I = G.Ink; for (const d of this.list) { if (d.t < 5 && Math.floor(t * 8) % 2) continue; const D = G.Config.drops[d.type], y = d.y - 34 + Math.sin(t * 4 + d.x) * 6; I.begin(5); c.globalAlpha = 0.35; I.blob(c, d.x, d.y, 26, 10, D.color, 0); c.globalAlpha = 1; const q = []; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 + t, r = i % 2 ? 25 : 31; q.push([d.x + Math.cos(a) * r, y + Math.sin(a) * r]); } I.poly(c, q, '#fff4dc', 3); I.blob(c, d.x, y, 20, 20, D.color, 3); I.text(c, { ammo: 'MAX', double: 'x2', boom: '!!', fury: 'KO' }[d.type], d.x, y + 1, d.type === 'ammo' ? 16 : 21, '#fff', 5); } }
 };
@@ -2465,13 +2516,15 @@ window.G = window.G || {};
   /* Marks that warn first and hurt after: circles (balloons, landings) and lines (ground spikes). */
   G.Hazards = class {
     constructor(game) { this.g = game; this.list = []; }
-    circle(x, y, r, delay, dmg, o = {}) { this.list.push({ kind: 'circle', x, y, r, delay, dmg, t: 0, ...o }); }
-    line(x, y, ang, len, delay, dmg) { this.list.push({ kind: 'line', x, y, ang, len, r: 24, delay, dmg, t: 0 }); }
+    // the host's marks appear on every screen; each player dodges their own copy
+    mark(h) { this.list.push(h); if (h.tentacle || !G.Net.host) return; const { owner, t, ...o } = h; for (const k in o) if (typeof o[k] === 'number') o[k] = Math.round(o[k] * 100) / 100; if (owner) o.who = owner.id; G.Net.put(['hz', o], null); }
+    circle(x, y, r, delay, dmg, o = {}) { this.mark({ kind: 'circle', x, y, r, delay, dmg, t: 0, ...o }); }
+    line(x, y, ang, len, delay, dmg) { this.mark({ kind: 'line', x, y, ang, len, r: 24, delay, dmg, t: 0 }); }
     // a roar: a ring that spreads out from x,y. Stand in one of the gaps (angles) as it passes
-    wave(x, y, gaps, delay, speed, dmg) { this.list.push({ kind: 'wave', x, y, gaps, delay, speed, dmg, r: 60, half: 0.34, t: 0 }); }
+    wave(x, y, gaps, delay, speed, dmg) { this.mark({ kind: 'wave', x, y, gaps, delay, speed, dmg, r: 60, half: 0.34, t: 0 }); }
     spread(h, dt) { h.t += dt; if (h.t < h.delay) return; h.r += h.speed * dt; if (h.r > 620) h.end = -1; const p = this.g.player, dx = p.x - h.x, dy = (p.y - h.y) / 0.8, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx); if (!h.hit && Math.abs(d - h.r) < 20 && !h.gaps.some(q => Math.abs(U.angDiff(q, a)) < h.half + 6 / d)) { h.hit = true; p.hurt(h.dmg, h); } }
     update(dt) {
-      const g = this.g, p = g.player; this.list = this.list.filter(h => !h.owner || h.hit || (!h.owner.dead && (h.owner.anim.state === 'windup' || h.owner.anim.state === 'strike')));
+      const g = this.g, p = g.player; this.list = this.list.filter(h => !h.owner || h.hit || (!h.owner.dead && (h.owner.puppet ? h.owner.anim.state !== 'hurt' : h.owner.anim.state === 'windup' || h.owner.anim.state === 'strike')));
       for (const h of this.list) {
         if (h.kind === 'wave') { this.spread(h, dt); continue; }
         h.t += dt; if (h.hit || h.t < h.delay) continue; h.hit = true; h.end = h.t + 0.45; let in_ = false;
@@ -2507,14 +2560,17 @@ window.G = window.G || {};
   G.Boss = class {
     constructor(game) { this.g = game; this.e = null; this.ring = null; this.el = document.getElementById('boss'); this.el.classList.remove('on'); }
     get up() { return !!this.e; }
-    start(e) { const g = this.g; this.e = e; this.ring = { x: g.player.x, y: g.player.y, r: G.Config.boss.ring, k: 0 }; document.getElementById('boss-name').textContent = e.def.name; this.el.classList.add('on'); g.audio.setBoss(true); }
+    start(e, at) {
+      const g = this.g; this.e = e; if (!at) { const p = g.someone(); at = { x: p.x, y: p.y }; } this.ring = { x: at.x, y: at.y, r: G.Config.boss.ring, k: 0 };
+      const p = g.me; if (G.Net.on && Math.hypot(p.x - at.x, (p.y - at.y) / 0.86) > this.ring.r - 60) G.Net.hush_(() => { const a = p.id * 2.1 + 0.6; g.fx.smoke(p.x, p.y, 30, 8, 14, '#fff'); p.x = at.x + Math.cos(a) * 110; p.y = at.y + Math.sin(a) * 80; g.map.col.resolve(p, 16); g.cam.snap(p, g.map); g.fx.smoke(p.x, p.y, 30, 8, 14, '#fff'); g.ui.toast('Everybody on stage!'); });      // no sitting this one out
+      document.getElementById('boss-name').textContent = e.def.name; this.el.classList.add('on'); g.audio.setBoss(true); }
     // both of them stay inside the footlights
     hold(o, pad) { const R = this.ring; if (!R || R.k < 1) return; const dx = o.x - R.x, dy = (o.y - R.y) / 0.86, d = Math.hypot(dx, dy), m = R.r - pad; if (d > m) { o.x = R.x + dx / d * m; o.y = R.y + dy / d * m * 0.86; } }
     update(dt) {
       if (!this.e) { if (this.ring) { this.ring.k -= dt * 1.4; if (this.ring.k <= 0) this.ring = null; } return; }
-      const g = this.g, e = this.e; this.ring.k = Math.min(1, this.ring.k + dt * 0.9); this.hold(g.player, 20); if (!e.dead && e.z < 1) this.hold(e, 40);
+      const g = this.g, e = this.e; this.ring.k = Math.min(1, this.ring.k + dt * 0.9); this.hold(g.me, 20); if (!e.puppet && !e.dead && e.z < 1) this.hold(e, 40);
       const k = Math.round(Math.max(0, e.hp / e.maxHp) * 200) / 2; if (k !== this.k) { this.k = k; document.getElementById('boss-hp').style.width = k + '%'; }
-      if (e.dead) { this.e = null; this.el.classList.remove('on'); g.audio.setBoss(false); g.hazards.list.length = 0; for (const o of g.enemies.list) if (!o.dead && o !== e) o.takeDamage(1e6, { ang: 0, knock: 0, quiet: true, x: o.x, y: o.y }); const C = G.Config.boss; g.economy.earn(C.reward); g.ui.banner('SHOW OVER!', `${G.Config.bosses[e.type].down}. +${C.reward} tickets`); for (let i = 0; i < 5; i++) g.fx.confetti(e.x, e.y, 60 + i * 30, 26); g.drops.spawn('ammo', e.x - 60, e.y + 40); g.drops.spawn('double', e.x + 60, e.y + 40); }
+      if (e.dead) { this.e = null; this.el.classList.remove('on'); g.audio.setBoss(false); g.hazards.list.length = 0; if (e.puppet) return; for (const o of g.enemies.list) if (!o.dead && o !== e) o.takeDamage(1e6, { ang: 0, knock: 0, quiet: true, x: o.x, y: o.y }); const C = G.Config.boss; g.payAll(C.reward); g.ui.banner('SHOW OVER!', `${G.Config.bosses[e.type].down}. +${C.reward} tickets`); for (let i = 0; i < 5; i++) g.fx.confetti(e.x, e.y, 60 + i * 30, 26); g.drops.spawn('ammo', e.x - 60, e.y + 40); g.drops.spawn('double', e.x + 60, e.y + 40); }
     }
     draw(c, t, front) { // footlights round the edge; the near half is drawn over the action
       const R = this.ring; if (!R) return; const n = 44, k = U.ease(U.clamp(R.k, 0, 1)); for (let i = 0; i < n; i++) { const a = i / n * U.TAU, s = Math.sin(a); if ((s > 0) !== front) continue; const x = R.x + Math.cos(a) * R.r, y = R.y + s * R.r * 0.86, on = (Math.floor(t * 5) + i) % 3; if (!this.g.cam.sees(x, y, 60)) continue; c.globalAlpha = k; G.Ink.begin(i); G.Ink.poly(c, [[x - 11, y], [x + 11, y], [x + 8, y - 17 * k], [x - 8, y - 17 * k]], i % 2 ? '#9c342a' : '#c79b42', 2.4); if (on) { G.PropGlow(c, x, y - 22, 40); G.Ink.dot(c, x, y - 20 * k, 5, '#fff2c0'); } } c.globalAlpha = 1;
@@ -2531,7 +2587,7 @@ window.G = window.G || {};
       switch (a.state) {
         case 'roar': case 'recover': case 'land': return still();
         case 'tired': still(); if (Math.random() < dt * 5) g.fx.smoke(e.x + e.dir * 20, e.y, 150, 1, 9, '#fff'); return;
-        case 'windup': still(); if (a.t < 0.2) face(); if (a.done) { a.set('strike'); g.cam.shake(17); g.audio.play('slam', e.x); g.fx.ring(e.x + e.dir * 70, e.y, 5, 130, '#ddd2b8', 0.4, 12); if (d < 135) p.hurt(e.damage, e); m.cd = 1.5 * fast; } return;
+        case 'windup': still(); if (a.t < 0.2) face(); if (a.done) { a.set('strike'); g.cam.shake(17); g.audio.play('slam', e.x); g.fx.ring(e.x + e.dir * 70, e.y, 5, 130, '#ddd2b8', 0.4, 12); g.hitAll(e.x, e.y, 135, e.damage, e); m.cd = 1.5 * fast; } return;
         case 'strike': still(); if (a.done) a.set('recover'); return;
         case 'throw': still(); face(); if (a.k > 0.55 && !m.thrown) { m.thrown = true; g.audio.play('swap'); const n = 3 + m.stage * 2; for (let i = 0; i < n; i++) { const q = Math.random() * U.TAU, r = i ? U.rand(70, 250) : 0, o = { x: p.x + p.vx * 0.5 + Math.cos(q) * r, y: p.y + p.vy * 0.5 + Math.sin(q) * r * 0.8 }; g.hazards.circle(o.x, o.y, 72, 1.15 + i * 0.13, B.balloon, { balloon: U.pick(['#c04848', '#d0a23c', '#4f8caa', '#7a9a4c', '#8a5a9a']), fx: e.x, fy: e.y - 130 }); } } if (a.done) { a.set('walk'); m.cd = 1.7 * fast; } return;
         case 'crouch': still(); face(); if (a.done) { m.sx = e.x; m.sy = e.y; const o = { x: p.x + p.vx * 0.35, y: p.y + p.vy * 0.35 }; g.map.col.resolve(o, 30); g.boss.hold(o, 60); m.tx = o.x; m.ty = o.y; e.dir = o.x < e.x ? -1 : 1; g.hazards.circle(o.x, o.y, 118, G.Config.boss.hop, B.leap); a.set('hop'); g.audio.play('boing', e.x); g.fx.dust(e.x, e.y, 8); } return;
@@ -2554,6 +2610,10 @@ window.G = window.G || {};
   const U = G.U;
   G.ParkEvents = class {
     constructor(game) { this.g = game; this.lanes = game.map.data.lanes || []; this.eels = (game.map.data.pools || []).filter(p => p.eel); this.beast = null; this.t = -U.rand(16, 24); this.told = false; this.live = 0; }
+    // the host decides when; loose() and wake() then play out on every screen
+    loose(L, back) { this.beast = { x0: back ? L[1] : L[0], x1: back ? L[0] : L[1], y: L[2], x: back ? L[1] : L[0], dir: back ? -1 : 1, wait: G.Config.runaway.warn, stride: 0, hit: new Set(), kind: 0 }; this.g.audio.play('bell', this.beast.x); if (!this.told) { this.told = true; this.g.ui.toast('Runaway! Get off the red track'); } }
+    wake() { this.live = 1; this.t = 0; this.g.audio.play('eels'); if (!this.told) { this.told = true; this.g.ui.toast('The eels are awake! Get out of the water'); } }
+    get prey() { return G.Net.guest ? [this.g.me] : [this.g.me, ...this.g.enemies.list]; }
     get busy() { return this.g.rounds.phase !== 'wave' || this.g.boss.up; }
     update(dt) { if (this.lanes.length) this.runaway(dt); if (this.eels.length) this.shock(dt); }
 
@@ -2561,22 +2621,22 @@ window.G = window.G || {};
     runaway(dt) {
       const g = this.g, p = g.player, C = G.Config.runaway; let b = this.beast;
       if (!b) {
-        if (this.busy) return; this.t += dt; if (this.t < 0) return; this.t = -U.rand(...C.gap);
+        if (this.busy || G.Net.guest) return; this.t += dt; if (this.t < 0) return; this.near = g.someone(); this.t = -U.rand(...C.gap);
         const L = this.lanes.filter(l => g.map.open.has(l[3])).sort((q, r) => this.far(q) - this.far(r))[0]; if (!L || this.far(L) > 700) return; const back = Math.random() < 0.5;
-        b = this.beast = { x0: back ? L[1] : L[0], x1: back ? L[0] : L[1], y: L[2], x: back ? L[1] : L[0], dir: back ? -1 : 1, wait: C.warn, stride: 0, hit: new Set(), kind: 0 }; g.audio.play('bell', b.x); if (!this.told) { this.told = true; g.ui.toast('Runaway! Get off the red track'); } return;
+        this.loose(L, back); G.Net.put(['rb', L, back], null); return;
       }
       if (b.wait > 0) { b.wait -= dt; if (Math.random() < dt * 14) { g.fx.dust(b.x0, b.y, 1); } if (b.wait < 0.5 && !b.roared) { b.roared = true; g.audio.play('runaway', b.x); } return; }
       b.x += b.dir * C.speed * dt; b.stride += dt * 2.6; if (Math.random() < dt * 40) g.fx.dust(b.x - b.dir * 60, b.y, 1); if (g.cam.sees(b.x, b.y, 80)) g.cam.shake(dt * 40);
-      for (const o of [p, ...g.enemies.list]) { if (o.dead || b.hit.has(o) || Math.abs(o.x - b.x) > 92 || Math.abs(o.y - b.y) > C.width + 6) continue; b.hit.add(o); const side = o.y < b.y ? -1 : 1; if (o === p) { p.hurt(C.damage, { x: b.x - b.dir * 60, y: b.y }); p.vy += side * 420; } else if (o.hittable) o.takeDamage(C.crush, { ang: Math.atan2(side * 0.7, b.dir), knock: 420, blast: true, x: o.x, y: o.y - 40 }); }
+      for (const o of this.prey) { if (o.dead || b.hit.has(o) || Math.abs(o.x - b.x) > 92 || Math.abs(o.y - b.y) > C.width + 6) continue; b.hit.add(o); const side = o.y < b.y ? -1 : 1; if (o === p) { p.hurt(C.damage, { x: b.x - b.dir * 60, y: b.y }); p.vy += side * 420; } else if (o.hittable) o.takeDamage(C.crush, { ang: Math.atan2(side * 0.7, b.dir), knock: 420, blast: true, x: o.x, y: o.y - 40 }); }
       if ((b.x1 - b.x) * b.dir <= 0) { g.fx.dust(b.x1, b.y, 12); g.cam.shake(g.cam.sees(b.x1, b.y, 60) ? 8 : 0); g.audio.play('slam', b.x1); this.beast = null; }
     }
-    far(l) { const p = this.g.player; return Math.hypot(Math.max(l[0] - p.x, 0, p.x - l[1]), l[2] - p.y); }
+    far(l) { const p = this.near || this.g.me; return Math.hypot(Math.max(l[0] - p.x, 0, p.x - l[1]), l[2] - p.y); }
 
     /* ---- aquarium ---- */
     shock(dt) {
-      const g = this.g, p = g.player, C = G.Config.eels; if (this.live === 0 && this.t < 0) { if (this.busy && !g.boss.up) return; this.t += dt; if (this.t >= 0) { this.live = 1; this.t = 0; g.audio.play('eels'); if (!this.told) { this.told = true; g.ui.toast('The eels are awake! Get out of the water'); } } return; }
+      const g = this.g, p = g.player, C = G.Config.eels; if (this.live === 0) { if (G.Net.guest || (this.busy && !g.boss.up)) return; this.t += dt; if (this.t >= 0) { this.wake(); G.Net.put(['ee'], null); } return; }
       this.t += dt; if (this.live === 1) { if (this.t > C.warn) { this.live = 2; this.t = 0; this.tick = 0; g.audio.play('zap', p.x); } return; }
-      this.tick -= dt; if (this.tick <= 0) { this.tick = 0.4; for (const o of [p, ...g.enemies.list]) { if (o.dead || !o.wet?.eel) continue; g.fx.sparks(o.x, o.y, 40, Math.random() * 6, 7); if (o === p) p.hurt(C.damage, null); else if (o.hittable) o.takeDamage(o.boss ? 60 : C.fry, { ang: 0, knock: 0, quiet: true, x: o.x, y: o.y }); } if (p.wet?.eel) g.audio.play('zap', p.x); }
+      this.tick -= dt; if (this.tick <= 0) { this.tick = 0.4; for (const o of this.prey) { if (o.dead || !o.wet?.eel) continue; g.fx.sparks(o.x, o.y, 40, Math.random() * 6, 7); if (o === p) p.hurt(C.damage, null); else if (o.hittable) o.takeDamage(o.boss ? 60 : C.fry, { ang: 0, knock: 0, quiet: true, x: o.x, y: o.y }); } if (p.wet?.eel) g.audio.play('zap', p.x); }
       if (this.t > C.last) { this.live = 0; this.t = -U.rand(...C.gap); }
     }
 
@@ -2619,7 +2679,7 @@ window.G = window.G || {};
       const p = g.player, a = e.anim, m = e.mem, d = U.dist(e, p), C = G.Config.spit; m.cd -= dt;
       if (a.state === 'windup') { stop(e, dt); facing(e); if (a.done) { a.set('strike'); g.audio.play('attack_angler', e.x); if (d < e.def.range * e.scale * 1.15) p.hurt(e.damage, e); } return; } if (a.state === 'strike') { stop(e, dt); if (a.done) a.set('recover'); return; } if (a.state === 'recover' || a.state === 'hurt') return stop(e, dt);
       if (a.state === 'throw') { stop(e, dt); facing(e); if (a.k > 0.5 && !m.spat) { m.spat = true; g.audio.play('spit', e.x); const n = e.variant === 'crowned' ? 3 : g.rounds.round > 11 ? 2 : 1; for (let i = 0; i < n; i++) { const q = Math.random() * 6.28, r = i ? 95 : 0; g.hazards.circle(p.x + p.vx * 0.4 + Math.cos(q) * r, p.y + p.vy * 0.4 + Math.sin(q) * r, C.radius, C.flight + i * 0.15, C.damage * Math.min(1.8, e.damage / e.def.damage), { glob: true, fx: e.x + e.dir * 40 * e.scale, fy: e.y - 60 * e.scale }); } } if (a.done) { a.set('walk'); m.cd = U.rand(...C.gap); } return; }
-      facing(e); const see = g.map.col.clear(e.x, e.y, p.x, p.y); if (d < e.def.range * e.scale * 0.9) { a.set('windup'); g.audio.play('windup_any', e.x); return; } if (m.cd <= 0 && see && d < 460 && g.cam.sees(e.x, e.y - 40, 0)) { m.spat = false; return a.set('throw'); }
+      facing(e); const see = g.map.col.clear(e.x, e.y, p.x, p.y); if (d < e.def.range * e.scale * 0.9) { a.set('windup'); g.audio.play('windup_any', e.x); return; } if (m.cd <= 0 && see && d < 460 && g.seen(e.x, e.y - 40, 0)) { m.spat = false; return a.set('throw'); }
       let v = steer(e, p.x, p.y); if (see && d < 340) { const back = d < 200 ? -0.55 : 0.1; v = { x: v.x * back - v.y * m.turn * 0.7, y: v.y * back + v.x * m.turn * 0.7 }; if (e.bumped) m.turn *= -1; } go(e, v, e.speed, dt, 5);
     }
   };
@@ -2638,7 +2698,7 @@ window.G = window.G || {};
         case 'roar': still(); if (m.rings > 0 && a.t > m.ringT) { m.rings--; m.ringT += 0.62; g.audio.play('roar_mange', e.x); const n = 2 + (Math.random() * 2 | 0), q = Math.random() * U.TAU, gaps = []; gaps.push(Math.atan2(p.y - e.y, p.x - e.x) + U.rand(-1.1, 1.1)); for (let i = 1; i < n; i++) gaps.push(gaps[0] + i / n * U.TAU + U.rand(-0.3, 0.3)); void q; g.hazards.wave(e.x, e.y, gaps, 0.45, 300 + m.stage * 25, B.roar); } return;
         case 'recover': case 'land': return still();
         case 'tired': still(); if (Math.random() < dt * 4) g.fx.smoke(e.x + e.dir * 130, e.y, 60, 1, 8, '#fff'); return;
-        case 'windup': still(); if (a.t < 0.15) face(); if (a.done) { a.set('strike'); g.cam.shake(14); g.audio.play('attack_mange', e.x); if (d < 150) p.hurt(e.damage, e); m.cd = 1.3 * fast; } return;
+        case 'windup': still(); if (a.t < 0.15) face(); if (a.done) { a.set('strike'); g.cam.shake(14); g.audio.play('attack_mange', e.x); g.hitAll(e.x, e.y, 150, e.damage, e); m.cd = 1.3 * fast; } return;
         case 'strike': still(); if (a.done) a.set('recover'); return;
         case 'crouch': still(); face(); if (a.done) { m.sx = e.x; m.sy = e.y; const o = { x: p.x + p.vx * 0.3, y: p.y + p.vy * 0.3 }; g.map.col.resolve(o, 34); g.boss.hold(o, 70); m.tx = o.x; m.ty = o.y; e.dir = o.x < e.x ? -1 : 1; g.hazards.circle(o.x, o.y, 104, B.hop, B.leap); a.set('hop'); g.audio.play('pounce', e.x); g.fx.dust(e.x, e.y, 8); } return;
         case 'hop': { const k = a.k; e.vx = e.vy = 0; e.x = U.lerp(m.sx, m.tx, k); e.y = U.lerp(m.sy, m.ty, k); e.z = Math.sin(k * Math.PI) * 130; if (a.done) { e.z = 0; e.x = m.tx; e.y = m.ty; g.map.col.resolve(e, e.def.body); a.set('land'); g.cam.shake(18); g.audio.play('slam', e.x); g.fx.dust(e.x, e.y, 14); g.fx.ring(e.x, e.y, 5, 120, '#e6cfa0', 0.4, 12); m.hops++; const max = 1 + m.stage; if (m.hops < max) { m.again = true; m.cd = 0; } else { m.rest = true; m.cd = 1; } } return; }
@@ -2660,7 +2720,7 @@ window.G = window.G || {};
       switch (a.state) {
         case 'roar': case 'recover': case 'land': return still();
         case 'tired': still(); if (Math.random() < dt * 6) g.fx.smoke(e.x + e.dir * 30, e.y, 20, 1, 9, '#bfe6e6'); return;
-        case 'windup': still(); if (a.t < 0.15) face(); if (a.done) { a.set('strike'); g.cam.shake(18); g.audio.play('slam', e.x); g.fx.ring(e.x + e.dir * 90, e.y, 5, 150, '#d8f4f2', 0.4, 12); if (Math.hypot(p.x - e.x - e.dir * 70, p.y - e.y) < 130) p.hurt(e.damage, e); if (m.stage > 1) g.hazards.wave(e.x + e.dir * 90, e.y, [Math.atan2(p.y - e.y, p.x - e.x) + U.pick([-0.9, 0.9]), Math.random() * 6.28], 0.1, 320, B.roar); m.cd = 1.4 * fast; } return;
+        case 'windup': still(); if (a.t < 0.15) face(); if (a.done) { a.set('strike'); g.cam.shake(18); g.audio.play('slam', e.x); g.fx.ring(e.x + e.dir * 90, e.y, 5, 150, '#d8f4f2', 0.4, 12); g.hitAll(e.x + e.dir * 70, e.y, 130, e.damage, e); if (m.stage > 1) g.hazards.wave(e.x + e.dir * 90, e.y, [Math.atan2(p.y - e.y, p.x - e.x) + U.pick([-0.9, 0.9]), Math.random() * 6.28], 0.1, 320, B.roar); m.cd = 1.4 * fast; } return;
         case 'strike': still(); if (a.done) a.set('recover'); return;
         case 'throw': still(); face(); if (a.k > 0.45 && !m.thrown) { m.thrown = true; g.audio.play('spit', e.x); const n = 5 + m.stage * 2; for (let i = 0; i < n; i++) { const q = i / n * U.TAU + U.rand(-0.3, 0.3), r = i ? U.rand(80, 240) : 0; g.hazards.circle(p.x + p.vx * 0.4 + Math.cos(q) * r, p.y + p.vy * 0.4 + Math.sin(q) * r * 0.8, 66, 1.05 + i * 0.11, B.balloon, { glob: true, fx: e.x + e.dir * 60, fy: e.y - 170 }); } } if (a.done) { a.set('walk'); m.cd = 1.6 * fast; } return;
         case 'dive': still(); if (a.k > 0.2 && Math.random() < dt * 30) g.water.splash(e.x + U.rand(-50, 50), e.y, 2); if (a.done) { a.set('swim'); e.under = true; m.swim = U.rand(1.3, 2.1); } return;
@@ -2677,18 +2737,23 @@ window.G = window.G || {};
 /* The Lucky Dip: pay, watch the guns spin, take what stops. It gets bored and hops to another part of the park. */
 window.G = window.G || {};
 G.LuckyBox = class {
-  constructor(game) { this.g = game; this.s = game.map.stations.find(s => s.kind === 'box'); this.state = 'idle'; this.t = 0; this.uses = 0; this.show = 'shotgun'; }
+  constructor(game) { this.g = game; this.s = game.map.stations.find(s => s.kind === 'box'); this.state = 'idle'; this.t = 0; this.uses = 0; this.show = 'shotgun'; this.user = 0; }
   get odds() { return { ...G.Config.luckyBox.odds, ...this.g.map.data.dip }; }      // some guns are only found in one park
   describe() {
-    const C = G.Config.luckyBox, g = this.g; if (this.state === 'spin') return { label: 'Round and round it goes...', blocked: true };
-    if (this.state === 'ready') { const W = G.Config.weapons[this.prize], own = g.player.has(this.prize); return { label: own ? `Take the ammo for ${W.name}` : `Take ${W.name} (${W.kind})`, price: 0, run: () => { if (own) { own.refill(); if (own.level < 1) own.level = 1; g.ui.banner(W.name.toUpperCase(), 'Full ammo'); } else { g.player.give(this.prize); g.ui.banner(W.name.toUpperCase(), W.kind); } g.audio.play('buy'); this.set('idle'); } }; }
-    if (this.state === 'gone') return { label: 'Empty', blocked: true }; return { label: 'Try the Lucky Dip', price: C.price, run: () => { this.uses++; this.dud = this.uses > C.safeUses && Math.random() < C.moveChance; this.prize = G.U.weighted(this.odds); this.set('spin'); g.audio.play('drop', this.s.x); } };
+    const C = G.Config.luckyBox, g = this.g, mine = !G.Net.on || this.user === G.Net.id; if (this.state === 'spin' || this.asked > 0) return { label: 'Round and round it goes...', blocked: true };
+    if (this.state === 'ready' && !mine) return { label: `This one is for ${G.Net.nameOf(this.user)}`, blocked: true };
+    if (this.state === 'ready') { const W = G.Config.weapons[this.prize], own = g.player.has(this.prize); return { label: own ? `Take the ammo for ${W.name}` : `Take ${W.name} (${W.kind})`, price: 0, run: () => { if (own) { own.refill(); if (own.level < 1) own.level = 1; g.ui.banner(W.name.toUpperCase(), 'Full ammo'); } else { g.player.give(this.prize); g.ui.banner(W.name.toUpperCase(), W.kind); } g.audio.play('buy'); if (G.Net.guest) G.Net.ask(['bt']); this.set('idle'); } }; }
+    if (this.state === 'gone') return { label: 'Empty', blocked: true }; return { label: 'Try the Lucky Dip', price: C.price, run: () => { if (G.Net.guest) { this.asked = 3; G.Net.ask(['bx']); } else this.roll(G.Net.id); } };
   }
-  set(s) { this.state = s; this.t = 0; this.tick = 0; this.s.open = s !== 'idle'; }
+  roll(user) { const C = G.Config.luckyBox; this.uses++; this.dud = this.uses > C.safeUses && Math.random() < C.moveChance; this.prize = G.U.weighted(this.odds); this.user = user; this.set('spin'); this.g.audio.play('drop', this.s.x); }
+  set(s) { this.state = s; this.t = 0; this.tick = 0; this.asked = 0; this.s.open = s !== 'idle'; G.Net.put(['bx', s, this.prize, this.user, this.s.x, this.s.y], null); }
+  // on a guest's screen: the host's box did something
+  told(s, prize, user, x, y) { const o = this.s, g = this.g; if (o.x !== x || o.y !== y) { g.fx.smoke(o.x, o.y, 20, 10, 16, '#fff'); g.map.moveStation(o, x, y); g.fx.smoke(x, y, 20, 10, 16, '#fff'); } this.prize = prize; this.user = user; this.set(s); if (s === 'spin') g.audio.play('drop', x); else if (s === 'ready') this.reveal(); else if (s === 'gone') g.audio.play('laugh', x); }
+  reveal() { const g = this.g, s = this.s; this.show = this.prize; g.audio.play('powerup'); g.fx.confetti(s.x, s.y, 70, 16); }
   update(dt) {
-    this.t += dt; const g = this.g, s = this.s;
-    if (this.state === 'spin') { this.tick -= dt; if (this.tick <= 0) { this.tick = 0.07 + this.t * 0.075; this.show = G.U.pick(Object.keys(this.odds)); g.audio.play('hover'); g.audio.play('click', s.x); } if (this.t > 2.6) { if (this.dud) { this.set('gone'); g.audio.play('laugh', s.x); g.economy.earn(0); g.economy.points += G.Config.luckyBox.price; g.ui.toast('It laughs, gives your tickets back, and leaves'); } else { this.show = this.prize; this.set('ready'); g.audio.play('powerup'); g.fx.confetti(s.x, s.y, 70, 16); } } }
-    else if (this.state === 'ready' && this.t > 9) this.set('idle'); else if (this.state === 'gone' && this.t > 1.8) { g.fx.smoke(s.x, s.y, 20, 10, 16, '#fff'); const L = g.map.data.boxSpots.filter(p => g.map.open.has(p[0]) && p[1] !== s.x); if (L.length) { const [, x, y] = G.U.pick(L); g.map.moveStation(s, x, y); } this.uses = 0; this.set('idle'); g.fx.smoke(s.x, s.y, 20, 10, 16, '#fff'); }
+    this.t += dt; if (this.asked > 0) this.asked -= dt; const g = this.g, s = this.s, boss = !G.Net.guest;
+    if (this.state === 'spin') { this.tick -= dt; if (this.tick <= 0) { this.tick = 0.07 + this.t * 0.075; this.show = G.U.pick(Object.keys(this.odds)); if (Math.hypot(s.x - g.me.x, s.y - g.me.y) < 500) g.audio.play('hover'); g.audio.play('click', s.x); } if (this.t > 2.6 && boss) { if (this.dud) { this.set('gone'); g.audio.play('laugh', s.x); if (this.user === G.Net.id) { g.economy.points += G.Config.luckyBox.price; g.ui.toast('It laughs, gives your tickets back, and leaves'); } else { G.Net.to(this.user, ['back', G.Config.luckyBox.price]); G.Net.to(this.user, ['say', 'It laughs, gives your tickets back, and leaves']); } } else { this.set('ready'); this.reveal(); } } }
+    else if (!boss) return; else if (this.state === 'ready' && this.t > 9) this.set('idle'); else if (this.state === 'gone' && this.t > 1.8) { g.fx.smoke(s.x, s.y, 20, 10, 16, '#fff'); const L = g.map.data.boxSpots.filter(p => g.map.open.has(p[0]) && p[1] !== s.x); if (L.length) { const [, x, y] = G.U.pick(L); g.map.moveStation(s, x, y); } this.uses = 0; this.set('idle'); g.fx.smoke(s.x, s.y, 20, 10, 16, '#fff'); }
   }
   draw(c, t) { if (this.state !== 'spin' && this.state !== 'ready') return; const s = this.s, up = Math.min(1, this.t * 1.6 + (this.state === 'ready' ? 1 : 0)), y = s.y - 62 - up * 44 + Math.sin(t * 4) * 4; G.PropGlow(c, s.x, y, 90); c.save(); c.translate(s.x - 20, y); c.scale(1.35, 1.35); if (this.state === 'ready' && this.t > 6 && Math.floor(t * 8) % 2) c.globalAlpha = 0.35; G.Paint.put(c, G.Paint.gun(this.show, 0)); c.restore(); }
 };
@@ -2700,7 +2765,7 @@ G.Interactions = class {
   constructor(game) { this.g = game; this.target = null; }
   describe(s) {
     const g = this.g, p = g.player, C = G.Config;
-    if (s.door) return { label: `Open ${s.name}`, price: s.price, run: () => { g.map.openDoor(s); g.enemies.flowT = 0; g.audio.play('door', s.x); g.cam.shake(5); g.fx.dust(s.x + s.w / 2, s.y + s.h, 10); g.ui.banner(g.map.data.zones[s.b].name && s.name.toUpperCase(), 'New area open. More holes, too'); } };
+    if (s.door && s.asked > 0) return { label: 'Opening...', blocked: true }; if (s.door) return { label: `Open ${s.name}`, price: s.price, run: () => { const i = g.map.doors.indexOf(s); if (G.Net.guest) { s.asked = 2; G.Net.ask(['door', i]); } else g.openDoor(i); } };
     switch (s.kind) {
       case 'box': return g.box.describe();
       case 'gun': { const W = C.weapons[s.weapon], own = p.has(s.weapon); if (!own) return { label: `Buy ${W.name} (${W.kind})`, price: W.price, run: () => { p.give(s.weapon); g.audio.play('buy'); g.ui.banner(W.name.toUpperCase(), W.kind); } }; if (own.full) return { label: `${W.name}: ammo full`, blocked: true }; return { label: `Refill ${W.name}`, price: W.ammoPrice, run: () => { own.refill(); g.audio.play('buy'); } }; }
@@ -2710,14 +2775,207 @@ G.Interactions = class {
       case 'punchup': { const w = p.weapon, U = C.punchUp; if (w.level >= U.maxLevel) return { label: `${w.def.name} is at full punch`, blocked: true }; return { label: `Punch up ${w.def.name} to level ${w.level + 1}`, price: U.prices[w.level], run: () => { w.level++; w.refill(); g.audio.play('perk'); g.cam.shake(6); g.ui.banner(`${w.def.name.toUpperCase()} +${w.level}`, 'More damage, bigger magazine'); g.fx.confetti(p.x, p.y, 60, 22); } }; }
     }
   }
-  update(In) {
-    const g = this.g, p = g.player; let best = null, bd = 88;
+  update(In, dt = 0) {
+    const g = this.g, p = g.player; for (const d of g.map.doors) if (d.asked > 0) d.asked -= dt; let best = null, bd = 88;
     if (!p.dead) { for (const s of g.map.stations) { const d = Math.hypot(s.x - p.x, (s.y + 14 - p.y)); if (d < bd) { bd = d; best = s; } } for (const d of g.map.doors) if (!d.opened) { const q = g.map.col.gap(d.col, p.x, p.y); if (q < 62 && q < bd) { bd = q; best = d; } } }
     this.target = best; if (!best) return g.ui.prompt(null);
     const o = this.describe(best), ok = !o.blocked && g.economy.can(o.price); g.ui.prompt(o, ok);
     if (In.hit('interact')) { if (ok && g.economy.spend(o.price)) o.run(); else { g.audio.play('deny'); if (!o.blocked) g.ui.toast(`You need ${o.price - g.economy.points} more tickets`); } }
   }
 };
+</script>
+<script>/* js/net.js */
+/* Online co-op for up to three. One player hosts: their game runs the monsters, rounds, gates and the Lucky Dip.
+   Everyone runs their own Wick, bullets, tickets and dodging, so moving and shooting never wait for the internet.
+   Players talk to each other directly (WebRTC). A free public PeerJS server only introduces them, by room code. */
+window.G = window.G || {};
+(() => {
+  const U = G.U, PROTO = 1, $ = id => document.getElementById(id), LETTERS = 'BCDFGHJKLMNPQRSTVWXZ', pick = n => Array.from({ length: n }, () => LETTERS[Math.random() * LETTERS.length | 0]).join('');
+  const clean = s => String(s ?? '').replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 12), num = (v, d = 0) => Number.isFinite(v) ? v : d;
+  const STATES = ['emerge', 'idle', 'walk', 'windup', 'strike', 'recover', 'hurt', 'stare', 'inhale', 'scream', 'rev', 'charge', 'stunned', 'crouch', 'hop', 'land', 'throw', 'dive', 'swim', 'breach', 'tired', 'roar', 'death'];
+
+  /* ---------- the introduction: finds the other player, then steps aside ---------- */
+  class Signal {
+    constructor(id) { this.id = id; this.token = Math.random().toString(36).slice(2); this.dead = false; }
+    open() {
+      return new Promise((ok, no) => {
+        const C = G.Config.net, ws = this.ws = new WebSocket(`${C.server}?key=peerjs&id=${this.id}&token=${this.token}&version=1.5.4`), late = setTimeout(() => no(new Error('server')), 12000); let up = false;
+        ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; } if (m.type === 'OPEN') { up = true; clearTimeout(late); clearInterval(this.beat); this.beat = setInterval(() => this.ws.readyState === 1 && this.ws.send('{"type":"HEARTBEAT"}'), 5000); ok(); } else if (m.type === 'ID-TAKEN') { this.dead = true; clearTimeout(late); no(new Error('taken')); } else this.on?.(m); };
+        ws.onclose = () => { clearTimeout(late); if (!up) no(new Error('server')); else if (!this.dead) setTimeout(() => { if (!this.dead) this.open().catch(() => { }); }, 3000); };
+      });
+    }
+    send(type, dst, payload) { if (this.ws.readyState === 1) this.ws.send(JSON.stringify({ type, dst, payload })); }
+    close() { this.dead = true; clearInterval(this.beat); try { this.ws.close(); } catch { /* already shut */ } }
+  }
+  /* One other player: "r" arrives always and in order, "u" is only ever the newest positions. */
+  class Link {
+    constructor(sig, dst, cid) {
+      this.sig = sig; this.dst = dst; this.cid = cid; this.out = []; this.held = []; this.seen = performance.now(); this.lag = 0; const pc = this.pc = new RTCPeerConnection({ iceServers: G.Config.net.ice });
+      const wire = ch => { this[ch.label] = ch; ch.onmessage = e => { this.seen = performance.now(); let m; try { m = JSON.parse(e.data); } catch { return; } this.on?.(m); }; ch.onclose = () => this.close(); if (ch.label === 'r') { const up = () => this.up?.(); ch.readyState === 'open' ? up() : ch.onopen = up; } };
+      wire(pc.createDataChannel('r', { negotiated: true, id: 0 })); wire(pc.createDataChannel('u', { negotiated: true, id: 1, ordered: false, maxRetransmits: 0 }));
+      pc.onicecandidate = e => { if (e.candidate) sig.send('CANDIDATE', dst, { cid, candidate: e.candidate.toJSON() }); }; pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') this.close(); };
+    }
+    async offer() { await this.pc.setLocalDescription(await this.pc.createOffer()); this.sig.send('OFFER', this.dst, { cid: this.cid, sdp: this.pc.localDescription }); }
+    async take(sdp, answer) { await this.pc.setRemoteDescription(sdp); for (const c of this.held) this.pc.addIceCandidate(c).catch(() => { }); this.held = null; if (answer) { await this.pc.setLocalDescription(await this.pc.createAnswer()); this.sig.send('ANSWER', this.dst, { cid: this.cid, sdp: this.pc.localDescription }); } }
+    ice(c) { if (this.held) this.held.push(c); else this.pc.addIceCandidate(c).catch(() => { }); }
+    say(m) { if (this.r.readyState === 'open') this.r.send(JSON.stringify(m)); }
+    fling(m) { if (this.u.readyState === 'open' && this.u.bufferedAmount < 60000) this.u.send(JSON.stringify(m)); }
+    close() { if (this.shut) return; this.shut = true; const go = () => { try { this.pc.close(); } catch { /* gone */ } }; go(); this.down?.(); }
+  }
+
+  const Net = G.Net = {
+    role: null, id: 0, room: '', links: new Map(), roster: [], map: 'grinwood', tap: false, skip: null, at: null, synced: false, seq: 0, last: -1, sendT: 0, hits: [],
+    get on() { return !!this.role; }, get host() { return this.role === 'host'; }, get guest() { return this.role === 'guest'; },
+    get name() { let n = ''; try { n = localStorage.getItem('grinwood.name') || ''; } catch { /* no storage */ } return n; }, set name(v) { try { localStorage.setItem('grinwood.name', v); } catch { /* no storage */ } },
+    nameOf(id) { return this.roster.find(r => r.id === id)?.name || 'Player ' + (id + 1); },
+
+    /* ---------- rooms ---------- */
+    async open(name) {
+      this.leave(true); const me = this.job = {}; for (let i = 0; i < 4; i++) {
+        const code = pick(5), sig = new Signal(G.Config.net.prefix + code); try { await sig.open(); } catch (e) { sig.close(); if (e.message === 'taken') continue; throw e; } if (this.job !== me) return sig.close();
+        this.sig = sig; this.role = 'host'; this.id = 0; this.room = code; this.roster = [{ id: 0, name: clean(name) || 'Player 1' }]; sig.on = m => this.knock(m); this.watch(); return;
+      } throw new Error('server');
+    },
+    knock(m) {
+      const p = m.payload; if (!p || typeof p.cid !== 'string') return; const key = m.src + p.cid; let L = this.links.get(key);
+      if (m.type === 'OFFER' && !L) { if (this.links.size > 6) return; L = new Link(this.sig, m.src, p.cid); this.links.set(key, L); L.on = q => this.fromGuest(L, q); L.down = () => this.dropped(key, L); setTimeout(() => { if (L.id === undefined) L.close(); }, 25000); L.take(p.sdp, true).catch(() => L.close()); }
+      else if (m.type === 'CANDIDATE' && L && p.candidate) L.ice(p.candidate);
+    },
+    async join(code, name) {
+      this.leave(true); const me = this.job = {}, stale = () => this.job !== me, sig = new Signal(G.Config.net.prefix + 'g' + pick(12)); try { await sig.open(); } catch (e) { sig.close(); throw e; } if (stale()) return sig.close();
+      const dst = G.Config.net.prefix + code, L = new Link(sig, dst, pick(8)); this.sig = sig;
+      await new Promise((ok, no) => {
+        const late = setTimeout(() => no(new Error('link')), 22000), end = e => { clearTimeout(late); e ? no(new Error(e)) : ok(); };
+        sig.on = m => { if (m.type === 'EXPIRE') end('room'); else if (m.payload?.cid !== L.cid) return; else if (m.type === 'ANSWER') L.take(m.payload.sdp).catch(() => end('link')); else if (m.type === 'CANDIDATE' && m.payload.candidate) L.ice(m.payload.candidate); };
+        L.up = () => L.say({ t: 'hi', name: clean(name), v: PROTO }); L.down = () => end('link');
+        L.on = m => { if (m.t === 'no') end(m.why); else if (m.t === 'in') { this.role = 'guest'; this.id = m.id; this.room = code; this.roster = m.roster; this.map = m.map; this.links.set('host', L); L.on = q => this.fromHost(q); L.down = () => this.lost(); this.watch(); end(); } };
+        L.offer().catch(() => end('link'));
+      }).catch(e => { L.down = null; L.close(); sig.close(); if (!stale()) throw e; });
+      sig.close(); if (stale()) L.close();
+    },
+    leave(quiet) { const was = this.role; this.job = null; if (this.host) this.all({ t: 'bye' }); const L = [...this.links.values()]; this.links.clear(); for (const l of L) { l.down = null; setTimeout(() => l.close(), was === 'host' ? 250 : 0); } this.sig?.close(); this.sig = null; this.role = null; this.roster = []; this.tap = false; this.at = null; this.synced = false; clearInterval(this.pulse); this.ticker(false); if (was && !quiet) G.game.menus.lobby(); },
+    lost(why = 'The connection to the host was lost.') { if (!this.guest) return; this.leave(true); G.game.quit(); G.game.menus.coop(why); },
+    dropped(key, L) { this.links.delete(key); if (L.id === undefined) return; const n = this.nameOf(L.id); this.roster = this.roster.filter(r => r.id !== L.id); const g = G.game; if (g.players) { g.players = g.players.filter(p => p.id !== L.id); } this.tellRoster(); this.shout(['say', n + ' left']); },
+    watch() { clearInterval(this.pulse); this.pulse = setInterval(() => { const t = performance.now(); for (const L of this.links.values()) { L.say({ t: 'p', at: t }); if (t - L.seen > 15000) L.close(); } if (this.guest && G.game.state === 'playing') { const L = this.links.get('host'); if (L && t - L.seen > 3500) G.game.ui.toast('Waiting for the host...', 1500); } }, 1000); },
+    all(m) { for (const L of this.links.values()) if (L.id !== undefined) L.say(m); },
+    tellRoster() { this.all({ t: 'who', roster: this.roster, map: this.map }); G.game.menus.lobby(); },
+    setMap(k) { if (!this.host || !G.Settings.unlocked(k)) return; this.map = k; this.tellRoster(); },
+    launch() { if (!this.host || G.game.state === 'loading') return; for (const L of this.links.values()) { L.in = L.early = false; L.out = []; } this.all({ t: 'start', map: this.map }); G.game.start(this.map); },
+    regroup() { if (!this.host) return; this.all({ t: 'lobby' }); G.game.toLobby(); },
+
+    /* ---------- a game starting, or somebody arriving late ---------- */
+    seat(id) { const s = G.game.map.data.start, q = { x: s.x + [0, -56, 56][id], y: s.y + [0, 18, 18][id] }; G.game.map.col.resolve(q, 16); return q; },
+    ready() { this.synced = false; this.last = -1; this.hits = []; if (this.guest) this.links.get('host')?.say({ t: 'ready', map: G.game.mapKey }); else if (this.host) { this.synced = true; this.waitT = 25; } },
+    // hold the first round until everybody has finished loading
+    holding(dt) { if (!this.host || !(this.waitT > 0)) return false; const slow = [...this.links.values()].filter(L => L.id !== undefined && !L.in); this.waitT -= dt; if (!slow.length) { this.waitT = 0; return false; } G.game.ui.toast(`Waiting for ${slow.map(L => this.nameOf(L.id)).join(' and ')}...`, 400); return true; },
+    seatGuest(L) {
+      const g = G.game, me = g.players.find(p => !p.dead) || g.me, late = g.rounds.round > 0, pos = late ? { x: me.x + 40, y: me.y + 20 } : this.seat(L.id); g.map.col.resolve(pos, 16); g.players = g.players.filter(p => p.id !== L.id); g.players.push(new G.RemotePlayer(g, pos, L.id)); L.in = true; L.out = [];
+      const b = g.box; L.say({ t: 'init', x: pos.x, y: pos.y, doors: g.map.doors.flatMap((d, i) => d.opened ? [i] : []), box: [b.s.x, b.s.y, b.state, b.prize, b.user], drops: g.drops.list.map(d => [d.id, d.type, d.x, d.y, d.t]), round: g.rounds.round, points: late ? 500 + g.rounds.round * 150 : 0, need: g.rounds.need || [] }); if (late) this.shout(['say', this.nameOf(L.id) + ' joined']);
+    },
+
+    /* ---------- messages in ---------- */
+    fromGuest(L, m) {
+      if (Array.isArray(m)) { if (L.in && m[0] === 's') { const p = G.game.players.find(q => q.id === L.id); if (p && m[1] > (L.last ?? -1)) { L.last = m[1]; p.recv(m[2]); } } return; }
+      if (m.t === 'p') return L.say({ t: 'q', at: m.at }); if (m.t === 'q') { L.lag = performance.now() - m.at; return; }
+      if (m.t === 'hi' && L.id === undefined) { const no = why => { L.say({ t: 'no', why }); setTimeout(() => L.close(), 600); }; if (m.v !== PROTO) return no('version'); const id = [1, 2].find(i => !this.roster.some(r => r.id === i)); if (id === undefined) return no('full'); L.id = id; this.roster.push({ id, name: clean(m.name) || 'Player ' + (id + 1) }); this.roster.sort((a, b) => a.id - b.id); L.say({ t: 'in', id, roster: this.roster, map: this.map }); this.tellRoster(); G.game.audio.play('buy'); if (['playing', 'loading'].includes(G.game.state)) L.say({ t: 'start', map: G.game.mapKey }); return; }
+      if (L.id === undefined) return; const g = G.game; if (m.t === 'bye') return L.close(); if (m.t === 'ready') { if (m.map !== g.mapKey) L.say({ t: 'start', map: g.mapKey }); else if (g.state === 'playing') this.seatGuest(L); else L.early = true; return; }
+      if (m.t === 'do' && L.in && g.state === 'playing' && Array.isArray(m.L)) for (const a of m.L) this.act(L, a);
+    },
+    // things a guest did that the host has to make real
+    act(L, a) {
+      const g = G.game, p = g.players.find(q => q.id === L.id); if (!p) return;
+      if (a[0] === 'h') { const e = g.enemies.list.find(q => q.id === a[1]); if (e && e.hittable) e.takeDamage(num(a[2]), { ang: num(a[3]), knock: num(a[4]), head: !!(a[5] & 1), first: !!(a[5] & 2), blast: !!(a[5] & 4), quiet: !!(a[5] & 8), x: num(a[6], e.x), y: num(a[7], e.y), by: p }); }
+      else if (a[0] === 'd') { const e = g.enemies.list.find(q => q.id === a[1]); if (e && !e.dead) e.drug({ def: G.Config.weapons.dart, level: num(a[2]) }, p); }
+      else if (a[0] === 'sh') { a[1] = L.id; this.shotFrom(a); this.put(a, L.id); }
+      else if (a[0] === 'door') { const d = g.map.doors[a[1]]; if (d && !d.opened) g.openDoor(a[1]); else if (d) this.to(L.id, ['back', d.price]); }
+      else if (a[0] === 'bx') { if (g.box.state === 'idle') g.box.roll(L.id); else this.to(L.id, ['back', G.Config.luckyBox.price]); }
+      else if (a[0] === 'bt') { if (g.box.state === 'ready' && g.box.user === L.id) g.box.set('idle'); }
+      else if (a[0] === 'say') { g.ui.toast(this.nameOf(L.id) + ' ' + ({ down: 'is down! Stand by them to help', up: 'is back up' }[a[1]] || ''), 2600); this.put(['said', L.id, a[1]], L.id); }
+    },
+    fromHost(m) {
+      const g = G.game; if (Array.isArray(m)) { if (m[0] === 'w' && this.synced && g.state === 'playing' && m[1] > this.last) { this.last = m[1]; this.world(m); } return; }
+      switch (m.t) {
+        case 'p': return this.links.get('host')?.say({ t: 'q', at: m.at }); case 'who': this.roster = m.roster; this.map = m.map; return g.menus.lobby(); case 'bye': return this.lost('The host closed the room.');
+        case 'start': if (!G.Maps[m.map]) return; this.want = m.map; this.synced = false; if (g.state !== 'loading') g.start(m.map); return; case 'lobby': return g.toLobby();
+        case 'init': { if (g.state !== 'playing') return; const p = g.me; p.x = m.x; p.y = m.y; for (const i of m.doors) if (!g.map.doors[i].opened) g.openDoor(i, true); const b = g.box; if (b.s.x !== m.box[0] || b.s.y !== m.box[1]) g.map.moveStation(b.s, m.box[0], m.box[1]); b.prize = m.box[3]; b.user = m.box[4]; b.set(m.box[2]); g.drops.list = m.drops.map(([id, type, x, y, t]) => ({ id, type, x, y, t })); g.rounds.round = m.round; if (m.points) g.economy.points = m.points; g.rounds.paint(m.need); g.cam.snap(p, g.map); this.synced = true; return; }
+        case 'ev': if (this.synced && g.state === 'playing') for (const a of m.L) this.hear(a);
+      }
+    },
+    /* ---------- the host's world, applied on a guest ---------- */
+    world([, , r, ppl, foes, ring, wave]) {
+      const g = G.game, R = g.rounds, was = R.phase; if (r[0] !== R.round) { R.round = r[0]; g.audio.setRound(R.round); R.progress(); } R.phase = r[1] ? 'wave' : 'rest'; R.timer = r[2] / 10; R.left = r[3]; if (r[4] && !(R.hushT > 0)) g.audio.duck(3.8); R.hushT = r[4] / 10; if (was === 'wave' && R.phase === 'rest') g.me.comeBack();
+      const ids = new Set(); for (const a of ppl) { ids.add(a[0]); if (a[0] === this.id) continue; let p = g.players.find(q => q.id === a[0]); if (!p) g.players.push(p = new G.RemotePlayer(g, { x: a[1], y: a[2] }, a[0])); p.recv(a); } g.players = g.players.filter(p => p === g.me || ids.has(p.id));
+      const T = Object.keys(G.Config.enemies), V = Object.keys(G.Config.variants), L = g.enemies.list, by = new Map(L.map(e => [e.id, e])); if (Math.abs(g.water.wave.t - wave) > 0.4) g.water.wave.t = wave;
+      for (const a of foes) { let e = by.get(a[0]); if (!e) { e = new G.Enemy(g, T[a[1]], a[3], a[4], V[a[2]], { hp: 1, speed: 1, damage: 1 }); e.id = a[0]; e.puppet = true; e.scale = a[12] / 100; e.height = e.def.height * e.scale; L.push(e); if (e.boss && ring) g.boss.start(e, { x: ring[0], y: ring[1] }); } else by.delete(a[0]); e.recv(a, STATES[a[6]]); }
+      for (const e of by.values()) if (!e.dead) e.gone = true; else e.left = true;
+    },
+    // one-off happenings
+    hear(a) {
+      const g = G.game, k = a[0]; switch (k) {
+        case 'fx': return g.fx[a[1]]?.(...a[2].map(v => v ?? undefined)); case 'au': return g.audio.play(a[1], a[2] ?? undefined); case 'dk': return g.audio.duck(a[1]); case 'sk': return this.shake(a[1], a[2] === null ? null : { x: a[2], y: a[3] }); case 'sp': return g.map.splat(...a[1]); case 'fade': return g.map.fadeDecals(); case 'wt': return g.water.splash(...a[1]); case 'ui': return g.ui[a[1]]?.(...a[2]); case 'say': return g.ui.toast(a[1]); case 'said': return g.ui.toast(this.nameOf(a[1]) + ' ' + ({ down: 'is down! Stand by them to help', up: 'is back up' }[a[2]] || ''), 2600);
+        case 'hz': { const h = a[1]; if (h.who !== undefined) { h.owner = g.enemies.list.find(e => e.id === h.who); if (!h.owner) delete h.owner; } g.hazards.list.push({ ...h, t: 0 }); return; }
+        case 'hu': return g.me.hurt(a[1], a[2] === null ? null : { x: a[2], y: a[3] }, a[4]); case 'dz': return g.me.daze(a[1]); case 'pay': return g.economy.earn(a[1], a[2] ?? undefined, a[3], a[4] ?? undefined); case 'back': g.economy.points += a[1]; return; case 'k': g.stats.kills++; if (a[1]) g.stats.heads++; return;
+        case 'pd': g.puddles.push({ x: a[1], y: a[2], r: a[3], t: a[4] }); return; case 'door': return g.openDoor(a[1]); case 'dr': g.drops.list.push({ id: a[1], type: a[2], x: a[3], y: a[4], t: 20 }); return g.audio.play('drop', a[3]); case 'tk': { const d = g.drops.list.find(q => q.id === a[1]); g.drops.list = g.drops.list.filter(q => q !== d); if (d) g.drops.apply(d); return; }
+        case 'bx': return g.box.told(...a.slice(1)); case 'rb': return g.events.loose(a[1], a[2]); case 'ee': return g.events.wake(); case 'nx': g.rounds.need = a[1]; return g.rounds.paint(a[1]); case 'sh': return this.shotFrom(a); case 'over': return g.finish();
+      }
+    },
+    shotFrom([, id, x, y, aim, w, lv]) { const g = G.game, p = g.players.find(q => q.id === id), wid = G.Config.weaponOrder[w]; if (!p || p === g.me || !wid || ![x, y, aim].every(Number.isFinite)) return; const W = new G.Weapon(wid); W.level = U.clamp(num(lv) | 0, 0, 3); p.recoil = 1; g.bullets.fire({ x, y, aim, sprinting: false }, W, true); g.audio.play('shot_' + wid, x); },
+
+    /* ---------- messages out ---------- */
+    put(a, skip = this.skip) { if (this.host) for (const L of this.links.values()) if (L.in && L.id !== skip) L.out.push(a); },
+    shout(a) { this.put(a, null); G.game.state === 'playing' && this.hear(a); },
+    to(id, a) { if (this.host) for (const L of this.links.values()) if (L.in && L.id === id) L.out.push(a); },
+    ask(a) { this.hits.push(a); },
+    hit(e, n, o) { const g = G.game; if (e.dead) return; e.flash = 0.06; g.hitMark = 0.12; g.stats.hits++; if (!o.quiet) { g.fx.blood(e.x, e.y, Math.max(8, e.y - o.y), o.ang || 0, o.head ? 9 : 4); g.audio.play(o.head ? 'headhit' : 'hit', e.x); } this.ask(['h', e.id, Math.round(Math.min(n, 1e6) * 10) / 10, Math.round((o.ang || 0) * 100) / 100, o.knock || 0, (o.head ? 1 : 0) | (o.first ? 2 : 0) | (o.blast ? 4 : 0) | 8 * !!o.quiet, o.x | 0, o.y | 0]); },
+    shot(p, w) { if (!this.on) return; const a = ['sh', this.id, p.x | 0, p.y | 0, Math.round(p.aim * 1000) / 1000, G.Config.weaponOrder.indexOf(w.id), w.level]; this.guest ? this.ask(a) : this.put(a, null); },
+    tick(dt) {
+      if (!this.on) return; const g = G.game; if (this.host) {
+        for (const L of this.links.values()) { if (L.early && g.state === 'playing') { L.early = false; this.seatGuest(L); } if (L.out.length && L.in) { L.say({ t: 'ev', L: L.out }); L.out = []; } }
+      } else if (this.hits.length) { if (this.synced) this.links.get('host')?.say({ t: 'do', L: this.hits }); this.hits = []; }
+      this.sendT -= dt; if (this.sendT > 0 || !this.synced) return; this.sendT = Math.max(0, this.sendT + 1 / G.Config.net.rate); if (this.guest) return this.links.get('host')?.fling(['s', this.seq++, g.me.pack()]);
+      if (![...this.links.values()].some(L => L.in)) return; const T = Object.keys(G.Config.enemies), V = Object.keys(G.Config.variants), R = g.rounds, ring = g.boss.up && g.boss.ring;
+      const foes = g.enemies.list.map(e => { const a = [e.id, T.indexOf(e.type), e.variant ? V.indexOf(e.variant) : -1, e.x | 0, e.y | 0, e.dir, STATES.indexOf(e.anim.state), Math.round(e.anim.t * 100), Math.round(e.stride * 10), Math.round(Math.max(0, e.hp / e.maxHp) * 200), e.z | 0, (e.under ? 1 : 0) | (e.mem.stage === 3 ? 2 : 0) | (e.sleepT > 0 ? 4 : 0), Math.round(e.scale * 100)]; if (e.type === 'longneck' && e.mem.tx !== undefined) a.push(e.mem.tx | 0, e.mem.ty | 0); return a; });
+      const m = ['w', this.seq++, [R.round, R.phase === 'wave' ? 1 : 0, Math.round(R.timer * 10), R.remaining, Math.round(R.hushT * 10)], g.players.map(p => p.pack()), foes, ring ? [ring.x | 0, ring.y | 0] : 0, Math.round(g.water.wave.t * 100) / 100]; for (const L of this.links.values()) if (L.in) L.fling(m);
+    },
+
+    /* While the host's monsters, rounds or boss are being run, every sound, splash and banner they make is passed on to the guests too. */
+    world_(f) { const t = this.tap; this.tap = this.host; try { return f(); } finally { this.tap = t; } },
+    hush_(f) { const t = this.tap; this.tap = false; try { return f(); } finally { this.tap = t; } },
+    shake(n, at) { const g = G.game; if (at && !g.cam.sees(at.x, at.y, 220)) return; g.cam.shake(n); },
+    wire(g) {
+      const wrap = (o, f, make) => { if (o[f].tapped) return; const old = o[f], w = function (...a) { if (!Net.tap) return old.apply(o, a); const m = make(a); if (m) Net.put(m); return Net.hush_(() => old.apply(o, a)); }; w.tapped = true; o[f] = w; }, tidy = a => a.map(v => typeof v === 'number' ? Math.round(v * 100) / 100 : v);
+      for (const f of ['blood', 'gibs', 'sparks', 'smoke', 'dust', 'ring', 'text', 'confetti']) wrap(g.fx, f, a => (f === 'dust' && !(a[2] > 1)) || (f === 'smoke' && !(a[3] > 1)) ? null : ['fx', f, tidy(a)]);
+      wrap(g.audio, 'play', a => ['au', a[0], a[1] === undefined ? null : a[1] | 0]); wrap(g.audio, 'duck', a => ['dk', a[0]]); wrap(g.map, 'splat', a => ['sp', tidy(a)]); wrap(g.map, 'fadeDecals', () => ['fade']); wrap(g.water, 'splash', a => ['wt', tidy(a)]); for (const f of ['banner', 'roundCard', 'toast']) wrap(g.ui, f, a => ['ui', f, a]);
+      if (!g.cam.shake.tapped) { const old = g.cam.shake.bind(g.cam), w = n => { if (!Net.tap) return old(n); const at = Net.at; Net.put(['sk', Math.round(n * 10) / 10, at ? at.x | 0 : null, at ? at.y | 0 : null]); if (!at || g.cam.sees(at.x, at.y, 220)) old(n); }; w.tapped = true; g.cam.shake = w; }
+    },
+    // browsers stop drawing hidden tabs; keep the shared game going while somebody looks away
+    ticker(on) { if (!on) { this.worker?.terminate(); this.worker = null; return; } if (this.worker) return; try { const u = URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),33)'], { type: 'text/javascript' })); this.worker = new Worker(u); URL.revokeObjectURL(u); this.worker.onmessage = () => { const g = G.game, t = performance.now(), raw = Math.min(0.1, Math.max(0, (t - g.lastT) / 1000)); g.lastT = t; g.step(raw); }; } catch { /* no workers here */ } }
+  };
+  document.addEventListener('visibilitychange', () => Net.ticker(document.hidden && Net.on)); addEventListener('pagehide', e => { if (Net.on && !e.persisted) { if (Net.host) Net.all({ t: 'bye' }); else Net.links.get('host')?.say({ t: 'bye' }); } });
+
+  /* ---------- the other players, as seen from here ---------- */
+  G.RemotePlayer = class extends G.Player {
+    constructor(game, pos, id) { super(game, pos); Object.assign(this, { id, coat: id, remote: true, name: Net.nameOf(id), fx: pos.x, fy: pos.y, tx: pos.x, ty: pos.y, k: 1, taim: 0 }); }
+    recv(a) {
+      if (!Array.isArray(a) || a.length < 14 || !a.every(Number.isFinite)) return; const [, x, y, vx, vy, aim, hp, max, f, w, lv, rl, down, rev] = a; if (Math.hypot(x - this.x, y - this.y) > 260) { this.x = x; this.y = y; } this.fx = this.x; this.fy = this.y; this.tx = x; this.ty = y; this.k = 0; this.vx = vx; this.vy = vy; this.taim = aim / 100; this.hp = hp; this.maxHp = Math.max(1, max); this.moving = !!(f & 1); this.sprinting = !!(f & 2); const dead = !!(f & 4); this.perks.wick = !!(f & 8); if (f & 16) this.hurtT = 0.15; this.reloadK = rl / 100; this.down = down / 10; this.rev = rev / 100;
+      if (dead !== this.dead) { this.dead = dead; this.anim.set(dead ? 'death' : 'idle', true); } const id = G.Config.weaponOrder[w] || 'revolver', W = this.weapons[0]; if (W.id !== id || W.level !== lv) { const n = new G.Weapon(id); n.level = U.clamp(lv | 0, 0, 3); this.weapons = [n]; this.slot = 0; }
+    }
+    update(dt) { this.clock += dt; this.anim.update(dt); this.recoil = Math.max(0, this.recoil - dt * 8); this.hurtT = Math.max(0, this.hurtT - dt); this.furyT = Math.max(0, this.furyT - dt); this.k = Math.min(1.3, this.k + dt * G.Config.net.rate * 0.85); this.x = U.lerp(this.fx, this.tx, this.k); this.y = U.lerp(this.fy, this.ty, this.k); this.aim += U.angDiff(this.aim, this.taim) * (1 - Math.exp(-18 * dt)); const s = Math.hypot(this.vx, this.vy); this.stride += s * dt * 0.052; if (!this.dead) this.anim.set(this.moving ? this.sprinting ? 'run' : 'walk' : 'idle'); }
+    hurt(n, from, dot) { if (this.dead) return; Net.to(this.id, ['hu', Math.round(n * 10) / 10, from ? from.x | 0 : null, from ? from.y | 0 : null, dot ? 1 : 0]); }
+    daze(t) { Net.to(this.id, ['dz', t]); }
+  };
+  // a monster on a guest's screen: goes where the host says
+  Object.assign(G.Enemy.prototype, {
+    recv(a, st) {
+      const [, , , x, y, dir, , t, stride, hp, z, f, , tx, ty] = a; if (this.fx === undefined || Math.hypot(x - this.x, y - this.y) > 300) { this.x = x; this.y = y; this.stride = stride / 10; } this.fx = this.x; this.fy = this.y; this.tx = x; this.ty = y; this.fz = this.z; this.tz = z; this.k = 0; this.dir = dir; this.ts = stride / 10; this.hp = this.maxHp * hp / 200; this.under = !!(f & 1); if (f & 2) this.mem.stage = 3; this.sleepT = f & 4 ? 1 : 0; if (tx !== undefined) { this.mem.tx = tx; this.mem.ty = ty; }
+      if (st !== this.anim.state) this.anim.set(st, true); if (Math.abs(this.anim.t - t / 100) > 0.12 && !this.anim.clips[st]?.loop) this.anim.t = t / 100; if (st === 'death' && !this.dead) { this.dead = true; this.hp = 0; this.deathT = 0; }
+    },
+    follow(dt) {
+      const a = this.anim, c = a.clips[a.state]; this.clock += dt; this.flash = Math.max(0, this.flash - dt); a.t += dt; a.blend = Math.min(1, a.blend + dt * 9); if (a.t >= c.dur) a.t = c.loop ? a.t % c.dur : c.dur; this.twitchT -= dt; if (this.twitchT <= 0) { this.twitchT = U.rand(0.12, 1.6); this.twitch = Math.random() < 0.55 ? 0 : U.rand(-0.35, 0.35); }
+      if (this.dead) { this.deathT += dt; if (this.deathT > c.dur + 1.4 || this.left && this.deathT > c.dur) { this.fade -= dt * 1.4; if (this.fade <= 0) this.gone = true; } } this.k = Math.min(1.3, this.k + dt * G.Config.net.rate * 0.85); const q = this.k, ox = this.x, oy = this.y; this.x = U.lerp(this.fx, this.tx, q); this.y = U.lerp(this.fy, this.ty, q); this.z = U.lerp(this.fz, this.tz, Math.min(1, q)); this.vx = (this.x - ox) / Math.max(dt, 0.001); this.vy = (this.y - oy) / Math.max(dt, 0.001); this.stride = U.lerp(this.stride, this.ts, 1 - Math.exp(-14 * dt));
+    }
+  });
+})();
 </script>
 <script>/* js/ui.js */
 /* Heads-up display. Touches the page only when a value actually changes. */
@@ -2736,7 +2994,12 @@ G.UI = class {
     this.set('gun', w.def.name + (w.level ? ' +' + w.level : '')); this.set('mag', String(w.ammo)); this.set('reserve', w.reserve === Infinity ? '∞' : String(w.reserve)); this.cls('mag', 'low', w.ammo <= w.magSize * 0.25); this.cls('ammo', 'reloading', p.reloadT > 0); this.width('reload-bar', p.reloadT > 0 ? p.reloadK : 0); this.cls('btn-swap', 'off', p.weapons.length < 2);
     const pk = Object.keys(p.perks).filter(k => p.perks[k]).join(); if (this.c.pk !== pk) { this.c.pk = pk; this.$('perks').innerHTML = pk ? pk.split(',').map(k => `<i style="background:${G.Config.perks[k].color}" title="${G.Config.perks[k].name}">${{ taffy: '♥', fizz: '⟳', zoom: '»', wick: '✦' }[k]}</i>`).join('') : ''; }
     const b = []; if (g.economy.doubleT > 0) b.push('Double tickets ' + Math.ceil(g.economy.doubleT)); if (p.furyT > 0) b.push('Knockout ' + Math.ceil(p.furyT)); this.set('buffs', b.join('   '));
-    if (this.toastT && performance.now() > this.toastT) { this.toastT = 0; this.$('toast').classList.remove('on'); }
+    this.team(); if (this.toastT && performance.now() > this.toastT) { this.toastT = 0; this.$('toast').classList.remove('on'); }
+  }
+  // name and flame of everybody else
+  team() {
+    const L = G.Net.on ? this.g.players.filter(q => q !== this.g.me) : [], key = L.map(q => q.id + q.name).join(); const box = this.$('team'); if (this.c.team !== key) { this.c.team = key; box.replaceChildren(...L.map(q => { const d = document.createElement('div'), b = document.createElement('b'), r = document.createElement('div'), i = document.createElement('i'); b.textContent = q.name; b.style.color = G.Config.net.coats[q.coat][0]; r.className = 'bar'; r.append(i); d.append(b, r); return d; })); }
+    L.forEach((q, i) => { const d = box.children[i], k = q.dead ? Math.round(q.rev * 100) : Math.round(G.U.clamp(q.hp / q.maxHp, 0, 1) * 50) * 2, st = k + (q.dead ? q.down > 0 ? 'd' : 'o' : ''); if (d.st === st) return; d.st = st; d.className = q.dead ? q.down > 0 ? 'down' : 'out' : ''; d.lastChild.firstChild.style.width = k + '%'; });
   }
   prompt(o, ok) {
     const e = this.$('prompt'); if (!o) { if (this.c.pr) { this.c.pr = ''; e.classList.remove('on'); } return; } const key = o.label + o.price + ok; if (this.c.pr === key) return; this.c.pr = key;
@@ -2756,15 +3019,36 @@ G.Menus = class {
     this.g = game; const $ = id => document.getElementById(id); this.current = 'menu'; this.back = 'menu';
     const on = (id, f) => $(id).addEventListener('click', () => { game.audio.unlock(); game.audio.play('click'); f(); });
     on('b-new', () => { this.thumbs(); this.show('maps'); }); for (const k in G.Maps) on('m-' + k, () => { if (G.Settings.unlocked(k)) return game.start(k); game.audio.play('deny'); const e = $('m-' + k); e.classList.remove('nope'); void e.offsetWidth; e.classList.add('nope'); }); on('b-maps-back', () => this.show('menu')); on('b-how', () => this.show('how')); on('b-set', () => { this.back = 'menu'; this.show('settings'); }); on('b-get', () => { G.Install.refresh(); this.show('get'); }); on('b-get-back', () => this.show('menu')); on('b-install', () => G.Install.prompt()); on('b-how-back', () => this.show('menu')); on('b-set-back', () => this.show(this.back)); on('b-reset', () => { G.Settings.reset(); this.sync(); });
-    on('b-resume', () => game.resume()); on('b-pset', () => { this.back = 'pause'; this.show('settings'); }); on('b-restart', () => game.start()); on('b-quit', () => game.quit()); on('b-again', () => game.start()); on('b-menu', () => game.quit()); $('b-pause').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); game.pause(); });
+    on('b-resume', () => game.resume()); on('b-pset', () => { this.back = 'pause'; this.show('settings'); }); on('b-restart', () => G.Net.on ? G.Net.launch() : game.start()); on('b-quit', () => { G.Net.leave(true); game.quit(); }); on('b-again', () => G.Net.on ? G.Net.launch() : game.start()); on('b-menu', () => { G.Net.leave(true); game.quit(); }); on('b-lobby', () => G.Net.regroup());
+    on('b-coop', () => this.coop()); on('b-coop-back', () => { G.Net.leave(true); this.show('menu'); }); on('b-host', () => this.connect(n => G.Net.open(n), 'Opening a room...')); on('b-join', () => { const code = this.code(); if (code.length !== 5) return this.note('Type the 5-letter code your friend gave you.'); this.connect(n => G.Net.join(code, n), 'Looking for the room...'); });
+    on('b-start', () => G.Net.launch()); on('b-leave', () => { G.Net.leave(true); this.coop(); }); on('b-share', () => this.share()); $('in-code').addEventListener('input', () => { const c = this.code(); if ($('in-code').value !== c) $('in-code').value = c; }); $('in-code').addEventListener('keydown', e => { if (e.key === 'Enter') $('b-join').click(); });
+    for (const k in G.Maps) { const b = document.createElement('button'); b.textContent = G.Maps[k].name; b.dataset.map = k; b.addEventListener('click', () => { if (!G.Net.host) return; if (!G.Settings.unlocked(k)) { game.audio.play('deny'); return this.hint(G.Maps[k].unlock.text + ' to open it.'); } game.audio.play('click'); this.hint(''); G.Net.setMap(k); }); $('lobby-maps').append(b); } $('b-pause').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); game.pause(); });
     for (const b of document.querySelectorAll('.screen button')) b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') game.audio.play('hover'); });
     this.fields = [...document.querySelectorAll('[data-set]')]; for (const f of this.fields) f.addEventListener('input', () => { G.Settings.set(f.dataset.set, f.type === 'checkbox' ? +f.checked : +f.value); this.sync(); });
     this.sync();
   }
+  /* ---------- playing together ---------- */
+  code() { return document.getElementById('in-code').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5); }
+  note(s) { document.getElementById('coop-note').textContent = s; if (s) document.getElementById('coop').scrollTop = 0; }
+  hint(s) { document.getElementById('lobby-hint').textContent = s; }
+  coop(why = '', code) { const $ = id => document.getElementById(id); $('in-name').value = $('in-name').value || G.Net.name; if (code) $('in-code').value = code; this.note(why); this.busy(false); this.show('coop'); }
+  busy(on) { for (const id of ['b-host', 'b-join', 'in-code', 'in-name']) document.getElementById(id).disabled = on; }
+  async connect(f, wait) {
+    const name = document.getElementById('in-name').value.trim(); G.Net.name = name; this.note(wait); this.busy(true); if (!window.RTCPeerConnection) { this.busy(false); return this.note('This browser cannot play online.'); }
+    try { await f(name); if (G.Net.on) { this.hint(''); this.lobby(true); } } catch (e) { G.Net.leave(true); if (this.current === 'coop') this.note({ room: 'No room with that code. Check it with your friend, and make sure they still have the room open.', full: 'That room already has 3 players.', version: 'One of you has an older version of the game. Reload the page on both devices.', server: 'Could not reach the matchmaking service. Check your internet and try again.', link: 'Found the room but could not connect. Try again, or put one of you on different Wi-Fi or mobile data.' }[e.message] || 'That did not work. Try again.'); }
+    this.busy(false);
+  }
+  lobby(open) {
+    const N = G.Net, $ = id => document.getElementById(id); if (!N.on || (!open && this.current !== 'lobby')) return; $('room').textContent = N.room; const C = G.Config.net.coats;
+    $('seats').replaceChildren(...[0, 1, 2].map(i => { const r = N.roster.find(q => q.id === i), li = document.createElement('li'), dot = document.createElement('i'); dot.style.background = r ? C[i][0] : 'transparent'; li.append(dot, r ? r.name + (i === N.id ? ' (you)' : i === 0 ? ' (host)' : '') : 'Empty seat'); if (!r) li.className = 'empty'; return li; }));
+    for (const b of $('lobby-maps').children) { b.classList.toggle('sel', b.dataset.map === N.map); b.classList.toggle('locked', N.host && !G.Settings.unlocked(b.dataset.map)); b.disabled = !N.host; } $('b-start').hidden = !N.host; $('lobby-wait').hidden = N.host; if (open) this.show('lobby');
+  }
+  async share() { const web = /^https?:$/.test(location.protocol), link = web ? location.href.split(/[?#]/)[0] + '?room=' + G.Net.room : '', text = `Play Grinwood Park with me! Room code: ${G.Net.room}`; try { if (link && navigator.share && G.Input.touch) return await navigator.share({ title: 'Grinwood Park', text, url: link }); await navigator.clipboard.writeText(link || text); this.hint(link ? 'Invite link copied. Send it to your friends.' : 'Room code copied.'); } catch (e) { if (e.name !== 'AbortError') this.hint('Tell your friends the code: ' + G.Net.room); } }
   sync() { for (const f of this.fields) { const v = G.Settings.get(f.dataset.set); if (f.type === 'checkbox') f.checked = !!v; else { f.value = v; f.nextElementSibling.textContent = Math.round(v * 100) + '%'; } } }
   show(id) {
     this.current = id; for (const s of document.querySelectorAll('.screen')) s.classList.toggle('on', s.id === id); document.body.classList.toggle('in-game', !id);
     if (id === 'menu') { const L = Object.keys(G.Maps).map(k => [k, G.Settings.best(k)]).sort((a, b) => b[1].round - a[1].round), [k, b] = L[0]; document.getElementById('best').textContent = b.round ? `Best night: round ${b.round} in ${G.Maps[k].name}` : 'Nobody has lasted a night yet'; }
+    const on = G.Net.on; document.getElementById('b-restart').hidden = on && !G.Net.host; document.getElementById('b-again').hidden = on && !G.Net.host; document.getElementById('b-lobby').hidden = !(on && G.Net.host); document.getElementById('b-quit').textContent = document.getElementById('b-menu').textContent = on ? 'Leave the game' : 'Main menu';
     if (id && G.Input.pad) G.Input.focusFirst(); else if (id && !G.Input.touch) document.querySelector(`#${id} button`)?.focus({ preventScroll: true });
   }
   // a little painting and the best score on each map's card
@@ -2775,7 +3059,7 @@ G.Menus = class {
       if (k === 'soggy') { put('palm', 34, 134, 0.62); put('guard', 246, 136, 0.62); } else if (k === 'zoo') { put('zoosign', 34, 140, 0.62, { v: 1 }); put('hay', 252, 138, 0.62, { v: 2 }); } else if (k === 'aquarium') { put('jellytank', 26, 142, 0.52, { v: 0 }); put('jellytank', 254, 142, 0.52, { v: 1 }); } else { put('tree', 32, 132, 0.6, { v: 0, face: 1 }); put('statue', 250, 138, 0.62); } put(prop, 140, y, q);
     }
   }
-  over(s, record) { const $ = id => document.getElementById(id); $('over-round').textContent = s.round; $('over-kills').textContent = s.kills; $('over-heads').textContent = s.heads; $('over-points').textContent = s.earned.toLocaleString('en-US'); $('over-acc').textContent = s.shots ? Math.min(100, Math.round(s.hits / s.shots * 100)) + '%' : '0%'; $('over-note').textContent = record ? 'A new record!' : `Best night here: round ${G.Settings.best(this.g.mapKey).round}, ${G.Settings.best(this.g.mapKey).kills} kills`; this.show('over'); }
+  over(s, record) { const $ = id => document.getElementById(id), n = G.game.players.length; $('over-round').textContent = s.round; $('over-kills').textContent = s.kills; $('over-heads').textContent = s.heads; $('over-points').textContent = s.earned.toLocaleString('en-US'); $('over-acc').textContent = s.shots ? Math.min(100, Math.round(s.hits / s.shots * 100)) + '%' : '0%'; $('over-title').textContent = G.Net.on && n > 1 ? "That's all, folks" : "That's all, Wick"; $('over-line').textContent = G.Net.on && n > 1 ? 'The last flame went out in round' : 'Your flame went out in round'; $('over-note').textContent = G.Net.on ? G.Net.guest ? 'Waiting for the host to start another.' : 'Play again, or pick another park.' : record ? 'A new record!' : `Best night here: round ${G.Settings.best(this.g.mapKey).round}, ${G.Settings.best(this.g.mapKey).kills} kills`; this.show('over'); }
 
   // sunburst, hills, rides, and the cast coming up behind the fence
   drawTitle(c, W, H, t) {
@@ -2800,6 +3084,7 @@ G.Menus = class {
 <script>/* js/game.js */
 /* Ties the systems together: states, the loop, and drawing order. */
 window.G = window.G || {};
+G.Idle = { touch: true, pad: false, mouse: { clicked: false }, aim: { x: 1, y: 0, mag: 0 }, vector: () => ({ x: 0, y: 0 }), sprinting: () => false, firing: () => false, hit: () => false };      // hands off the controls while a menu is open online
 G.Game = class {
   constructor(canvas) {
     this.canvas = canvas; this.ctx = canvas.getContext('2d', { alpha: false }); this.state = 'menu'; this.time = 0; this.quality = 1; this.slow = 0; this.cam = new G.Camera(); this.audio = new G.Audio(); this.cursor = { x: 0, y: 0 };
@@ -2816,24 +3101,34 @@ G.Game = class {
   }
   // paint everything once behind a progress bar, then play from the finished pictures
   start(key) {
-    if (this.state === 'loading') return; if (key) this.mapKey = key; this.state = 'loading'; this.menus.show('loading'); const bar = document.getElementById('load-bar'); bar.style.width = '4%';
+    if (this.state === 'loading') return; this.ending = false; this.away = false; if (key) this.mapKey = key; this.state = 'loading'; this.menus.show('loading'); const bar = document.getElementById('load-bar'); bar.style.width = '4%';
     const first = !G.GameMap.grounds.has(G.Maps[this.mapKey]), go = () => { this.build(); if (first) { G.Paint.queue([...this.map.jobs(), ...['grinning', 'crawler'].flatMap(t => G.Paint.monsterJobs(t, null)), ...(this.map.data.lanes ? [0, 1, 2, 3, 4, 5, 6, 7].map(i => () => G.runawayFrame(i, true)) : [])]); } const tick = () => { if (this.state !== 'loading') return; const k = G.Paint.work(24); bar.style.width = 10 + k * 90 + '%'; if (G.Paint.jobs.length) return setTimeout(tick, 0); this.begin(); }; tick(); };
     setTimeout(go, first ? 60 : 0);
   }
   build() {
-    G.Paint.jobs.length = 0; const D = G.Maps[this.mapKey], K = G.GameMap.grounds; if (!K.has(D)) { this.map = null; for (const o of K.values()) o.cv.width = 1; K.clear(); for (const k of [...G.Paint.cache.keys()]) if (/^[pfv]\//.test(k) || (k[0] === 'm' && k[1] === '/' && !this.belongs(k.split('/')[1], D))) G.Paint.cache.delete(k); } this.map = new G.GameMap(D); this.water = new G.Water(this); this.audio.tune = D.tune; this.audio.ambient = D.ambient; this.gloom = D.gloom || 0; this.nightTint = D.night || [122, 104, 156]; this.player = new G.Player(this, this.map.data.start); this.enemies = new G.EnemyManager(this); this.bullets = new G.Bullets(this); this.fx = new G.Particles(this); this.economy = new G.Economy(this); this.rounds = new G.Rounds(this); this.drops = new G.Drops(this); this.map.g = this; this.events = new G.ParkEvents(this); this.hazards = new G.Hazards(this); this.boss = new G.Boss(this); this.box = new G.LuckyBox(this); this.audio.setBoss(false); this.actions = new G.Interactions(this);
-    this.puddles = []; this.killTimes = []; this.stats = { kills: 0, heads: 0, shots: 0, hits: 0 }; this.time = 0; this.hitStop = 0; this.dizzy = 0; this.hurtFlash = 0; this.whiteout = 0; this.hitMark = 0; this.overT = 0; this.rot = 0; this.iris = 0; G.Input.clear(); this.cam.snap(this.player, this.map); this.ui.reset(); }
+    G.Paint.jobs.length = 0; const D = G.Maps[this.mapKey], K = G.GameMap.grounds; if (!K.has(D)) { this.map = null; for (const o of K.values()) o.cv.width = 1; K.clear(); for (const k of [...G.Paint.cache.keys()]) if (/^[pfv]\//.test(k) || (k[0] === 'm' && k[1] === '/' && !this.belongs(k.split('/')[1], D))) G.Paint.cache.delete(k); } this.map = new G.GameMap(D); this.water = new G.Water(this); this.audio.tune = D.tune; this.audio.ambient = D.ambient; this.gloom = D.gloom || 0; this.nightTint = D.night || [122, 104, 156]; this.players = []; this.player = this.me = new G.Player(this, G.Net.on ? G.Net.seat(G.Net.id) : this.map.data.start); this.players.push(this.me); G.Net.tap = false; G.Net.at = null; this.enemies = new G.EnemyManager(this); this.bullets = new G.Bullets(this); this.fx = new G.Particles(this); this.economy = new G.Economy(this); this.rounds = new G.Rounds(this); this.drops = new G.Drops(this); this.map.g = this; this.events = new G.ParkEvents(this); this.hazards = new G.Hazards(this); this.boss = new G.Boss(this); this.box = new G.LuckyBox(this); this.audio.setBoss(false); this.actions = new G.Interactions(this); G.Net.wire(this);
+    this.puddles = []; this.stats = { kills: 0, heads: 0, shots: 0, hits: 0 }; this.time = 0; this.hitStop = 0; this.dizzy = 0; this.hurtFlash = 0; this.whiteout = 0; this.hitMark = 0; this.overT = 0; this.rot = 0; this.iris = 0; G.Input.clear(); this.cam.snap(this.player, this.map); this.ui.reset(); }
   // does this monster ever turn up in this park? If not, its pictures can go
   belongs(type, D) { return type in G.Config.rounds.weights || type === 'butcher' || type in (D.weights || {}) || type === (D.boss || 'giggles'); }
+  /* ---------- one player or three ---------- */
+  someone() { const L = this.players.filter(p => !p.dead); return L.length ? G.U.pick(L) : this.me; }
+  seen(x, y, m = 0) { return this.players.length < 2 ? this.cam.sees(x, y, m) : this.players.some(p => Math.abs(p.x - x) < 640 + m && Math.abs(p.y - y) < 400 + m); }
+  hitAll(x, y, r, dmg, from, sq = 1) { for (const p of this.players) if (!p.dead && Math.hypot(p.x - x, (p.y - y) * sq) < r) p.hurt(dmg, from); }
+  pay(p, n, x, y, color) { if (p === this.me) return G.Net.hush_(() => this.economy.earn(n, x, y, color)); G.Net.to(p.id, ['pay', n, x === undefined ? null : x | 0, y | 0, color || null]); }
+  payAll(n) { for (const p of this.players) this.pay(p, n); }
+  openDoor(i, quiet) { const s = this.map.doors[i]; if (!s || s.opened) return; this.map.openDoor(s); this.enemies.flowT = 0; G.Net.put(['door', i], null); if (quiet) return; this.audio.play('door', s.x); this.cam.shake(5); this.fx.dust(s.x + s.w / 2, s.y + s.h, 10); this.ui.banner(this.map.data.zones[s.b].name && s.name.toUpperCase(), 'New area open. More holes, too'); }
+  finish() { if (this.ending) return; G.Net.put(['over'], null); this.resume(); this.onPlayerDeath(); }
+  toLobby() { this.ending = false; this.away = false; this.state = 'menu'; this.audio.setMode('menu'); this.menus.lobby(true); }
   begin() {
+    if (G.Net.guest && G.Net.want && G.Net.want !== this.mapKey) { this.state = 'menu'; return this.start(G.Net.want); }
     G.Paint.queue([...Object.keys(this.map.data.weights || {}), 'bloated', 'screamer', 'butcher'].flatMap(t => G.Paint.monsterJobs(t, null)));      // painted in the breaks, well before they first appear
-    G.Input.clear(); this.lastT = performance.now(); this.menus.show(null); this.state = 'playing'; this.audio.setMode('play'); this.audio.goal = this.audio.level = 0; this.ui.banner(this.map.data.name.toUpperCase(), this.map.data.intro || 'Something is under the paving. Get ready');
+    G.Input.clear(); this.lastT = performance.now(); this.menus.show(null); this.state = 'playing'; this.audio.setMode('play'); this.audio.goal = this.audio.level = 0; this.ui.banner(this.map.data.name.toUpperCase(), this.map.data.intro || 'Something is under the paving. Get ready'); G.Net.ready();
   }
-  pause() { if (this.state !== 'playing' || this.player.dead) return; this.state = 'paused'; G.Input.clear(); this.audio.setMode('pause'); this.menus.show('pause'); }
-  autoPause() { this.pause(); }
-  resume() { if (this.state !== 'paused') return; G.Input.clear(); this.state = 'playing'; this.audio.setMode('play'); this.menus.show(null); }
-  quit() { this.state = 'menu'; this.audio.setMode('menu'); this.menus.show('menu'); }
-  onPlayerDeath() { this.overT = 3.1; this.audio.setMode('over'); this.ui.prompt(null); G.Input.releaseSticks(); }
+  pause() { if (this.state !== 'playing' || this.ending) return; if (G.Net.on) { this.away = true; G.Input.clear(); this.menus.show('pause'); return; } this.state = 'paused'; G.Input.clear(); this.audio.setMode('pause'); this.menus.show('pause'); }
+  autoPause() { if (!G.Net.on) this.pause(); }
+  resume() { if (this.away) { this.away = false; G.Input.clear(); return this.menus.show(null); } if (this.state !== 'paused') return; G.Input.clear(); this.state = 'playing'; this.audio.setMode('play'); this.menus.show(null); }
+  quit() { this.away = this.ending = false; this.state = 'menu'; this.audio.setMode('menu'); this.menus.show('menu'); }
+  onPlayerDeath() { this.ending = true; this.overT = 3.1; this.audio.setMode('over'); this.ui.prompt(null); G.Input.releaseSticks(); }
 
   frame(t) {
     requestAnimationFrame(u => this.frame(u)); const raw = Math.min(0.1, Math.max(0, (t - this.lastT) / 1000)); this.lastT = t;
@@ -2843,14 +3138,15 @@ G.Game = class {
   }
   step(raw) {
     G.Input.poll(raw); const In = G.Input, S = G.Settings.get('sensitivity'); this.cursor.x = G.U.clamp(this.w / 2 + (In.mouse.x - this.w / 2) * S, 4, this.w - 4); this.cursor.y = G.U.clamp(this.h / 2 + (In.mouse.y - this.h / 2) * S, 4, this.h - 4); this.audio.update(raw);
-    if (this.state === 'playing') { if (In.hit('pause')) this.pause(); else { let dt = raw * (this.player.dead ? 0.45 : 1); if (this.hitStop > 0) { this.hitStop -= raw; dt *= 0.12; } const n = Math.ceil(dt / 0.0175) || 1; for (let i = 0; i < n; i++) { this.update(dt / n); In.endFrame(); if (this.state !== 'playing') break; } if (this.state === 'playing') this.ui.update(); } }
+    if (this.state === 'playing') { if (In.hit('pause') && (!this.away || this.menus.current === 'pause')) this.away ? this.resume() : this.pause(); else { let dt = raw * (this.ending ? 0.45 : 1); if (this.hitStop > 0) { this.hitStop -= raw; dt *= 0.12; } const n = Math.ceil(dt / 0.0175) || 1; for (let i = 0; i < n; i++) { this.update(dt / n); In.endFrame(); if (this.state !== 'playing') break; } if (this.state === 'playing') { G.Net.tick(raw); this.ui.update(); } } }
     else if (this.state === 'paused' && In.hit('pause') && this.menus.current === 'pause') this.resume(); In.endFrame();
   }
   update(dt) {
-    this.time += dt; const p = this.player; this.water.update(dt); p.update(dt, G.Input); this.enemies.update(dt); this.bullets.update(dt); this.fx.update(dt); this.economy.update(dt); this.drops.update(dt); this.events.update(dt); this.hazards.update(dt); this.boss.update(dt); this.box.update(dt); if (!p.dead) this.rounds.update(dt); this.actions.update(G.Input);
+    this.time += dt; const p = this.player, N = G.Net, In = this.away ? G.Idle : G.Input; this.water.update(dt); p.update(dt, In); for (const q of this.players) if (q !== p) q.update(dt); N.world_(() => this.enemies.update(dt)); this.bullets.update(dt); this.fx.update(dt); this.economy.update(dt); this.drops.update(dt); this.events.update(dt); this.hazards.update(dt); N.world_(() => this.boss.update(dt)); this.box.update(dt);
+    if (!N.guest && !this.ending && !N.holding(dt)) { if (this.players.some(q => !q.dead)) N.world_(() => this.rounds.update(dt)); else if (N.on) this.finish(); } this.actions.update(In, dt);
     this.puddles = this.puddles.filter(q => { q.t -= dt; if (Math.hypot(p.x - q.x, (p.y - q.y) * 1.6) < q.r && q.t > 0.4) p.hurt(G.Config.bloatedBurst.puddleDps * dt, null, true); return q.t > 0; });
-    this.dizzy = Math.max(0, this.dizzy - dt); this.hurtFlash = Math.max(0, this.hurtFlash - dt * 2.6); this.whiteout = Math.max(0, this.whiteout - dt); this.hitMark = Math.max(0, this.hitMark - dt); this.rot = G.U.damp(this.rot, G.U.clamp((this.rounds.round - 1) / 11, 0, 1), 0.5, dt); this.cam.update(dt, p, this.map, this.dizzy);
-    if (p.dead) { this.overT -= dt / 0.45; this.iris = G.U.clamp(1 - (this.overT - 0.1) / 1.3, 0, 1); if (this.overT <= 0) { this.state = 'over'; const s = { round: this.rounds.round, kills: this.stats.kills, points: this.economy.earned }; this.menus.over({ ...s, heads: this.stats.heads, earned: this.economy.earned, shots: this.stats.shots, hits: this.stats.hits }, G.Settings.submitScore(s, this.mapKey)); } }
+    this.dizzy = Math.max(0, this.dizzy - dt); this.hurtFlash = Math.max(0, this.hurtFlash - dt * 2.6); this.whiteout = Math.max(0, this.whiteout - dt); this.hitMark = Math.max(0, this.hitMark - dt); this.rot = G.U.damp(this.rot, G.U.clamp((this.rounds.round - 1) / 11, 0, 1), 0.5, dt); this.cam.update(dt, p.dead && N.on && p.down <= 0 && !this.ending ? this.players.find(q => !q.dead) || p : p, this.map, this.dizzy);      // out for the round: watch a friend
+    if (this.ending) { this.overT -= dt / 0.45; this.iris = G.U.clamp(1 - (this.overT - 0.1) / 1.3, 0, 1); if (this.overT <= 0) { this.state = 'over'; const s = { round: this.rounds.round, kills: this.stats.kills, points: this.economy.earned }; this.menus.over({ ...s, heads: this.stats.heads, earned: this.economy.earned, shots: this.stats.shots, hits: this.stats.hits }, !N.on && G.Settings.submitScore(s, this.mapKey)); } }
   }
 
   /* ---------- drawing ---------- */
@@ -2864,18 +3160,18 @@ G.Game = class {
     for (const q of this.puddles) { G.Ink.begin(q.x | 0); c.globalAlpha = Math.min(1, q.t) * 0.85; G.Ink.blob(c, q.x, q.y, q.r, q.r * 0.6, '#7f8f2e', 3, 0, 3); G.Ink.blob(c, q.x - q.r * 0.2 + Math.sin(T * 3) * 6, q.y - 5, q.r * 0.3, q.r * 0.15, 'rgba(235,255,170,.5)', 0); for (let i = 0; i < 3; i++) { const b = (T * 0.8 + i / 3) % 1; G.Ink.blob(c, q.x + (i - 1) * q.r * 0.45, q.y + (i % 2) * 8, 6 * b, 5 * b, '#a3b548', 1.8); } c.globalAlpha = 1; }
     this.water.draw(c, T); this.events.draw(c, T); this.hazards.draw(c); this.boss.draw(c, T, false);
     const flick = o => !hush && Math.sin(T * 9 + o.x) + Math.sin(T * 23 + o.y) * 0.6 > -1.55 + this.rot * 1.1, env = { t: T, dt: this.state === 'playing' ? dt : 0, rot: this.rot, player: p, flicker: flick };
-    const L = []; for (const it of m.items) if (cam.sees(it.x, it.y - it.h / 2, Math.max(it.w, it.h) / 2 + 40)) L.push(it); for (const e of this.enemies.list) if (cam.sees(e.x, e.y - 60, 170)) L.push(e); const act = this.events.actor; if (act) L.push(act); L.push(p); L.sort((a, b) => (a.def?.flat ? a.y - 40 : a.dead && a !== p ? a.y - 18 : a.y) - (b.def?.flat ? b.y - 40 : b.dead && b !== p ? b.y - 18 : b.y));
+    const L = []; for (const it of m.items) if (cam.sees(it.x, it.y - it.h / 2, Math.max(it.w, it.h) / 2 + 40)) L.push(it); for (const e of this.enemies.list) if (cam.sees(e.x, e.y - 60, 170)) L.push(e); const act = this.events.actor; if (act) L.push(act); for (const q of this.players) L.push(q); const low_ = a => a.def?.flat ? a.y - 40 : a.dead && a.def ? a.y - 18 : a.y; L.sort((a, b) => low_(a) - low_(b));
     for (const it of L) it.drawShadow ? it.drawShadow(c) : m.drawShadow(c, it);
-    for (const it of L) it.kind ? m.drawItem(c, it, env) : (it.draw(c), this.water.wade(c, it, T)); this.drops.draw(c, T); this.box.draw(c, T); this.boss.draw(c, T, true); this.hazards.drawAir(c); this.bullets.draw(c); this.fx.draw(c, cam);
+    for (const it of L) it.kind ? m.drawItem(c, it, env) : (it.draw(c), this.water.wade(c, it, T)); this.drops.draw(c, T); this.box.draw(c, T); this.boss.draw(c, T, true); this.hazards.drawAir(c); this.bullets.draw(c); this.fx.draw(c, cam); if (this.players.length > 1) this.tags(c, T);
     if ((G.Input.touch || G.Input.pad) && G.Input.aim.mag > 0.2 && !p.dead) { c.setLineDash([9, 13]); c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.65)'; c.beginPath(); c.moveTo(p.x + Math.cos(p.aim) * 60, p.y - 34 + Math.sin(p.aim) * 60); c.lineTo(p.x + Math.cos(p.aim) * 300, p.y - 34 + Math.sin(p.aim) * 300); c.stroke(); c.setLineDash([]); }
     // slow cloud shade, and low sun from the left while the day lasts
     const cl = this.cloud || (this.cloud = (() => { const q = G.U.canvas(128, 128), x = q.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(14,14,34,1)'); g.addColorStop(0.5, 'rgba(14,14,34,.6)'); g.addColorStop(1, 'rgba(14,14,34,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return q; })()); c.globalAlpha = 0.2; for (let i = 0; i < 4; i++) c.drawImage(cl, (i * 1130 + T * 17) % (m.w + 1500) - 1200, (i * 733) % m.h - 260, 1100, 640); c.globalAlpha = 1;
     if (this.rot < 0.9 && !m.data.indoor) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); const q = this.sun && this.sunH === H ? this.sun : (this.sunH = H, this.sun = (() => { const g = c.createLinearGradient(0, 0, W * 0.75, H); g.addColorStop(0, 'rgba(255,196,110,.3)'); g.addColorStop(0.5, 'rgba(255,170,90,.08)'); g.addColorStop(1, 'rgba(40,40,90,0)'); return g; })()); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.75 * (1 - this.rot); c.fillStyle = q; c.fillRect(0, 0, W, H); c.restore(); }
     // the park sours: daylight drains away and lamps take over
-    const n = Math.max(this.rot, hush ? 0.85 : 0, this.gloom); if (n > 0.02) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'multiply'; const f = (a, b) => Math.round(G.U.lerp(a, b, n)); c.fillStyle = `rgb(${this.nightTint.map(v => f(255, v))})`; c.fillRect(0, 0, W, H); c.restore(); c.globalCompositeOperation = 'lighter'; const gl = (x, y, r, a, cool) => { c.globalAlpha = a * n; c.drawImage(cool ? this.glowCool : this.glow, x - r, y - r, r * 2, r * 2); }; gl(p.x, p.y - 80, 190, p.dead ? 0 : 0.42); for (const l of m.lights) if (cam.sees(l.x, l.y, l.def.light[2]) && flick(l.o)) gl(l.x + l.def.light[0], l.y + l.def.light[1], l.def.light[2], l.def.cool ? 0.5 : 0.36, l.def.cool); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
+    const n = Math.max(this.rot, hush ? 0.85 : 0, this.gloom); if (n > 0.02) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'multiply'; const f = (a, b) => Math.round(G.U.lerp(a, b, n)); c.fillStyle = `rgb(${this.nightTint.map(v => f(255, v))})`; c.fillRect(0, 0, W, H); c.restore(); c.globalCompositeOperation = 'lighter'; const gl = (x, y, r, a, cool) => { c.globalAlpha = a * n; c.drawImage(cool ? this.glowCool : this.glow, x - r, y - r, r * 2, r * 2); }; for (const q of this.players) gl(q.x, q.y - 80, 190, q.dead ? 0 : 0.42); for (const l of m.lights) if (cam.sees(l.x, l.y, l.def.light[2]) && flick(l.o)) gl(l.x + l.def.light[0], l.y + l.def.light[1], l.def.light[2], l.def.cool ? 0.5 : 0.36, l.def.cool); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
     c.setTransform(1, 0, 0, 1, 0, 0); const D = this.dpr; if (this.dizzy > 0) { c.globalAlpha = 0.3 * Math.min(1, this.dizzy); const o = Math.sin(T * 5) * 16 * D; c.drawImage(this.canvas, o, 0); c.drawImage(this.canvas, -o, 6 * D); c.globalAlpha = 1; }
     const low = !p.dead && p.hp < p.maxHp * 0.32 ? 0.14 + Math.sin(T * 8) * 0.06 : 0, red = this.hurtFlash * 0.34 + low; if (red > 0.01) { c.fillStyle = `rgba(200,16,40,${red})`; c.fillRect(0, 0, W, H); } if (this.whiteout > 0) { c.fillStyle = `rgba(255,248,220,${this.whiteout * 0.8})`; c.fillRect(0, 0, W, H); }
-    this.vignette(c, W, H, 0.5 + n * 0.36); if (this.quality > 0.8 && !G.Input.touch) this.grain(c, W, H, 0.06 + n * 0.06); c.scale(D, D); if (this.state === 'playing' && !p.dead) { this.arrows(c); if (!G.Input.touch && !G.Input.pad) this.crosshair(c); }
+    this.vignette(c, W, H, 0.5 + n * 0.36); if (this.quality > 0.8 && !G.Input.touch) this.grain(c, W, H, 0.06 + n * 0.06); c.scale(D, D); if (this.state === 'playing' && !p.dead) { this.arrows(c); if (this.players.length > 1) this.friends(c); if (!G.Input.touch && !G.Input.pad) this.crosshair(c); }
     if (this.iris > 0) { const s = cam.scale, x = (p.x - cam.x + cam.w / 2) * s, y = (p.y - 20 - cam.y + cam.h / 2) * s, r = Math.max(0.1, (1 - G.U.ease(this.iris)) * Math.hypot(this.w, this.h)); c.beginPath(); c.rect(0, 0, this.w, this.h); c.arc(x, y, r, 0, 7, true); c.fillStyle = '#14060f'; c.fill(); }
   }
   // the woods behind the north fence, and whoever is standing in them
@@ -2888,6 +3184,12 @@ G.Game = class {
     for (let i = Math.floor(x0 / 90); i * 90 < x0 + vw; i++) { I.begin(i * 7 & 511); I.shape(c, [[i * 90 - 60, 30], [i * 90 - 66, -60], [i * 90, -130 - (i * 37 & 31)], [i * 90 + 66, -56], [i * 90 + 60, 30]], i % 2 ? '#1c3024' : '#24402c', 3.4, 1); }
     for (let i = Math.floor(x0 / 420); i * 420 < x0 + vw; i++) { const q = (T * 0.11 + (i * 0.618 % 1 + 1)) % 1.7; if (q > 1) continue; const up = Math.sin(q * Math.PI), x = i * 420 + 120 + Math.sin(T * 0.4 + i) * 40; I.begin(i & 255); I.shape(c, [[x - 22, 30], [x - 20, -40 * up + 6], [x - 13, -74 * up], [x + 13, -74 * up], [x + 20, -40 * up + 6], [x + 22, 30]], '#160c1c', 0, 1); if (up > 0.6) { for (const s of [-1, 1]) I.dot(c, x + s * 6, -58 * up, 2.6, '#fff3a6'); I.line(c, [[x - 11, -46 * up], [x, -41 * up], [x + 11, -46 * up]], 2, '#fff3a6'); } }
   }
+  // names over friends, and a shrinking ring round anyone who needs help
+  tags(c, T) {
+    for (const q of this.players) { const col = G.Config.net.coats[q.coat][0], down = q.dead && q.down > 0; if (q !== this.me && !(q.dead && !down)) G.Ink.text(c, q.name, q.x, q.y - (q.dead ? 64 : 136), 17, col, 5); if (!down) continue; const k = q.down / G.Config.net.bleed; c.lineCap = 'round'; for (const [w, s, v] of [[9, G.Ink.INK, 1], [5, k < 0.35 ? '#ff4a45' : '#ffd23f', k], [5, '#7bd651', q.rev]]) { if (v <= 0) continue; c.lineWidth = w; c.strokeStyle = s; c.beginPath(); c.ellipse(q.x, q.y, G.Config.net.reach * 0.8, G.Config.net.reach * 0.5, 0, -1.57, -1.57 + 6.283 * v); c.stroke(); } if (q !== this.me) G.Ink.text(c, q.rev > 0 ? 'Hold on...' : 'HELP!', q.x, q.y - 88 + Math.sin(T * 6) * 4, 22, '#ffe667', 5); }
+  }
+  // which way to a friend who is off the screen
+  friends(c) { for (const q of this.players) { if (q === this.me || (q.dead && q.down <= 0) || this.cam.sees(q.x, q.y - 40, -10)) continue; const a = Math.atan2(q.y - this.cam.y, q.x - this.cam.x), k = Math.min((this.w / 2 - 30) / Math.abs(Math.cos(a) || 1e-6), (this.h / 2 - 30) / Math.abs(Math.sin(a) || 1e-6)), x = this.w / 2 + Math.cos(a) * k, y = this.h / 2 + Math.sin(a) * k; c.save(); c.translate(x, y); c.rotate(a); if (q.dead) c.scale(1.2 + Math.sin(this.time * 9) * 0.2, 1.3); G.Ink.begin(2); G.Ink.poly(c, [[13, 0], [-8, -11], [-8, 11]], q.dead ? '#ff4a45' : G.Config.net.coats[q.coat][0], 3.4); c.restore(); G.Ink.text(c, q.name, x - Math.cos(a) * 30, y - Math.sin(a) * 26, 13, '#fff', 4); } }
   arrows(c) { const r = this.rounds; if (r.phase !== 'wave' || r.remaining > 4) return; for (const e of this.enemies.list) { if (e.dead || this.cam.sees(e.x, e.y - 40, -20)) continue; const a = Math.atan2(e.y - this.cam.y, e.x - this.cam.x), k = Math.min((this.w / 2 - 34) / Math.abs(Math.cos(a) || 1e-6), (this.h / 2 - 34) / Math.abs(Math.sin(a) || 1e-6)); c.save(); c.translate(this.w / 2 + Math.cos(a) * k, this.h / 2 + Math.sin(a) * k); c.rotate(a); c.scale(0.9 + Math.sin(this.time * 7) * 0.1, 1); G.Ink.begin(1); G.Ink.poly(c, [[14, 0], [-10, -13], [-4, 0], [-10, 13]], '#ff4a45', 3.4); c.restore(); } }
   crosshair(c) {
     const { x, y } = this.cursor, p = this.player, w = p.weapon, sp = 9 + w.def.spread * 60 + p.recoil * 9, hot = this.hitMark > 0; c.save(); c.translate(x, y); c.lineCap = 'round'; for (const [lw, col] of [[7, G.Ink.INK], [3.2, hot ? '#ff4a45' : '#fff']]) { c.lineWidth = lw; c.strokeStyle = col; c.beginPath(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { c.moveTo(a * sp, b * sp); c.lineTo(a * (sp + 9), b * (sp + 9)); } if (hot) for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { c.moveTo(a * 5, b * 5); c.lineTo(a * 12, b * 12); } c.stroke(); }
@@ -2920,7 +3222,7 @@ window.G = window.G || {};
 <script>/* js/main.js */
 /* Wait briefly for the lettering so painted signs use it, then open the gates. */
 (() => {
-  const go = () => { if (!G.game) new G.Game(document.getElementById('stage')); };
+  const go = () => { if (!G.game) new G.Game(document.getElementById('stage')); const code = (new URLSearchParams(location.search).get('room') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5); if (code.length === 5) G.game.menus.coop('Type your name, then tap Join.', code); };
   const font = document.fonts && document.fonts.load ? document.fonts.load('20px Ranchers').catch(() => { }) : Promise.resolve();
   Promise.race([font, new Promise(r => setTimeout(r, 1500))]).then(go);
 })();
