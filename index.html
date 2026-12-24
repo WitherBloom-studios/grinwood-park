@@ -162,9 +162,9 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
 
 <section class="screen panel" id="how"><div class="card">
   <h2>How to play</h2>
-  <p>Survive each round. Hits and kills earn tickets. Spend them on guns, ammo, health, perks and new areas, or try the Lucky Dip box for a surprise. Aim for the head. Every tenth round, a statue wakes up. In Soggy Bottom, water slows you down, so don't stand in it.</p>
+  <p>Survive each round. Hits and kills earn tickets. Spend them on guns, ammo, health, perks and new areas, or try the Lucky Dip box for a surprise. Every park sells one wonder weapon, and the Lucky Dip hides all four. Aim for the head. Every tenth round, a statue wakes up. In Soggy Bottom, water slows you down, so don't stand in it.</p>
   <p>With friends, choose <b>Play together</b>. If someone goes down, stand next to them for 3 seconds to get them up. Anyone still down comes back when the round ends.</p>
-  <div class="cols"><div><h3>Computer</h3><dl><dt>WASD</dt><dd>Move</dd><dt>Mouse</dt><dd>Aim, click to shoot</dd><dt>Shift</dt><dd>Sprint</dd><dt>R</dt><dd>Reload</dd><dt>E</dt><dd>Buy or open</dd><dt>Q, 1–7, wheel</dt><dd>Swap weapon</dd><dt>Esc</dt><dd>Pause</dd></dl></div>
+  <div class="cols"><div><h3>Computer</h3><dl><dt>WASD</dt><dd>Move</dd><dt>Mouse</dt><dd>Aim, click to shoot</dd><dt>Shift</dt><dd>Sprint</dd><dt>R</dt><dd>Reload</dd><dt>E</dt><dd>Buy or open</dd><dt>Q, wheel, numbers</dt><dd>Swap weapon</dd><dt>Esc</dt><dd>Pause</dd></dl></div>
   <div><h3>Phone</h3><dl><dt>Left thumb</dt><dd>Move, push all the way to sprint</dd><dt>Right thumb</dt><dd>Aim and shoot</dd><dt>Reload, Swap</dt><dd>Buttons on the right</dd><dt>Yellow sign</dt><dd>Tap to buy or open</dd></dl></div><div><h3>Controller</h3><dl><dt>Left stick</dt><dd>Move</dd><dt>Right stick</dt><dd>Aim</dd><dt>Right trigger</dt><dd>Shoot</dd><dt>Left trigger</dt><dd>Sprint</dd><dt>A or ✕</dt><dd>Buy or open</dd><dt>X or □</dt><dd>Reload</dd><dt>Y, bumpers</dt><dd>Swap weapon</dd><dt>Start</dt><dd>Pause</dd></dl><p class="tip">Pair it in your Bluetooth settings, then press any button here.</p></div></div>
   <p class="tip">Your flame is your health. When it burns low, find a pink heart machine.</p>
   <button id="b-how-back">Back</button></div></section>
@@ -221,6 +221,12 @@ G.Config = {
     // sold only in the zoo: each hit slows the target and poisons it (sleep = seconds, venom = damage per second)
     dart: { name: 'Night-Night', kind: 'Dart Gun', damage: 30, rate: 4.4, reload: 1.5, mag: 12, reserve: 96,
       pellets: 1, spread: 0.012, speed: 1250, range: 950, knock: 50, pierce: 0, auto: true, shake: 1.6, len: 50, price: 1500, ammoPrice: 500, sleep: 2.8, venom: 26, tint: '#d79aff', clean: true },
+    // wonder weapons: one is sold in each park, and any of them can turn up in the Lucky Dip (see js/wonder.js)
+    // share = extra damage as a part of the monster's full health; versusBoss = multiplier on damage against bosses instead
+    cyclone: { name: 'Candyfloss Cyclone', kind: 'Cyclone', wonder: 'cyclone', damage: 45, share: 0.12, versusBoss: 3.5, rate: 0.8, reload: 2.6, mag: 2, reserve: 14, pellets: 1, spread: 0, speed: 210, range: 700, knock: 0, pierce: 0, auto: false, shake: 8, len: 52, price: 7500, ammoPrice: 2500, clean: true, life: 3.6, reach: 230, core: 82, pull: 330 },
+    soap:    { name: 'Soap Opera', kind: 'Bubbles', wonder: 'bubble', damage: 260, share: 0.9, versusBoss: 0.6, rate: 1.6, reload: 2.2, mag: 6, reserve: 42, pellets: 1, spread: 0, speed: 460, range: 600, knock: 0, pierce: 0, auto: true, shake: 3, len: 52, price: 7500, ammoPrice: 2500, clean: true, hold: 1.7, burst: 130 },
+    lions:   { name: 'Pride & Joy', kind: 'Ghosts', wonder: 'lions', damage: 170, share: 0.6, versusBoss: 0.4, rate: 1.1, reload: 2.4, mag: 4, reserve: 28, pellets: 1, spread: 0, speed: 560, range: 760, knock: 0, pierce: 0, auto: true, shake: 6, len: 56, price: 7500, ammoPrice: 2500, clean: true },
+    eel:     { name: 'The Eel Deal', kind: 'Lightning', wonder: 'eel', damage: 150, share: 0.6, versusBoss: 1.9, rate: 2, reload: 2, mag: 9, reserve: 63, pellets: 1, spread: 0, speed: 1, range: 640, knock: 0, pierce: 0, auto: true, shake: 5, len: 58, price: 7500, ammoPrice: 2500, clean: true, jumps: 7, hop: 240 },
     // sold only in the aquarium: slow to load, goes through a whole queue (keep = damage left after each body)
     harpoon: { name: 'Old Barnacle', kind: 'Harpoon', damage: 165, rate: 1.7, reload: 2.1, mag: 4, reserve: 36,
       pellets: 1, spread: 0.004, speed: 1500, range: 1200, knock: 260, pierce: 6, keep: 0.88, auto: false, shake: 7, len: 62, price: 1900, ammoPrice: 600, bolt: true, clean: true }
@@ -229,7 +235,7 @@ G.Config = {
   net: { server: 'wss://0.peerjs.com/peerjs', prefix: 'grinwood-park-', rate: 20, coats: [['#19b5b0', '#17a2a2', '#0f8585'], ['#e58a34', '#d07a28', '#a45c1a'], ['#a06be0', '#8c58cc', '#6c3fa6']],
     ice: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }, { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }],
     more: { count: 0.45, hp: 0.25, alive: 5, boss: 0.6 }, bleed: 30, help: 3, reach: 76 },
-  weaponOrder: ['revolver', 'shotgun', 'smg', 'rifle', 'heavy', 'dart', 'harpoon'],
+  weaponOrder: ['revolver', 'shotgun', 'smg', 'rifle', 'heavy', 'dart', 'harpoon', 'cyclone', 'soap', 'lions', 'eel'],
   punchUp: { maxLevel: 3, damage: 0.6, mag: 0.25, prices: [2000, 3500, 6000] },   // bonus added per level
 
   // body = wall radius, hit = bullet radius, height = drawn height
@@ -258,7 +264,7 @@ G.Config = {
   runaway: { gap: [15, 25], warn: 2.1, speed: 760, width: 46, damage: 30, crush: 420 },
   eels: { gap: [13, 21], warn: 2.2, last: 1.7, damage: 16, fry: 110 },
   spit: { gap: [2.2, 3.6], flight: 0.95, radius: 56, damage: 17 },
-  luckyBox: { price: 950, safeUses: 3, moveChance: 0.25, odds: { shotgun: 3, smg: 3, rifle: 2.4, heavy: 1.2 } },
+  luckyBox: { price: 950, safeUses: 3, moveChance: 0.25, odds: { shotgun: 3, smg: 3, rifle: 2.4, heavy: 1.2, cyclone: 0.25, soap: 0.25, lions: 0.25, eel: 0.25 } },
   // Soggy Bottom. speeds are multipliers while wading; the wave sounds a siren, then rolls
   water: { player: 0.66, enemy: 0.74, current: 62, grabAfter: 2.6, grabEvery: 2.3, grabDelay: 0.85, grab: 18, gap: [16, 28], warn: 2.4, roll: 1.9, push: 330 },
   screamer: { cooldown: [6, 9], radius: 420, disorient: 2.6, rally: 4 },
@@ -440,6 +446,8 @@ window.G = window.G || {};
     voice_bloated: (A, r) => { A.tone({ f: 92 * r, f2: 64, t: 0.5, vol: 0.26, type: 'sawtooth', lp: 420, vib: 18, vr: 22 }); }, attack_bloated: (A, r) => { A.tone({ f: 130 * r, f2: 50, t: 0.35, vol: 0.45, type: 'sawtooth', lp: 500 }); A.noise({ t: 0.2, vol: 0.3, f: 300 }); }, death_bloated: A => A.tone({ f: 110, f2: 520, t: 0.42, vol: 0.28, type: 'triangle', vib: 20, vr: 18 }), burst: A => { A.noise({ t: 0.45, vol: 0.85, f: 600, f2: 120, q: 0.5 }); A.tone({ f: 160, f2: 36, t: 0.35, vol: 0.6 }); for (let i = 0; i < 6; i++) A.noise({ t: 0.05, vol: 0.2, f: R(400, 1200), d: 0.2 + i * 0.07 }); },
     voice_screamer: (A, r) => A.tone({ f: 620 * r, f2: 480 * r, t: 0.9, vol: 0.07, type: 'triangle', vib: 30, vr: 6, a: 0.2 }), attack_screamer: (A, r) => A.tone({ f: 1100 * r, f2: 500, t: 0.22, vol: 0.18, type: 'sawtooth', lp: 2600 }), scream: A => { A.tone({ f: 700, f2: 1250, t: 1.2, vol: 0.24, type: 'sawtooth', lp: 3600, vib: 70, vr: 24, a: 0.06 }); A.tone({ f: 743, f2: 1180, t: 1.2, vol: 0.18, type: 'sawtooth', lp: 3200, vib: 90, vr: 19, a: 0.06 }); A.noise({ t: 1.1, vol: 0.2, f: 2400, q: 2, a: 0.08 }); }, death_screamer: A => { A.tone({ f: 1200, f2: 110, t: 0.8, vol: 0.24, type: 'sawtooth', lp: 2400, vib: 50, vr: 20 }); A.noise({ t: 0.6, vol: 0.2, f: 300, f2: 3000 }); },
     splash: (A, r) => { A.noise({ t: 0.13, vol: 0.15, f: 900 * r, f2: 2100, q: 0.7 }); A.tone({ f: 300 * r, f2: 620, t: 0.08, vol: 0.05 }); }, drip: A => { for (let i = 0; i < 4; i++) A.tone({ f: 700 + i * 90, f2: 1500, t: 0.09, vol: 0.07, d: i * 0.37 + R(0, 0.12) }); }, gurgle: A => { for (let i = 0; i < 6; i++) A.tone({ f: R(90, 190), f2: R(230, 420), t: 0.11, vol: 0.24, d: i * 0.11 }); }, grab: A => { A.noise({ t: 0.5, vol: 0.7, f: 500, f2: 2400, q: 0.5 }); A.tone({ f: 90, f2: 34, t: 0.35, vol: 0.6 }); }, siren: A => { for (let i = 0; i < 2; i++) A.tone({ f: 330, f2: 620, t: 1.1, vol: 0.26, type: 'sawtooth', lp: 1500, a: 0.2, d: i * 1.1 }); }, wave: A => { A.noise({ t: 2.1, vol: 0.75, f: 300, f2: 1500, q: 0.4, a: 0.5 }); A.tone({ f: 60, f2: 40, t: 1.6, vol: 0.4, a: 0.3 }); },
+    shot_cyclone: (A, r) => { A.noise({ t: 1.6, vol: 0.5, f: 260 * r, f2: 1500, q: 1.2, a: 0.25 }); A.tone({ f: 120, f2: 420, t: 0.9, vol: 0.3, type: 'sawtooth', lp: 900, vib: 30, vr: 9, a: 0.1 }); [784, 988, 1175].forEach((f, i) => A.tone({ f, t: 0.2, vol: 0.09, type: 'triangle', d: i * 0.08 })); }, shot_soap: (A, r) => { for (let i = 0; i < 4; i++) A.tone({ f: (380 + i * 130) * r, f2: (760 + i * 160) * r, t: 0.1, vol: 0.16, d: i * 0.04 }); A.noise({ t: 0.14, vol: 0.2, f: 1400, f2: 3200 }); }, shot_lions: (A, r) => { A.tone({ f: 150 * r, f2: 92, t: 0.7, vol: 0.45, type: 'sawtooth', lp: 1000, vib: 28, vr: 29, a: 0.03 }); A.tone({ f: 620 * r, f2: 980, t: 0.8, vol: 0.1, vib: 16, vr: 7, a: 0.15 }); A.noise({ t: 0.6, vol: 0.2, f: 700, f2: 1800, a: 0.1 }); }, shot_eel: (A, r) => { for (let i = 0; i < 4; i++) A.noise({ t: 0.05, vol: 0.36, f: R(2400, 5200), q: 2.6, d: i * 0.035 }); A.tone({ f: 190 * r, f2: 70, t: 0.26, vol: 0.4, type: 'square', lp: 2200, vib: 60, vr: 55 }); },
+    trap: (A, r) => A.tone({ f: 300 * r, f2: 720, t: 0.22, vol: 0.2, type: 'triangle' }), pop: (A, r) => { A.tone({ f: 900 * r, f2: 240, t: 0.08, vol: 0.34, type: 'triangle' }); A.noise({ t: 0.09, vol: 0.32, f: 2600 * r, f2: 900 }); }, bite: (A, r) => { A.noise({ t: 0.07, vol: 0.38, f: 1500 * r, q: 2 }); A.tone({ f: 260 * r, f2: 110, t: 0.12, vol: 0.24, type: 'square', lp: 1100 }); }, wonder: A => { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => { A.tone({ f, t: 0.45, vol: 0.17, type: 'square', lp: 3200, d: i * 0.09 }); A.tone({ f: f / 2, t: 0.45, vol: 0.12, type: 'triangle', d: i * 0.09 }); }); A.noise({ t: 1.1, vol: 0.12, f: 5200, q: 0.6, d: 0.5, a: 0.1 }); },
     shot_dart: (A, r) => { A.noise({ t: 0.1, vol: 0.32, f: 1500 * r, f2: 3600, q: 1.4 }); A.tone({ f: 900 * r, f2: 300, t: 0.09, vol: 0.2, type: 'triangle' }); }, shot_harpoon: (A, r) => { A.noise({ t: 0.22, vol: 0.6, f: 900 * r, f2: 220 }); A.tone({ f: 190 * r, f2: 60, t: 0.2, vol: 0.55, type: 'triangle' }); A.tone({ f: 1250 * r, f2: 980, t: 0.4, vol: 0.09, vib: 22, vr: 30 }); },
     bell: A => { for (let i = 0; i < 7; i++) { A.tone({ f: 1180, t: 0.24, vol: 0.15, type: 'triangle', d: i * 0.2 }); A.tone({ f: 1770, t: 0.16, vol: 0.07, d: i * 0.2 }); } }, runaway: A => { A.tone({ f: 170, f2: 90, t: 1.1, vol: 0.5, type: 'sawtooth', lp: 900, vib: 26, vr: 22, a: 0.05 }); for (let i = 0; i < 12; i++) A.tone({ f: 88, f2: 40, t: 0.1, vol: 0.45, d: 0.3 + i * 0.11 }); }, growl: (A, r) => { A.tone({ f: 84 * r, f2: 58, t: 1.3, vol: 0.13, type: 'sawtooth', lp: 420, vib: 14, vr: 24, a: 0.2 }); }, bubbles: A => { for (let i = 0; i < 9; i++) A.tone({ f: R(300, 520), f2: R(700, 1200), t: 0.07, vol: 0.06, d: i * R(0.07, 0.14) }); },
     eels: A => { for (let i = 0; i < 3; i++) A.tone({ f: 95, f2: 260, t: 0.6, vol: 0.24, type: 'sawtooth', lp: 1400, vib: 40, vr: 50, a: 0.1, d: i * 0.66 }); }, zap: A => { for (let i = 0; i < 6; i++) A.noise({ t: 0.05, vol: 0.32, f: R(2400, 5200), q: 3, d: i * 0.05 }); A.tone({ f: 120, f2: 90, t: 0.34, vol: 0.3, type: 'square', lp: 2600, vib: 50, vr: 60 }); }, spit: (A, r) => { A.noise({ t: 0.14, vol: 0.32, f: 600 * r, f2: 1800 }); A.tone({ f: 260 * r, f2: 640, t: 0.16, vol: 0.2, type: 'triangle' }); }, glob: (A, r) => { A.noise({ t: 0.2, vol: 0.36, f: 1100 * r, f2: 260 }); A.tone({ f: 420 * r, f2: 130, t: 0.16, vol: 0.18 }); },
@@ -476,7 +484,7 @@ window.G = window.G || {};
     firing() { if (this.pad) return this.padFire; return this.touch ? this.aim.mag > 0.35 : this.mouse.down; },
 
     init(canvas) {
-      const map = { KeyR: 'reload', KeyE: 'interact', KeyQ: 'next', Escape: 'pause', KeyP: 'pause', Digit1: 'w0', Digit2: 'w1', Digit3: 'w2', Digit4: 'w3', Digit5: 'w4', Digit6: 'w5', Digit7: 'w6' };
+      const map = { KeyR: 'reload', KeyE: 'interact', KeyQ: 'next', Escape: 'pause', KeyP: 'pause', Digit1: 'w0', Digit2: 'w1', Digit3: 'w2', Digit4: 'w3', Digit5: 'w4', Digit6: 'w5', Digit7: 'w6', Digit8: 'w7', Digit9: 'w8', Digit0: 'w9', Minus: 'w10' };
       addEventListener('keydown', e => {
         if (/^(Arrow|Space|Tab)/.test(e.code) && G.game?.state === 'playing') e.preventDefault();
         if (e.repeat) return; if (this.pad && performance.now() - this.padAt < 600) return;       // some phones send controller buttons as keys too
@@ -821,6 +829,17 @@ window.G = window.G || {};
       I.poly(c, [[50, -7], [62, -5], [62, -4], [50, -2]], '#d7e0ea', 1.8, 0.2); I.shape(c, [[42, -8], [49, -13], [50, -5], [49, 3], [42, -1]], '#ff6fae', 2, 0.3); I.shape(c, [[4, 1], [10, 1], [9, 11], [3, 11]], wood, 2.2, 0.3);
     } else if (id === 'harpoon') {
       I.shape(c, [[-26, 0], [-4, -7], [12, -4], [6, 6], [-24, 12]], '#4d7a78', 2.5, 0.3); I.poly(c, [[-4, -9], [44, -9], [44, 1], [-4, 2]], metal, 2.5, 0.3); I.line(c, [[-2, -11], [62, -11]], 4.4, '#c9d3da'); I.poly(c, [[58, -17], [74, -11], [58, -5], [62, -11]], '#dfe7ec', 2.2, 0.2); I.blob(c, 18, 8, 10, 9, brass, 2.5, 0, 0.3); for (let i = 0; i < 3; i++) I.line(c, [[11 + i * 4, 2], [13 + i * 4, 14]], 1.6, '#7a4a25'); for (const [x, y] of [[30, -3], [36, -6], [4, -4]]) I.blob(c, x, y, 3.2, 3, '#d8dccd', 1.4, 0, 0.3); I.shape(c, [[-3, 2], [5, 2], [3, 14], [-5, 14]], wood, 2.2, 0.3);
+    } else if (id === 'cyclone') {
+      I.shape(c, [[-24, 0], [-6, -7], [6, -4], [2, 6], [-22, 12]], wood, 2.5, 0.3); I.poly(c, [[-4, -10], [30, -10], [30, 3], [-4, 3]], metal, 2.5, 0.3); for (let i = 0; i < 4; i++) I.poly(c, [[-3 + i * 8, -9], [1 + i * 8, -9], [1 + i * 8, 2], [-3 + i * 8, 2]], i % 2 ? '#e2574c' : '#fff4dc', 1.4, 0.2); I.shape(c, [[28, -14], [48, -20], [48, 13], [28, 7]], brass, 2.5, 0.3);
+      for (const [x, y, q, k] of [[50, -14, 8, '#ff9fcd'], [58, -6, 9, '#ffc4e2'], [51, 7, 8, '#ff9fcd'], [49, -3, 9, '#ffd8ec']]) I.blob(c, x, y, q, q * 0.9, k, 1.8, 0, 1.6); I.blob(c, 12, -19, 9, 8, '#ff9fcd', 2, 0, 1.5); I.hose(c, [[12, -10], [12, -14]], 3, wood, 1.6); I.shape(c, [[-4, 2], [4, 2], [2, 14], [-6, 14]], wood, 2.2, 0.3);
+    } else if (id === 'soap') {
+      I.shape(c, [[-22, 1], [-4, -6], [8, -3], [2, 5], [-20, 11]], '#e58ab8', 2.5, 0.3); I.poly(c, [[0, -7], [40, -6], [40, 0], [0, 2]], metal, 2.5, 0.3); I.shape(c, [[4, -8], [5, -26], [23, -26], [24, -8]], '#8fdcf5', 2.5, 0.3); I.poly(c, [[9, -26], [19, -26], [19, -32], [9, -32]], '#e8412f', 2, 0.3); for (const [x, y, q] of [[10, -14, 2.6], [17, -19, 3], [14, -11, 1.8]]) I.dot(c, x, y, q, 'rgba(255,255,255,.85)');
+      I.blob(c, 53, -4, 13, 15, null, 5); I.blob(c, 53, -4, 9, 11, 'rgba(200,240,255,.5)', 0); I.dot(c, 50, -9, 2.6, '#fff'); I.shape(c, [[-3, 1], [4, 1], [2, 13], [-5, 13]], '#e58ab8', 2.2, 0.3);
+    } else if (id === 'lions') {
+      I.shape(c, [[-24, 1], [-4, -7], [8, -4], [2, 6], [-22, 12]], '#97262a', 2.5, 0.3); I.poly(c, [[-2, -8], [30, -9], [30, 3], [-2, 3]], metal, 2.5, 0.3); I.dot(c, 8, -3, 3.4, '#7fe6ff'); I.dot(c, 18, -3, 3.4, '#7fe6ff');
+      const M = []; for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283, q = i % 2 ? 14 : 20; M.push([38 + cos(a) * q, -3 + sin(a) * q]); } I.poly(c, M, '#b8712f', 2.4, 0.5); I.blob(c, 41, -3, 11, 10, brass, 2.4, 0, 0.4); I.shape(c, [[42, 0], [58, -5], [61, 0], [58, 7], [43, 6]], '#4a0d18', 2, 0.2); I.poly(c, [[46, 0], [51, -2], [49, 3]], '#fff', 0.8, 0.1); I.poly(c, [[52, -2], [57, -4], [55, 2]], '#fff', 0.8, 0.1); I.dot(c, 42, -8, 2.2, '#7fe6ff'); I.poly(c, [[30, -18], [34, -26], [38, -20], [42, -27], [45, -20], [49, -25], [48, -16]], brass, 2, 0.3); I.shape(c, [[-4, 2], [4, 2], [2, 14], [-6, 14]], '#97262a', 2.2, 0.3);
+    } else if (id === 'eel') {
+      I.shape(c, [[-24, 0], [-4, -7], [8, -4], [2, 6], [-22, 11]], '#2f5560', 2.5, 0.3); I.poly(c, [[-4, -8], [22, -8], [22, 2], [-4, 2]], metal, 2.5, 0.3); for (let i = 0; i < 3; i++) I.hose(c, [[1 + i * 8, -11], [3 + i * 8, 5]], 3.4, brass, 1.6); I.hose(c, [[-6, -10], [6, -20], [18, -14], [30, -5], [48, -4]], 12, '#4f9a5a', 2.6); I.hose(c, [[-4, -8], [6, -16], [18, -10], [30, -1]], 3, '#c9e07a', 0); I.shape(c, [[42, -11], [58, -12], [68, -7], [54, -3], [66, 2], [54, 6], [42, 3]], '#4f9a5a', 2.5, 0.3); I.dot(c, 52, -8, 2.8, '#ffef6a'); I.dot(c, 53, -8, 1.2, INK); I.shape(c, [[-4, 1], [4, 1], [2, 13], [-6, 13]], '#2f5560', 2.2, 0.3);
     } else {
       I.poly(c, [[-18, -10], [40, -14], [40, 8], [-18, 6]], '#c8402f', 3, 0.3); I.shape(c, [[38, -15], [58, -22], [60, -3], [58, 15], [38, 9]], brass, 3, 0.4);
       I.blob(c, 57, -3, 5, 14, '#2a1318', 2, 0, 0.3);
@@ -1388,6 +1407,10 @@ window.G = window.G || {};
     slide: { w: 200, h: 260, draw(c, o, e) { I.shape(c, [[-46, 0], [-34, -196], [34, -196], [46, 0]], '#cfa23c', 3.8); for (let i = 0; i < 4; i++) I.shape(c, [[-43 + i * 2.6, -10 - i * 48], [-18, -20 - i * 48], [40 - i * 2.4, -46 - i * 48], [38 - i * 2.4, -30 - i * 48], [-10, -2 - i * 48]], i % 2 ? '#ab372b' : '#4f8caa', 3); I.shape(c, [[-44, -194], [0, -254], [44, -194]], '#5d4386', 3.6); I.poly(c, [[-13, -160], [13, -160], [13, -190], [-13, -190]], '#22101c', 2.8); if (e.rot > 0.3) { I.dot(c, -4, -176, 2, '#ffe667'); I.dot(c, 5, -176, 2, '#ffe667'); } } },
 
     /* ---------- stations ---------- */
+    wonderstand: { w: 170, h: 180, light: [0, -80, 210], draw(c, o) {
+      const W = G.Config.weapons[o.weapon]; I.poly(c, [[-62, 0], [62, 0], [56, -30], [-56, -30]], '#43295c', 3.6); for (let i = 0; i < 5; i++) I.dot(c, -44 + i * 22, -9, 3.4, '#ffe28a'); I.poly(c, [[-58, -30], [58, -30], [58, -104], [-58, -104]], '#1c1030', 3.4); for (let i = 0; i < 14; i++) { c.save(); c.translate(0, -66); c.rotate(i * PI / 7); c.beginPath(); c.moveTo(0, 0); c.lineTo(36, -6); c.lineTo(36, 6); c.fillStyle = i % 2 ? '#8a4fc0' : '#d9ad38'; c.fill(); c.restore(); }
+      c.save(); c.translate(-24, -62); c.scale(1.35, 1.35); G.Art.gun(c, o.weapon, 0); c.restore(); for (const s of [-1, 1]) { I.poly(c, [[s * 58 - 6, -28], [s * 58 + 6, -28], [s * 58 + 6, -106], [s * 58 - 6, -106]], '#d9ad38', 3); I.blob(c, s * 58, -112, 8, 8, '#ffe28a', 2.6); } if (I.mode !== 2) { c.fillStyle = 'rgba(255,255,255,.1)'; c.beginPath(); c.moveTo(-40, -32); c.lineTo(-20, -32); c.lineTo(8, -102); c.lineTo(-12, -102); c.fill(); }
+      I.shape(c, [[-70, -106], [-60, -132], [0, -146], [60, -132], [70, -106]], '#a3303a', 3.8, 0.4); const S = []; for (let i = 0; i < 10; i++) { const a = -PI / 2 + i * PI / 5, q = i % 2 ? 7 : 16; S.push([cos(a) * q, -152 + sin(a) * q]); } I.poly(c, S, '#ffd23f', 2.8, 0.3); I.text(c, 'WONDER', 0, -119, 25, '#ffe667', 5); I.text(c, W.kind.toUpperCase(), 0, -18, 17, '#fff', 5); } },
     wallgun: { w: 130, h: 130, draw(c, o) { const W = G.Config.weapons[o.weapon]; I.poly(c, [[-50, 0], [-42, 0], [-42, -100], [-50, -100]], '#5e3a22', 2.8); I.poly(c, [[42, 0], [50, 0], [50, -100], [42, -100]], '#5e3a22', 2.8); I.poly(c, [[-56, -30], [56, -30], [56, -98], [-56, -98]], '#d6c8a2', 3.6); I.poly(c, [[-49, -37], [49, -37], [49, -91], [-49, -91]], '#b8712f', 2.2); for (let i = 0; i < 10; i++) { c.save(); c.translate(0, -62); c.rotate(i * PI / 5); c.beginPath(); c.moveTo(0, 0); c.lineTo(24, -5); c.lineTo(24, 5); c.fillStyle = '#c9a24c'; c.fill(); c.restore(); } c.save(); c.translate(-16, -62); c.scale(1.05, 1.05); G.Art.gun(c, o.weapon, 0); c.restore(); stripes(c, -62, -118, 124, 14, 8, '#5d4386', '#ffe667', 7); I.text(c, W.kind.toUpperCase(), 0, -18, 18, '#fff', 5); } },
     luckybox: { w: 110, h: 100, draw(c, o, e) { const op = o.open; if (op) { I.poly(c, [[-46, -48], [46, -48], [40, -92], [-40, -92]], '#4a2f63', 3.4); I.text(c, '?', 0, -70, 34, '#e8c65a', 6); I.poly(c, [[-42, -46], [42, -46], [38, -54], [-38, -54]], '#120a10', 0); } I.poly(c, [[-46, 0], [46, 0], [46, -48], [-46, -48]], '#43295c', 3.6); for (let i = 0; i < 4; i++) I.poly(c, [[-40 + i * 21, -6], [-24 + i * 21, -6], [-24 + i * 21, -42], [-40 + i * 21, -42]], i % 2 ? '#ab372b' : '#cfa23c', 2.4); if (!op) { I.shape(c, [[-49, -46], [-44, -66], [0, -76], [44, -66], [49, -46], [0, -42]], '#ab372b', 3.4); I.text(c, '?', 0, -59, 24, '#e8c65a', 5); } I.blob(c, 0, -25, 19, 17, '#ddd2b8', 3); G.PropFace(c, 0, -26, 0.66, e.rot); I.hose(c, [[46, -26], [60, -26], [60, -40]], 5, '#b9c4d4', 2.2); I.blob(c, 60, -44, 6, 6, '#ab372b', 2.2); } },
     ammo: { w: 80, h: 120, draw(c, o, e) { I.shape(c, [[-20, 0], [-14, -34], [14, -34], [20, 0]], '#ab372b', 3.4); I.poly(c, [[-22, -34], [22, -34], [20, -50], [-20, -50]], '#cfa23c', 3); I.blob(c, 0, -74, 28, 27, '#d9f3ff', 3.4); for (let i = 0; i < 9; i++) { const x = -15 + (i % 4) * 10, y = -60 - (i / 4 | 0) * 10; I.poly(c, [[x - 3, y + 5], [x + 3, y + 5], [x + 3, y - 3], [x, y - 8], [x - 3, y - 3]], '#f3b53a', 1.8, 0.3); } I.shape(c, [[-17, -98], [0, -112], [17, -98]], '#ab372b', 3.2); I.text(c, 'AMMO', 0, -42, 15, '#fff', 4); I.poly(c, [[-7, -10], [7, -10], [7, -22], [-7, -22]], '#22101c', 2.4); } },
@@ -1679,7 +1702,7 @@ G.Maps.grinwood = {
     { kind: 'gun', weapon: 'rifle', x: 2620, y: 1720 }, { kind: 'perk', perk: 'fizz', x: 2210, y: 960 },
     { kind: 'punchup', x: 1400, y: 180 }, { kind: 'ammo', x: 830, y: 980 }, { kind: 'heal', x: 1980, y: 980 },
     { kind: 'perk', perk: 'taffy', x: 600, y: 700 }, { kind: 'ammo', x: 110, y: 700 },
-    { kind: 'gun', weapon: 'heavy', x: 2690, y: 720 }, { kind: 'perk', perk: 'wick', x: 2190, y: 700 }
+    { kind: 'gun', weapon: 'heavy', x: 2690, y: 720 }, { kind: 'wonder', weapon: 'cyclone', x: 2190, y: 190 }, { kind: 'perk', perk: 'wick', x: 2190, y: 700 }
   ],
   spawns: [
     ['midway', 780, 1290], ['midway', 2020, 1290], ['midway', 780, 1900], ['midway', 2020, 1900], ['midway', 1400, 1940], ['midway', 1250, 1270], ['midway', 1560, 1270],
@@ -1757,7 +1780,7 @@ G.Maps.soggy = {
     { kind: 'punchup', x: 960, y: 1085 }, { kind: 'ammo', x: 90, y: 1130 }, { kind: 'heal', x: 1420, y: 880 },
     { kind: 'gun', weapon: 'smg', x: 1420, y: 2120 }, { kind: 'perk', perk: 'zoom', x: 2510, y: 1590 }, { kind: 'perk', perk: 'fizz', x: 2500, y: 2130 },
     { kind: 'gun', weapon: 'rifle', x: 2330, y: 822 }, { kind: 'perk', perk: 'taffy', x: 2520, y: 1300 },
-    { kind: 'perk', perk: 'wick', x: 120, y: 180 }, { kind: 'ammo', x: 1220, y: 160 }, { kind: 'gun', weapon: 'heavy', x: 2480, y: 180 }, { kind: 'ammo', x: 1360, y: 620 }
+    { kind: 'perk', perk: 'wick', x: 120, y: 180 }, { kind: 'ammo', x: 1220, y: 160 }, { kind: 'gun', weapon: 'heavy', x: 2480, y: 180 }, { kind: 'wonder', weapon: 'soap', x: 2170, y: 190 }, { kind: 'ammo', x: 1360, y: 620 }
   ],
   spawns: [
     ['entry', 90, 1520], ['entry', 90, 2130], ['entry', 780, 1500], ['entry', 1230, 2130], ['entry', 1010, 1500], ['entry', 700, 2140],
@@ -1777,7 +1800,7 @@ G.Maps.soggy = {
     { t: 'umbrella', x: 990, y: 2000, c: 8, v: 0 }, { t: 'umbrella', x: 1450, y: 1900, c: 8, v: 1 }, { t: 'umbrella', x: 2150, y: 1590, c: 8, v: 2 }, { t: 'umbrella', x: 1720, y: 1590, c: 8, v: 0 }, { t: 'umbrella', x: 2380, y: 1385, c: 8, v: 1 }, { t: 'umbrella', x: 860, y: 1390, c: 8, v: 2 },
     { t: 'lounger', x: 880, y: 2090, c: [70, 18], low: 1 }, { t: 'lounger', x: 1500, y: 2040, c: [70, 18], low: 1, v: 1 }, { t: 'lounger', x: 2230, y: 1600, c: [70, 18], low: 1 }, { t: 'lounger', x: 2440, y: 1960, c: [70, 18], low: 1, v: 1 }, { t: 'lounger', x: 940, y: 1400, c: [70, 18], low: 1 }, { t: 'lounger', x: 300, y: 1400, c: [70, 18], low: 1, v: 1 },
     { t: 'floaty', x: 230, y: 1670, v: 0 }, { t: 'floaty', x: 360, y: 1690, v: 1 }, { t: 'floaty', x: 1800, y: 960, v: 1 }, { t: 'floaty', x: 2080, y: 980, v: 2 }, { t: 'floaty', x: 2320, y: 950, v: 0 }, { t: 'floaty', x: 1520, y: 190, v: 2 }, { t: 'floaty', x: 1690, y: 1950, v: 0 }, { t: 'floaty', x: 2280, y: 1800, v: 1 }, { t: 'floaty', x: 280, y: 1130, v: 0 }, { t: 'floaty', x: 1010, y: 1310, v: 2 },
-    { t: 'pipe', x: 1680, y: 190, c: [100, 26] }, { t: 'pipe', x: 2220, y: 200, c: [100, 26] }, { t: 'pipe', x: 2100, y: 560, c: [100, 26] }, { t: 'pipe', x: 1400, y: 300, c: [100, 26] },
+    { t: 'pipe', x: 1680, y: 190, c: [100, 26] }, { t: 'pipe', x: 2100, y: 560, c: [100, 26] }, { t: 'pipe', x: 1400, y: 300, c: [100, 26] },
     { t: 'cone', x: 740, y: 1690 }, { t: 'cone', x: 1130, y: 2130 }, { t: 'cone', x: 1640, y: 850 }, { t: 'cone', x: 2060, y: 590 }, { t: 'cone', x: 560, y: 660 },
     { t: 'lamp', x: 560, y: 1880, c: 9 }, { t: 'lamp', x: 1040, y: 1890, c: 9 }, { t: 'lamp', x: 740, y: 1560, c: 9 }, { t: 'lamp', x: 1500, y: 1590, c: 9 }, { t: 'lamp', x: 1940, y: 1590, c: 9 }, { t: 'lamp', x: 2470, y: 2010, c: 9 }, { t: 'lamp', x: 580, y: 1060, c: 9 }, { t: 'lamp', x: 860, y: 1190, c: 9 }, { t: 'lamp', x: 1440, y: 1030, c: 9 }, { t: 'lamp', x: 1600, y: 850, c: 9 }, { t: 'lamp', x: 2160, y: 850, c: 9 }, { t: 'lamp', x: 1940, y: 1430, c: 9 }, { t: 'lamp', x: 860, y: 680, c: 9 }, { t: 'lamp', x: 1090, y: 440, c: 9 }, { t: 'lamp', x: 1460, y: 460, c: 9 }, { t: 'lamp', x: 1960, y: 700, c: 9 }, { t: 'lamp', x: 2150, y: 430, c: 9 },
     { t: 'bin', x: 600, y: 1700, c: 14 }, { t: 'bin', x: 1360, y: 1930, c: 14, v: 1 }, { t: 'bin', x: 2160, y: 1430, c: 14 }, { t: 'bin', x: 900, y: 860, c: 14, v: 1 }, { t: 'crate', x: 1230, y: 1690, c: [48, 34] }, { t: 'crate', x: 2420, y: 330, c: [48, 34] }, { t: 'crate', x: 1640, y: 330, c: [48, 34] }, { t: 'barrel', x: 1690, y: 350, c: 17 }, { t: 'barrel', x: 2540, y: 560, c: 17, v: 1 }, { t: 'barrel', x: 60, y: 260, c: 17, v: 1 },
@@ -1829,7 +1852,7 @@ G.Maps.zoo = {
     { kind: 'gun', weapon: 'dart', x: 1720, y: 1880 }, { kind: 'gun', weapon: 'smg', x: 1330, y: 1880 }, { kind: 'ammo', x: 1660, y: 1500 },
     { kind: 'gun', weapon: 'rifle', x: 2640, y: 1500 }, { kind: 'perk', perk: 'zoom', x: 2100, y: 1980 }, { kind: 'perk', perk: 'fizz', x: 780, y: 1330 }, { kind: 'heal', x: 100, y: 1330 },
     { kind: 'punchup', x: 1450, y: 1010 }, { kind: 'ammo', x: 1880, y: 1010 }, { kind: 'heal', x: 960, y: 330 }, { kind: 'perk', perk: 'taffy', x: 1900, y: 180 },
-    { kind: 'gun', weapon: 'heavy', x: 2640, y: 200 }, { kind: 'perk', perk: 'wick', x: 2110, y: 200 }, { kind: 'ammo', x: 2700, y: 700 }
+    { kind: 'gun', weapon: 'heavy', x: 2640, y: 200 }, { kind: 'wonder', weapon: 'lions', x: 2240, y: 1030 }, { kind: 'perk', perk: 'wick', x: 2110, y: 200 }, { kind: 'ammo', x: 2700, y: 700 }
   ],
   spawns: [
     ['gates', 80, 1480], ['gates', 80, 2040], ['gates', 920, 1480], ['gates', 500, 2040], ['gates', 920, 2040],
@@ -1904,7 +1927,7 @@ G.Maps.aquarium = {
     { kind: 'gun', weapon: 'smg', x: 180, y: 1960 }, { kind: 'perk', perk: 'zoom', x: 720, y: 1560 }, { kind: 'ammo', x: 100, y: 1130 },
     { kind: 'gun', weapon: 'harpoon', x: 2480, y: 1660 }, { kind: 'perk', perk: 'fizz', x: 2580, y: 1960 }, { kind: 'heal', x: 2590, y: 1100 },
     { kind: 'punchup', x: 1130, y: 1330 }, { kind: 'ammo', x: 1780, y: 830 }, { kind: 'gun', weapon: 'rifle', x: 180, y: 800 }, { kind: 'perk', perk: 'wick', x: 100, y: 400 },
-    { kind: 'gun', weapon: 'heavy', x: 2540, y: 640 }, { kind: 'perk', perk: 'taffy', x: 1940, y: 180 }, { kind: 'heal', x: 1000, y: 180 }, { kind: 'ammo', x: 1720, y: 180 }
+    { kind: 'gun', weapon: 'heavy', x: 2540, y: 640 }, { kind: 'wonder', weapon: 'eel', x: 950, y: 340 }, { kind: 'perk', perk: 'taffy', x: 1940, y: 180 }, { kind: 'heal', x: 1000, y: 180 }, { kind: 'ammo', x: 1720, y: 180 }
   ],
   spawns: [
     ['lobby', 930, 1520], ['lobby', 1770, 1520], ['lobby', 930, 2040], ['lobby', 1770, 2040], ['lobby', 1500, 2040], ['lobby', 1200, 1510],
@@ -1942,7 +1965,7 @@ G.GameMap = class {
     for (const p of data.pools || []) for (const q of G.Water.colliders(p)) this.col.add(q);
     this.doors = data.doors.map(d => { const o = { ...d, door: true, openT: 0, col: this.col.add({ x: d.x, y: d.y, w: d.w, h: d.h }) }; this.items.push({ kind: 'door', o, x: d.x + d.w / 2, y: d.y + d.h, w: d.w + 60, h: 130 }); return o; });
     for (const p of data.props) this.place(p, p.t);
-    this.stations = data.stations.map(s => { const o = { ...s }; this.place(o, { gun: 'wallgun', box: 'luckybox' }[s.kind] || s.kind, [s.kind === 'gun' ? 100 : s.kind === 'box' ? 92 : 60, 24]); return o; });
+    this.stations = data.stations.map(s => { const o = { ...s }; this.place(o, { gun: 'wallgun', wonder: 'wonderstand', box: 'luckybox' }[s.kind] || s.kind, [s.kind === 'wonder' ? 116 : s.kind === 'gun' ? 100 : s.kind === 'box' ? 92 : 60, 24]); return o; });
     this.spawns = data.spawns.map(([zone, x, y]) => ({ zone, x, y, cool: 0 }));
     this.col.bake(); const K = G.GameMap.grounds, had = K.get(data); if (had) { this.ground = had.cv; this.gs = had.gs; } else { this.paintGround(); K.set(data, { cv: this.ground, gs: this.gs }); } this.decal = G.U.canvas(this.w / 2, this.h / 2); this.dctx = this.decal.getContext('2d'); this.dctx.scale(0.5, 0.5);
     this.items.sort((a, b) => a.y - b.y); this.lights = this.items.filter(i => i.def && i.def.light);
@@ -2132,7 +2155,7 @@ G.Bullets = class {
   constructor(game) { this.g = game; this.list = []; }
   // ghost: somebody else's shot, drawn here but only counted on their screen
   fire(p, w, ghost) {
-    const d = w.def, L = G.Bullets.LIFT, dx = Math.cos(p.aim), dy = Math.sin(p.aim), reach = 14 + d.len, shot = { hit: new Set() };
+    if (w.def.wonder) return this.g.wonders.fire(p, w, p.by || p); const d = w.def, L = G.Bullets.LIFT, dx = Math.cos(p.aim), dy = Math.sin(p.aim), reach = 14 + d.len, shot = { hit: new Set() };
     // if the muzzle pokes through a wall, start from the hand instead
     let m = reach; while (m > 6 && this.g.map.col.blocksShot(p.x + dx * m, p.y + dy * m)) m -= 8;
     const x = p.x + dx * m, y = p.y - L + dy * m;
@@ -2374,13 +2397,13 @@ window.G = window.G || {};
     wound(n, o) {
       if (this.dead) return; const g = this.g, by = o.by || g.me, mine = by === g.me, E = G.Config.economy; if (this.boss) { n = Math.min(n, this.maxHp * 0.12) * (by.furyT > 0 ? 1.6 : 1); if (o.head && this.anim.state === 'tired') n *= G.Config.boss.weak / 1.6; else if (o.head) n *= 0.75; } else if (by.furyT > 0) n = 1e6; this.hp -= n; if (!o.seep) { this.flash = 0.06; if (mine) { g.hitMark = 0.12; g.stats.hits++; } }
       const m = this.def.mass; this.kx += Math.cos(o.ang || 0) * (o.knock || 0) / m; this.ky += Math.sin(o.ang || 0) * (o.knock || 0) / m;
-      if (!o.quiet) { G.Net.skip = mine ? null : by.id; g.fx.blood(this.x, this.y, Math.max(8, this.y - o.y), o.ang || 0, o.head ? 9 : 4, this.type === 'bloated' && Math.random() < 0.3 ? '#a6c93a' : undefined); g.audio.play(o.head ? 'headhit' : 'hit', this.x); G.Net.skip = null; }
+      if (!o.quiet) { G.Net.skip = mine || o.everyone ? null : by.id; g.fx.blood(this.x, this.y, Math.max(8, this.y - o.y), o.ang || 0, o.head ? 9 : 4, this.type === 'bloated' && Math.random() < 0.3 ? '#a6c93a' : undefined); g.audio.play(o.head ? 'headhit' : 'hit', this.x); G.Net.skip = null; }
       if (this.hp <= 0) return this.die(o);
       if (o.seep) return; if (o.first) g.pay(by, E.hit);
       if (!this.boss && this.stagger <= 0 && ['walk', 'idle', 'stare', 'inhale'].includes(this.anim.state)) { this.anim.set('hurt', true); this.stagger = m > 2 ? 2.6 : 0.7; } else if (this.stagger <= 0 && m < 2 && this.anim.state === 'windup' && (o.knock || 0) > 85) { this.anim.set('hurt', true); this.stagger = 0.9; }
     }
     die(o) {
-      const g = this.g, E = G.Config.economy, by = o.by || g.me; this.killer = by; this.dead = true; this.hp = 0; this.deathT = 0; this.anim.set('death', true); this.vx = this.vy = 0; if (by === g.me) g.stats.kills++; else G.Net.to(by.id, ['k', o.head ? 1 : 0]); g.audio.play('death_' + this.type, this.x);
+      const g = this.g, E = G.Config.economy, by = o.by || g.me; this.killer = by; this.dead = true; if (this.bubble) { this.bubble = null; this.z = 0; } this.hp = 0; this.deathT = 0; this.anim.set('death', true); this.vx = this.vy = 0; if (by === g.me) g.stats.kills++; else G.Net.to(by.id, ['k', o.head ? 1 : 0]); g.audio.play('death_' + this.type, this.x);
       let p = this.def.kill * this.points; if (o.head) { p += E.headKillBonus; if (by === g.me) g.stats.heads++; g.fx.confetti(this.x, this.y, this.height * 0.8, 12); g.audio.play('ding', this.x); } if (o.blast) p += E.explosiveBonus;
       by.kills = (by.kills || []).filter(t => g.time - t < 0.7); by.kills.push(g.time); if (by.kills.length === 3) { p += E.multiKillBonus; g.fx.text(this.x, this.y - this.height - 26, 'TRIPLE!', '#ff8fd0', 24); }
       g.pay(by, p, this.x, this.y - this.height, o.head ? '#ff8f5c' : '#ffe667'); g.fx.gibs(this.x, this.y, this.height * 0.4, o.blast ? 9 : o.head ? 5 : 3, GIBS[this.type]); g.fx.blood(this.x, this.y, this.height * 0.5, o.ang || 0, 10); g.map.splat(this.x, this.y, U.rand(16, 26) * this.scale, G.Settings.get('blood') ? null : '#ffd23f');
@@ -2394,7 +2417,7 @@ window.G = window.G || {};
     update(dt) {
       if (this.puppet) return this.follow(dt); this.clock += dt; this.flash = Math.max(0, this.flash - dt); this.anim.update(dt);
       if (this.dead) { this.deathT += dt; if (this.type === 'bloated' && !this.burstDone && this.anim.k > 0.38) this.burst(); if (this.deathT > DEATH[this.type] + 1.4) { this.fade -= dt * 1.4; if (this.fade <= 0) this.gone = true; } return; }
-      this.drugged(dt); if (this.dead) return;
+      this.drugged(dt); if (this.dead) return; if (this.bubble) return this.floating(dt);
       this.stagger -= dt; this.rally = Math.max(0, this.rally - dt); this.twitchT -= dt; if (this.twitchT <= 0) { this.twitchT = U.rand(0.12, this.type === 'grinning' ? 0.9 : 2); this.twitch = Math.random() < 0.55 ? 0 : U.rand(-0.35, 0.35); }
       this.voiceT -= dt; if (this.voiceT <= 0) { this.voiceT = U.rand(4, 11); this.g.audio.play('voice_' + this.type, this.x); }
       if (this.anim.state !== 'emerge') G.AI[this.type].think(this, dt, this.g); else { this.vx = this.vy = 0; if (Math.random() < 0.2) this.g.fx.dust(this.x + U.rand(-20, 20), this.y, 1); }
@@ -2412,7 +2435,7 @@ window.G = window.G || {};
     draw(c) {
       if (this.under) { c.save(); c.translate(this.x, this.y); c.scale(this.dir, 1); G.Ink.begin(3); G.Art.fin(c, this.clock, this.pal); c.restore(); return; }
       const p = this.g.player, hide = this.boss && !this.dead && p.y < this.y && p.y > this.y - this.height && Math.abs(p.x - this.x) < 100; this.veil = G.U.lerp(this.veil ?? 1, hide ? 0.5 : 1, 0.15);      // never lose sight of Wick behind a boss
-      c.save(); c.translate(this.x, this.y); c.globalAlpha = this.fade * this.veil; G.Art.monster(c, this); c.restore(); if (this.type === 'longneck' && this.anim.state === 'strike') G.Art.longStrike(c, this);
+      c.save(); c.translate(this.x, this.y); c.globalAlpha = this.fade * this.veil; G.Art.monster(c, this); c.restore(); if (this.type === 'longneck' && this.anim.state === 'strike') G.Art.longStrike(c, this); if ((this.bubble || this.bub) && !this.dead) this.g.wonders.soap(c, this.x, this.y - this.height * 0.5 - this.z, Math.max(this.height * 0.62, this.def.hit * this.scale + 22), this.clock, this.id);
       if (!this.dead && !this.boss && this.hp < this.maxHp && this.def.mass > 3) { const w = 70 * this.scale, y = this.y - this.height - (this.type === 'butcher' ? 48 : 40); c.fillStyle = G.Ink.INK; c.fillRect(this.x - w / 2 - 3, y - 3, w + 6, 12); c.fillStyle = '#ff4a45'; c.fillRect(this.x - w / 2, y, w * this.hp / this.maxHp, 6); }
     }
   };
@@ -2427,7 +2450,7 @@ window.G = window.G || {};
       else { for (const e of L) { const t = this.target(e); g.player = t; if (t.flow) g.map.col.flow = t.flow; G.Net.at = e; e.update(dt); } g.player = g.me; G.Net.at = null; }      // each monster thinks about its own nearest player
       if (G.Net.guest) { this.list = L.filter(e => !e.gone); return; }
       for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {        // shoulder room
-        const a = L[i], b = L[j]; if (a.dead || b.dead || a.under || b.under) continue; const m = (a.def.body * a.scale + b.def.body * b.scale) * 1.15, dx = b.x - a.x, dy = b.y - a.y; if (Math.abs(dx) > m || Math.abs(dy) > m) continue; const d = Math.hypot(dx, dy) || 0.1; if (d >= m) continue;
+        const a = L[i], b = L[j]; if (a.dead || b.dead || a.under || b.under || a.bubble || b.bubble) continue; const m = (a.def.body * a.scale + b.def.body * b.scale) * 1.15, dx = b.x - a.x, dy = b.y - a.y; if (Math.abs(dx) > m || Math.abs(dy) > m) continue; const d = Math.hypot(dx, dy) || 0.1; if (d >= m) continue;
         const p = (m - d) * Math.min(1, dt * 12), t = a.def.mass + b.def.mass; a.x -= dx / d * p * b.def.mass / t; a.y -= dy / d * p * b.def.mass / t; b.x += dx / d * p * a.def.mass / t; b.y += dy / d * p * a.def.mass / t;
       }
       for (const p of g.players) if (!p.dead) for (const e of L) {      // nobody stands inside the player
@@ -2742,20 +2765,20 @@ G.LuckyBox = class {
   describe() {
     const C = G.Config.luckyBox, g = this.g, mine = !G.Net.on || this.user === G.Net.id; if (this.state === 'spin' || this.asked > 0) return { label: 'Round and round it goes...', blocked: true };
     if (this.state === 'ready' && !mine) return { label: `This one is for ${G.Net.nameOf(this.user)}`, blocked: true };
-    if (this.state === 'ready') { const W = G.Config.weapons[this.prize], own = g.player.has(this.prize); return { label: own ? `Take the ammo for ${W.name}` : `Take ${W.name} (${W.kind})`, price: 0, run: () => { if (own) { own.refill(); if (own.level < 1) own.level = 1; g.ui.banner(W.name.toUpperCase(), 'Full ammo'); } else { g.player.give(this.prize); g.ui.banner(W.name.toUpperCase(), W.kind); } g.audio.play('buy'); if (G.Net.guest) G.Net.ask(['bt']); this.set('idle'); } }; }
+    if (this.state === 'ready') { const W = G.Config.weapons[this.prize], own = g.player.has(this.prize); return { label: own ? `Take the ammo for ${W.name}` : `Take ${W.name} (${W.wonder ? 'Wonder weapon' : W.kind})`, price: 0, run: () => { if (own) { own.refill(); if (own.level < 1) own.level = 1; g.ui.banner(W.name.toUpperCase(), 'Full ammo'); } else { g.player.give(this.prize); g.ui.banner(W.name.toUpperCase(), W.wonder ? 'Wonder weapon!' : W.kind); } g.audio.play('buy'); if (G.Net.guest) G.Net.ask(['bt']); this.set('idle'); } }; }
     if (this.state === 'gone') return { label: 'Empty', blocked: true }; return { label: 'Try the Lucky Dip', price: C.price, run: () => { if (G.Net.guest) { this.asked = 3; G.Net.ask(['bx']); } else this.roll(G.Net.id); } };
   }
   roll(user) { const C = G.Config.luckyBox; this.uses++; this.dud = this.uses > C.safeUses && Math.random() < C.moveChance; this.prize = G.U.weighted(this.odds); this.user = user; this.set('spin'); this.g.audio.play('drop', this.s.x); }
   set(s) { this.state = s; this.t = 0; this.tick = 0; this.asked = 0; this.s.open = s !== 'idle'; G.Net.put(['bx', s, this.prize, this.user, this.s.x, this.s.y], null); }
   // on a guest's screen: the host's box did something
   told(s, prize, user, x, y) { const o = this.s, g = this.g; if (o.x !== x || o.y !== y) { g.fx.smoke(o.x, o.y, 20, 10, 16, '#fff'); g.map.moveStation(o, x, y); g.fx.smoke(x, y, 20, 10, 16, '#fff'); } this.prize = prize; this.user = user; this.set(s); if (s === 'spin') g.audio.play('drop', x); else if (s === 'ready') this.reveal(); else if (s === 'gone') g.audio.play('laugh', x); }
-  reveal() { const g = this.g, s = this.s; this.show = this.prize; g.audio.play('powerup'); g.fx.confetti(s.x, s.y, 70, 16); }
+  reveal() { const g = this.g, s = this.s; this.show = this.prize; g.audio.play('powerup'); g.fx.confetti(s.x, s.y, 70, 16); const W = G.Config.weapons[this.prize]; if (W?.wonder) { g.audio.play('wonder'); g.fx.confetti(s.x, s.y, 90, 40); g.fx.ring(s.x, s.y, 60, 220, '#ffe667', 0.7, 14); g.ui.toast(this.user === G.Net.id ? 'A WONDER WEAPON!' : `${G.Net.nameOf(this.user)} found a wonder weapon!`, 2800); } }
   update(dt) {
     this.t += dt; if (this.asked > 0) this.asked -= dt; const g = this.g, s = this.s, boss = !G.Net.guest;
     if (this.state === 'spin') { this.tick -= dt; if (this.tick <= 0) { this.tick = 0.07 + this.t * 0.075; this.show = G.U.pick(Object.keys(this.odds)); if (Math.hypot(s.x - g.me.x, s.y - g.me.y) < 500) g.audio.play('hover'); g.audio.play('click', s.x); } if (this.t > 2.6 && boss) { if (this.dud) { this.set('gone'); g.audio.play('laugh', s.x); if (this.user === G.Net.id) { g.economy.points += G.Config.luckyBox.price; g.ui.toast('It laughs, gives your tickets back, and leaves'); } else { G.Net.to(this.user, ['back', G.Config.luckyBox.price]); G.Net.to(this.user, ['say', 'It laughs, gives your tickets back, and leaves']); } } else { this.set('ready'); this.reveal(); } } }
     else if (!boss) return; else if (this.state === 'ready' && this.t > 9) this.set('idle'); else if (this.state === 'gone' && this.t > 1.8) { g.fx.smoke(s.x, s.y, 20, 10, 16, '#fff'); const L = g.map.data.boxSpots.filter(p => g.map.open.has(p[0]) && p[1] !== s.x); if (L.length) { const [, x, y] = G.U.pick(L); g.map.moveStation(s, x, y); } this.uses = 0; this.set('idle'); g.fx.smoke(s.x, s.y, 20, 10, 16, '#fff'); }
   }
-  draw(c, t) { if (this.state !== 'spin' && this.state !== 'ready') return; const s = this.s, up = Math.min(1, this.t * 1.6 + (this.state === 'ready' ? 1 : 0)), y = s.y - 62 - up * 44 + Math.sin(t * 4) * 4; G.PropGlow(c, s.x, y, 90); c.save(); c.translate(s.x - 20, y); c.scale(1.35, 1.35); if (this.state === 'ready' && this.t > 6 && Math.floor(t * 8) % 2) c.globalAlpha = 0.35; G.Paint.put(c, G.Paint.gun(this.show, 0)); c.restore(); }
+  draw(c, t) { if (this.state !== 'spin' && this.state !== 'ready') return; const s = this.s, up = Math.min(1, this.t * 1.6 + (this.state === 'ready' ? 1 : 0)), y = s.y - 62 - up * 44 + Math.sin(t * 4) * 4; G.PropGlow(c, s.x, y, 90); if (this.state === 'ready' && G.Config.weapons[this.show]?.wonder) { c.save(); c.translate(s.x, y); c.rotate(t * 0.7); c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(255,220,110,.3)'; for (let i = 0; i < 9; i++) { c.rotate(6.283 / 9); c.beginPath(); c.moveTo(0, 0); c.lineTo(110, -13); c.lineTo(110, 13); c.fill(); } c.restore(); } c.save(); c.translate(s.x - 20, y); c.scale(1.35, 1.35); if (this.state === 'ready' && this.t > 6 && Math.floor(t * 8) % 2) c.globalAlpha = 0.35; G.Paint.put(c, G.Paint.gun(this.show, 0)); c.restore(); }
 };
 </script>
 <script>/* js/interactions.js */
@@ -2768,7 +2791,7 @@ G.Interactions = class {
     if (s.door && s.asked > 0) return { label: 'Opening...', blocked: true }; if (s.door) return { label: `Open ${s.name}`, price: s.price, run: () => { const i = g.map.doors.indexOf(s); if (G.Net.guest) { s.asked = 2; G.Net.ask(['door', i]); } else g.openDoor(i); } };
     switch (s.kind) {
       case 'box': return g.box.describe();
-      case 'gun': { const W = C.weapons[s.weapon], own = p.has(s.weapon); if (!own) return { label: `Buy ${W.name} (${W.kind})`, price: W.price, run: () => { p.give(s.weapon); g.audio.play('buy'); g.ui.banner(W.name.toUpperCase(), W.kind); } }; if (own.full) return { label: `${W.name}: ammo full`, blocked: true }; return { label: `Refill ${W.name}`, price: W.ammoPrice, run: () => { own.refill(); g.audio.play('buy'); } }; }
+      case 'wonder': case 'gun': { const W = C.weapons[s.weapon], own = p.has(s.weapon); if (!own) return { label: `Buy ${W.name} (${W.kind})`, price: W.price, run: () => { p.give(s.weapon); g.audio.play(W.wonder ? 'wonder' : 'buy'); g.ui.banner(W.name.toUpperCase(), W.wonder ? 'Wonder weapon!' : W.kind); if (W.wonder) g.fx.confetti(p.x, p.y, 60, 30); } }; if (own.full) return { label: `${W.name}: ammo full`, blocked: true }; return { label: `Refill ${W.name}`, price: W.ammoPrice, run: () => { own.refill(); g.audio.play('buy'); } }; }
       case 'ammo': { const w = p.weapon; if (w.reserve === Infinity) return { label: `${w.def.name} never runs out. Swap weapon to refill it`, blocked: true }; if (w.full) return { label: `${w.def.name}: ammo full`, blocked: true }; return { label: `Refill ${w.def.name}`, price: w.def.ammoPrice, run: () => { w.refill(); g.audio.play('buy'); } }; }
       case 'heal': if (p.hp >= p.maxHp) return { label: 'Health is full', blocked: true }; return { label: 'Heal to full', price: C.economy.heal, run: () => { p.hp = p.maxHp; g.audio.play('heal'); g.fx.confetti(p.x, p.y, 60, 14); } };
       case 'perk': { const k = C.perks[s.perk]; if (p.perks[s.perk]) return { label: `${k.name}: already yours`, blocked: true }; return { label: `${k.name}: ${k.desc}`, price: k.price, run: () => { p.perks[s.perk] = true; if (s.perk === 'taffy') { p.maxHp += 60; p.hp += 60; } g.audio.play('perk'); g.ui.banner(k.name.toUpperCase(), k.desc); g.fx.confetti(p.x, p.y, 60, 18); } }; }
@@ -2784,13 +2807,104 @@ G.Interactions = class {
   }
 };
 </script>
+<script>/* js/wonder.js */
+/* Wonder weapons. Each shot starts a small act that plays out on every screen: the cyclone, the bubbles, the ghost lions, the eel.
+   In co-op only the host's copy does the damage, credited to whoever fired; the others are watching. */
+window.G = window.G || {};
+(() => {
+  const U = G.U, { sin, cos, hypot, atan2, PI, min, max } = Math, LIFT = 34;
+  G.Wonders = class {
+    constructor(game) { this.g = game; this.list = []; }
+    // p = {x, y, aim}, w = the gun, by = the player who gets the tickets
+    fire(p, w, by) {
+      const d = w.def, act = { kind: d.wonder, w, by, hit: new Set(), t: 0, x: p.x + cos(p.aim) * 46, y: p.y + sin(p.aim) * 46, a: p.aim, power: 1 + w.level * G.Config.punchUp.damage }, g = this.g;
+      if (g.map.col.blocksShot(act.x, act.y)) { act.x = p.x; act.y = p.y; }
+      g.fx.add({ type: 'flash', x: act.x, y: act.y, z: LIFT, rot: p.aim, size: 20, life: 0.08 });
+      if (d.wonder === 'cyclone') this.list.push({ ...act, life: d.life, tick: 0 });
+      else if (d.wonder === 'bubble') for (const [i, o] of [-0.2, 0, 0.2].entries()) this.list.push({ ...act, a: p.aim + o, life: 1.5 + i * 0.12, seed: i * 2.1 });
+      else if (d.wonder === 'lions') for (const [i, o] of [-0.55, 0, 0.55].entries()) this.list.push({ ...act, a: p.aim + o, life: 3.8, bites: 4, seen: new Set(), seed: i, trail: [] });
+      else if (d.wonder === 'eel') this.list.push({ ...act, life: 0.42, path: this.leap(p, act) });
+    }
+    // base damage plus a share of the monster's full health, so these stay strong in late rounds
+    strike(e, act, o = {}, k = 1) {
+      if (G.Net.guest || !e.hittable) return; const d = act.w.def, first = !act.hit.has(e); act.hit.add(e); const n = (e.boss ? d.damage * d.versusBoss : d.damage + e.maxHp * d.share * (e.def.mass > 3 ? 0.4 : 1)) * act.power * k;
+      e.takeDamage(n, { ang: atan2(e.y - act.y, e.x - act.x), knock: 0, x: e.x, y: e.y - e.height * 0.45, first, by: act.by, everyone: true, ...o });
+    }
+    sight(ax, ay, bx, by) { const n = Math.ceil(hypot(bx - ax, by - ay) / 18); for (let i = 1; i < n; i++) if (this.g.map.col.blocksShot(ax + (bx - ax) * i / n, ay + (by - ay) * i / n)) return false; return true; }
+    foes(x, y, r, not) { const L = []; for (const e of this.g.enemies.list) { if (!e.hittable || not?.has(e)) continue; const d = hypot(e.x - x, e.y - y); if (d < r) L.push([d, e]); } return L.sort((a, b) => a[0] - b[0]).map(q => q[1]); }
+
+    // the eel: first whoever is in front, then from one to the next
+    leap(p, act) {
+      const d = act.w.def, g = this.g, done = new Set(), path = [[act.x, act.y - LIFT]]; let x = p.x, y = p.y, e = null, bs = 1e9;
+      for (const q of this.foes(x, y, d.range)) { const off = Math.abs(U.angDiff(p.aim, atan2(q.y - q.height * 0.4 + LIFT - y, q.x - x))), s = off * 500 + hypot(q.x - x, q.y - y); if (off < 0.42 && s < bs && this.sight(x, y, q.x, q.y)) { bs = s; e = q; } }
+      if (!e) { let m = 60; while (m < 420 && !g.map.col.blocksShot(x + cos(p.aim) * m, y + sin(p.aim) * m)) m += 20; path.push([x + cos(p.aim) * m, y + sin(p.aim) * m - LIFT]); g.fx.sparks(x + cos(p.aim) * m, y + sin(p.aim) * m, LIFT, p.aim + PI, 8); return path; }
+      for (let i = 0; i < d.jumps && e; i++) { done.add(e); path.push([e.x, e.y - e.height * 0.5]); g.fx.sparks(e.x, e.y, e.height * 0.5, Math.random() * 6, 6); x = e.x; y = e.y; this.strike(e, act, { knock: 60 }, 1 - i * 0.03); e = this.foes(x, y, d.hop, done).find(q => this.sight(x, y, q.x, q.y)); if (i) g.audio.play('zap', x); }
+      return path;
+    }
+    update(dt) {
+      const g = this.g, col = g.map.col, real = !G.Net.guest;
+      for (const o of this.list) {
+        o.t += dt; const d = o.w.def;
+        if (o.kind === 'cyclone') {
+          const nx = o.x + cos(o.a) * d.speed * dt, ny = o.y + sin(o.a) * d.speed * dt; if (!o.stuck && col.blocksShot(nx, ny)) o.stuck = true; if (!o.stuck) { o.x = nx; o.y = ny; }
+          if (real) for (const e of g.enemies.list) { if (!e.hittable || e.boss || e.bubble) continue; const dx = o.x - e.x, dy = o.y - e.y, q = hypot(dx, dy) || 1; if (q > d.reach) continue; const s = d.pull * (1 - q / d.reach * 0.55) / Math.sqrt(max(1, e.def.mass)) * dt; e.x += (dx / q * min(q, s)) - dy / q * s * 0.55; e.y += (dy / q * min(q, s)) + dx / q * s * 0.55; e.kx *= 0.8; e.ky *= 0.8; }
+          o.tick -= dt; if (o.tick <= 0) { o.tick += 0.2; for (const e of this.foes(o.x, o.y, d.core)) this.strike(e, o, { quiet: Math.random() < 0.5 }); }
+          if (Math.random() < dt * 16) g.fx.confetti(o.x + U.rand(-50, 50), o.y, U.rand(20, 150), 1); if (Math.random() < dt * 14) g.fx.dust(o.x + U.rand(-60, 60), o.y, 1);
+        } else if (o.kind === 'bubble') {
+          const s = d.speed * (1 - o.t / o.life * 0.6); o.x += cos(o.a) * s * dt; o.y += sin(o.a) * s * dt; if (col.blocksShot(o.x, o.y)) { o.t = 99; this.pop(o.x, o.y, LIFT, 0.5); continue; }
+          const e = this.foes(o.x, o.y, 150).find(q => hypot(q.x - o.x, q.y - o.y) < q.def.hit * q.scale + 26 && !q.bubble && !q.bub); if (!e) continue; o.t = 99;
+          if (e.boss) { this.pop(e.x, e.y, e.height * 0.5, 1); this.strike(e, o); } else if (real) { G.Net.world_(() => g.audio.play('trap', e.x)); e.trap(o, e.def.mass > 3 ? 1 : d.hold); }
+        } else if (o.kind === 'lions') {
+          if (!o.prey || !o.prey.hittable || o.seen.has(o.prey)) { o.prey = this.foes(o.x, o.y, d.range, o.seen)[0]; if (!o.prey && o.seen.size) { o.seen.clear(); o.prey = this.foes(o.x, o.y, d.range)[0]; } }
+          const e = o.prey; if (e) o.a += U.clamp(U.angDiff(o.a, atan2(e.y - o.y, e.x - o.x)), -8 * dt, 8 * dt) * (o.t < 0.16 ? 0.3 : 1); else o.a += sin(o.t * 3 + o.seed * 2) * dt * 2.4; const s = d.speed * (e && hypot(e.x - o.x, e.y - o.y) < 90 ? 0.75 : 1); o.x = U.clamp(o.x + cos(o.a) * s * dt, 10, g.map.w - 10); o.y = U.clamp(o.y + sin(o.a) * s * dt, 10, g.map.h - 10);
+          o.trail.unshift([o.x, o.y]); if (o.trail.length > 9) o.trail.pop(); o.rest = (o.rest || 0) - dt; if (e && o.bites > 0 && o.rest <= 0 && hypot(e.x - o.x, e.y - o.y) < e.def.hit * e.scale + 22) { o.rest = o.last === e ? 0.35 : 0.1; o.last = e; o.seen.add(e); o.chomp = 0.2; g.audio.play('bite', o.x); g.fx.ring(e.x, e.y, e.height * 0.4, 46, '#9fe8ff', 0.25, 7); this.strike(e, o, { knock: 90 }); if (--o.bites <= 0) o.t = max(o.t, o.life - 0.35); } o.chomp = max(0, (o.chomp || 0) - dt);
+        }
+      }
+      this.list = this.list.filter(o => o.t < o.life);
+    }
+    pop(x, y, z, k) { const f = this.g.fx; f.ring(x, y, z, 70 * k, '#d8f6ff', 0.3, 7); f.burst(Math.round(12 * k), () => ({ type: 'smoke', x, y, z, vx: U.rand(-90, 90), vy: U.rand(-50, 50), vz: U.rand(-20, 90), size: U.rand(3, 7), life: U.rand(0.25, 0.5), color: '#c8f0ff', seed: 1 })); this.g.audio.play('pop', x); }
+
+    /* ---------- drawing ---------- */
+    under(c) { for (const o of this.list) if (o.kind === 'cyclone') { const k = this.fade(o), r = o.w.def.reach; c.globalAlpha = 0.3 * k; c.fillStyle = '#2a0a1c'; c.beginPath(); c.ellipse(o.x, o.y, 70, 26, 0, 0, 7); c.fill(); c.lineWidth = 3; c.strokeStyle = '#ffc0e0'; for (let i = 0; i < 3; i++) { const q = 1 - (o.t * 0.9 + i / 3) % 1; c.globalAlpha = 0.5 * k * (1 - q) * q * 4; c.beginPath(); c.ellipse(o.x, o.y, r * q, r * q * 0.55, 0, o.t * 5 + i * 2, o.t * 5 + i * 2 + 4.4); c.stroke(); } c.globalAlpha = 1; } }
+    fade(o) { return min(1, o.t * 5, (o.life - o.t) * 3); }
+    draw(c, T) {
+      const I = G.Ink; for (const o of this.list) {
+        const k = this.fade(o); if (o.kind !== 'eel' && !this.g.cam.sees(o.x, o.y - 60, 240)) continue; c.save();
+        if (o.kind === 'cyclone') {
+          G.PropGlow(c, o.x, o.y - 90, 150 * k); for (let i = 0; i < 15; i++) { const u = i / 14, w = (12 + u * u * 74) * k, y = o.y - u * 176 * k, x = o.x + sin(T * 7 + u * 5) * (3 + u * 15), a = T * (11 - u * 4) + i * 0.9; c.globalAlpha = 0.8 * k; c.lineCap = 'round'; for (const [lw, col, f, n] of [[15, i % 2 ? '#d8589a' : '#b8407e', 0, 6.3], [10, i % 2 ? '#ff9fcd' : '#ffc4e2', a, 3.6], [3.4, '#fff4fa', a + 0.4, 1.5]]) { c.lineWidth = lw * (0.55 + u * 0.6); c.strokeStyle = col; c.beginPath(); c.ellipse(x, y, w, w * 0.32, 0, f, f + n); c.stroke(); } }
+          c.globalAlpha = k; for (let i = 0; i < 7; i++) { const a = T * 6 + i * 0.9, u = (i * 0.37 + T * 0.35) % 1, w = 16 + u * u * 80; if (sin(a) < -0.2) continue; I.begin(i); I.poly(c, [[-4, -3], [5, -4], [4, 4], [-5, 3]].map(([X, Y]) => [o.x + cos(a) * w + X, o.y - u * 170 + sin(a) * w * 0.3 + Y]), ['#ffe667', '#7fd8f0', '#fff'][i % 3], 1.6, 0.3); }
+        } else if (o.kind === 'bubble') this.soap(c, o.x, o.y - LIFT + sin(T * 8 + o.seed) * 5, 21 * min(1, 0.3 + o.t * 4), T, o.seed);
+        else if (o.kind === 'lions') {
+          o.trail.forEach(([x, y], i) => { c.globalAlpha = 0.2 * k * (1 - i / 9); const r = 40 - i * 3; c.globalCompositeOperation = 'lighter'; c.drawImage(this.g.glowCool, x - r, y - 44 - r, r * 2, r * 2); }); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 0.9 * k; const f = cos(o.a) < 0 ? -1 : 1; c.translate(o.x, o.y - 44 + sin(T * 9 + o.seed * 2) * 4); c.scale(f, 1); c.rotate(U.clamp(sin(o.a), -0.7, 0.7) * 0.6); I.begin(6); const bite = o.chomp > 0 ? 0.1 : 0.7 + 0.3 * sin(T * 14 + o.seed), M = []; for (let i = 0; i < 22; i++) { const a = i / 22 * 2 * PI, q = (i % 2 ? 23 : 34 + sin(T * 16 + i * 2) * 4) + max(0, -cos(a)) * 14; M.push([-5 + cos(a) * q, sin(a) * q * 0.94]); }
+          I.poly(c, M, '#3aa6c8', 2.4, 0.6); I.poly(c, M.map(([x, y]) => [x * 0.76, y * 0.76]), '#8fe6fa', 0, 0.6); for (const s of [-1, 1]) I.blob(c, -4 + s * 10, -19, 6, 6, '#c8f6ff', 2); I.shape(c, [[-13, -8], [0, -18], [15, -10], [27, -2], [25, 6], [6, 9], [-12, 8]], '#e2fcff', 2.4, 0.3); I.shape(c, [[2, 6], [24, 5], [20, 9 + bite * 13], [4, 8 + bite * 11]], '#0f4a63', 2, 0.2); for (let i = 0; i < 4; i++) I.poly(c, [[5 + i * 5, 5], [10 + i * 5, 5], [7.5 + i * 5, 11]], '#fff', 0.8, 0.2); I.dot(c, 26, -1, 3, '#0f4a63'); I.dot(c, 8, -7, 3.4, '#0b3448'); I.dot(c, 9, -7.6, 1.4, '#fff');
+        } else if (o.kind === 'eel') {
+          const L = o.path, q = 1 - o.t / o.life; c.lineCap = c.lineJoin = 'round'; c.globalCompositeOperation = 'lighter'; for (const [lw, col, j] of [[17, 'rgba(60,220,150,.3)', 12], [7, 'rgba(150,255,140,.75)', 11], [2.6, '#fbffe0', 9]]) { c.lineWidth = lw * (0.4 + q); c.strokeStyle = col; c.globalAlpha = q; c.beginPath(); for (let i = 0; i < L.length - 1; i++) { const [x0, y0] = L[i], [x1, y1] = L[i + 1], D = hypot(x1 - x0, y1 - y0) || 1, n = max(2, Math.round(D / 24)); if (!i) c.moveTo(x0, y0); for (let m = 1; m <= n; m++) { const u = m / n, s = m === n ? 0 : sin(u * PI * 3 + T * 40 + i) * j + (Math.random() - 0.5) * j * 1.6; c.lineTo(x0 + (x1 - x0) * u - (y1 - y0) / D * s, y0 + (y1 - y0) * u + (x1 - x0) / D * s); } } c.stroke(); }
+          c.globalCompositeOperation = 'source-over'; for (let i = 1; i < L.length; i++) { G.PropGlow(c, L[i][0], L[i][1], 70 * q); } const e = L[L.length - 1], b = L[L.length - 2], a = atan2(e[1] - b[1], e[0] - b[0]); c.globalAlpha = q; c.translate(e[0], e[1]); c.rotate(a); if (cos(a) < 0) c.scale(1, -1); I.begin(2); I.shape(c, [[-26, -8], [-4, -12], [16, -8], [24, -2], [8, 1], [22, 6], [10, 11], [-24, 8]], '#4f9a5a', 2.6, 0.4); I.dot(c, 4, -6, 3, '#ffef6a'); I.dot(c, 5, -6, 1.3, '#160a10');
+        }
+        c.restore();
+      }
+      c.globalAlpha = 1;
+    }
+    soap(c, x, y, r, T, s = 0) { const w = 1 + sin(T * 7 + s) * 0.05; c.save(); const a = c.globalAlpha, g = c.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r); g.addColorStop(0, 'rgba(255,255,255,.12)'); g.addColorStop(0.7, 'rgba(160,225,255,.14)'); g.addColorStop(0.9, 'rgba(255,170,230,.42)'); g.addColorStop(1, 'rgba(150,240,255,.8)'); c.fillStyle = g; c.beginPath(); c.ellipse(x, y, r * w, r / w, 0, 0, 7); c.fill(); c.lineWidth = 2; c.strokeStyle = 'rgba(235,252,255,.9)'; c.stroke(); c.lineWidth = max(2, r * 0.09); c.lineCap = 'round'; c.strokeStyle = '#fff'; c.beginPath(); c.ellipse(x, y, r * 0.74, r * 0.74, 0, 3.6, 4.5); c.stroke(); c.globalAlpha = a * 0.8; c.beginPath(); c.ellipse(x, y, r * 0.74, r * 0.74, 0, 0.6, 0.9); c.stroke(); c.restore(); }
+  };
+  // caught in a bubble: hangs there, helpless, until it bursts
+  Object.assign(G.Enemy.prototype, {
+    trap(act, t) { this.bubble = { act, t }; this.vx = this.vy = this.kx = this.ky = 0; this.anim.set('walk', true); this.rally = 0; },
+    floating(dt) {
+      const b = this.bubble; b.t -= dt; this.z = U.damp(this.z, 34 + sin(this.clock * 4) * 5, 5, dt); this.twitch = sin(this.clock * 11) * 0.3; this.stride += dt * 9; if (b.t > 0) return;
+      const g = this.g, W = g.wonders, act = { ...b.act, x: this.x, y: this.y }; this.bubble = null; this.z = 0; g.fx.ring(this.x, this.y, this.height * 0.5, 100, '#d8f6ff', 0.35, 10); g.fx.smoke(this.x, this.y, this.height * 0.5, 9, 9, '#c8f0ff'); g.audio.play('pop', this.x);
+      for (const e of W.foes(this.x, this.y, b.act.w.def.burst)) W.strike(e, act, { blast: false, knock: e === this ? 0 : 160 }, e === this ? 1 : 0.7);
+    }
+  });
+})();
+</script>
 <script>/* js/net.js */
 /* Online co-op for up to three. One player hosts: their game runs the monsters, rounds, gates and the Lucky Dip.
    Everyone runs their own Wick, bullets, tickets and dodging, so moving and shooting never wait for the internet.
    Players talk to each other directly (WebRTC). A free public PeerJS server only introduces them, by room code. */
 window.G = window.G || {};
 (() => {
-  const U = G.U, PROTO = 1, $ = id => document.getElementById(id), LETTERS = 'BCDFGHJKLMNPQRSTVWXZ', pick = n => Array.from({ length: n }, () => LETTERS[Math.random() * LETTERS.length | 0]).join('');
+  const U = G.U, PROTO = 2, $ = id => document.getElementById(id), LETTERS = 'BCDFGHJKLMNPQRSTVWXZ', pick = n => Array.from({ length: n }, () => LETTERS[Math.random() * LETTERS.length | 0]).join('');
   const clean = s => String(s ?? '').replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 12), num = (v, d = 0) => Number.isFinite(v) ? v : d;
   const STATES = ['emerge', 'idle', 'walk', 'windup', 'strike', 'recover', 'hurt', 'stare', 'inhale', 'scream', 'rev', 'charge', 'stunned', 'crouch', 'hop', 'land', 'throw', 'dive', 'swim', 'breach', 'tired', 'roar', 'death'];
 
@@ -2919,7 +3033,7 @@ window.G = window.G || {};
         case 'bx': return g.box.told(...a.slice(1)); case 'rb': return g.events.loose(a[1], a[2]); case 'ee': return g.events.wake(); case 'nx': g.rounds.need = a[1]; return g.rounds.paint(a[1]); case 'sh': return this.shotFrom(a); case 'over': return g.finish();
       }
     },
-    shotFrom([, id, x, y, aim, w, lv]) { const g = G.game, p = g.players.find(q => q.id === id), wid = G.Config.weaponOrder[w]; if (!p || p === g.me || !wid || ![x, y, aim].every(Number.isFinite)) return; const W = new G.Weapon(wid); W.level = U.clamp(num(lv) | 0, 0, 3); p.recoil = 1; g.bullets.fire({ x, y, aim, sprinting: false }, W, true); g.audio.play('shot_' + wid, x); },
+    shotFrom([, id, x, y, aim, w, lv]) { const g = G.game, p = g.players.find(q => q.id === id), wid = G.Config.weaponOrder[w]; if (!p || p === g.me || !wid || ![x, y, aim].every(Number.isFinite)) return; const W = new G.Weapon(wid); W.level = U.clamp(num(lv) | 0, 0, 3); p.recoil = 1; g.bullets.fire({ x, y, aim, sprinting: false, by: p }, W, true); g.audio.play('shot_' + wid, x); },
 
     /* ---------- messages out ---------- */
     put(a, skip = this.skip) { if (this.host) for (const L of this.links.values()) if (L.in && L.id !== skip) L.out.push(a); },
@@ -2934,7 +3048,7 @@ window.G = window.G || {};
       } else if (this.hits.length) { if (this.synced) this.links.get('host')?.say({ t: 'do', L: this.hits }); this.hits = []; }
       this.sendT -= dt; if (this.sendT > 0 || !this.synced) return; this.sendT = Math.max(0, this.sendT + 1 / G.Config.net.rate); if (this.guest) return this.links.get('host')?.fling(['s', this.seq++, g.me.pack()]);
       if (![...this.links.values()].some(L => L.in)) return; const T = Object.keys(G.Config.enemies), V = Object.keys(G.Config.variants), R = g.rounds, ring = g.boss.up && g.boss.ring;
-      const foes = g.enemies.list.map(e => { const a = [e.id, T.indexOf(e.type), e.variant ? V.indexOf(e.variant) : -1, e.x | 0, e.y | 0, e.dir, STATES.indexOf(e.anim.state), Math.round(e.anim.t * 100), Math.round(e.stride * 10), Math.round(Math.max(0, e.hp / e.maxHp) * 200), e.z | 0, (e.under ? 1 : 0) | (e.mem.stage === 3 ? 2 : 0) | (e.sleepT > 0 ? 4 : 0), Math.round(e.scale * 100)]; if (e.type === 'longneck' && e.mem.tx !== undefined) a.push(e.mem.tx | 0, e.mem.ty | 0); return a; });
+      const foes = g.enemies.list.map(e => { const a = [e.id, T.indexOf(e.type), e.variant ? V.indexOf(e.variant) : -1, e.x | 0, e.y | 0, e.dir, STATES.indexOf(e.anim.state), Math.round(e.anim.t * 100), Math.round(e.stride * 10), Math.round(Math.max(0, e.hp / e.maxHp) * 200), e.z | 0, (e.under ? 1 : 0) | (e.mem.stage === 3 ? 2 : 0) | (e.sleepT > 0 ? 4 : 0) | (e.bubble ? 8 : 0), Math.round(e.scale * 100)]; if (e.type === 'longneck' && e.mem.tx !== undefined) a.push(e.mem.tx | 0, e.mem.ty | 0); return a; });
       const m = ['w', this.seq++, [R.round, R.phase === 'wave' ? 1 : 0, Math.round(R.timer * 10), R.remaining, Math.round(R.hushT * 10)], g.players.map(p => p.pack()), foes, ring ? [ring.x | 0, ring.y | 0] : 0, Math.round(g.water.wave.t * 100) / 100]; for (const L of this.links.values()) if (L.in) L.fling(m);
     },
 
@@ -2967,7 +3081,7 @@ window.G = window.G || {};
   // a monster on a guest's screen: goes where the host says
   Object.assign(G.Enemy.prototype, {
     recv(a, st) {
-      const [, , , x, y, dir, , t, stride, hp, z, f, , tx, ty] = a; if (this.fx === undefined || Math.hypot(x - this.x, y - this.y) > 300) { this.x = x; this.y = y; this.stride = stride / 10; } this.fx = this.x; this.fy = this.y; this.tx = x; this.ty = y; this.fz = this.z; this.tz = z; this.k = 0; this.dir = dir; this.ts = stride / 10; this.hp = this.maxHp * hp / 200; this.under = !!(f & 1); if (f & 2) this.mem.stage = 3; this.sleepT = f & 4 ? 1 : 0; if (tx !== undefined) { this.mem.tx = tx; this.mem.ty = ty; }
+      const [, , , x, y, dir, , t, stride, hp, z, f, , tx, ty] = a; if (this.fx === undefined || Math.hypot(x - this.x, y - this.y) > 300) { this.x = x; this.y = y; this.stride = stride / 10; } this.fx = this.x; this.fy = this.y; this.tx = x; this.ty = y; this.fz = this.z; this.tz = z; this.k = 0; this.dir = dir; this.ts = stride / 10; this.hp = this.maxHp * hp / 200; this.under = !!(f & 1); if (f & 2) this.mem.stage = 3; this.sleepT = f & 4 ? 1 : 0; this.bub = !!(f & 8); if (tx !== undefined) { this.mem.tx = tx; this.mem.ty = ty; }
       if (st !== this.anim.state) this.anim.set(st, true); if (Math.abs(this.anim.t - t / 100) > 0.12 && !this.anim.clips[st]?.loop) this.anim.t = t / 100; if (st === 'death' && !this.dead) { this.dead = true; this.hp = 0; this.deathT = 0; }
     },
     follow(dt) {
@@ -3106,7 +3220,7 @@ G.Game = class {
     setTimeout(go, first ? 60 : 0);
   }
   build() {
-    G.Paint.jobs.length = 0; const D = G.Maps[this.mapKey], K = G.GameMap.grounds; if (!K.has(D)) { this.map = null; for (const o of K.values()) o.cv.width = 1; K.clear(); for (const k of [...G.Paint.cache.keys()]) if (/^[pfv]\//.test(k) || (k[0] === 'm' && k[1] === '/' && !this.belongs(k.split('/')[1], D))) G.Paint.cache.delete(k); } this.map = new G.GameMap(D); this.water = new G.Water(this); this.audio.tune = D.tune; this.audio.ambient = D.ambient; this.gloom = D.gloom || 0; this.nightTint = D.night || [122, 104, 156]; this.players = []; this.player = this.me = new G.Player(this, G.Net.on ? G.Net.seat(G.Net.id) : this.map.data.start); this.players.push(this.me); G.Net.tap = false; G.Net.at = null; this.enemies = new G.EnemyManager(this); this.bullets = new G.Bullets(this); this.fx = new G.Particles(this); this.economy = new G.Economy(this); this.rounds = new G.Rounds(this); this.drops = new G.Drops(this); this.map.g = this; this.events = new G.ParkEvents(this); this.hazards = new G.Hazards(this); this.boss = new G.Boss(this); this.box = new G.LuckyBox(this); this.audio.setBoss(false); this.actions = new G.Interactions(this); G.Net.wire(this);
+    G.Paint.jobs.length = 0; const D = G.Maps[this.mapKey], K = G.GameMap.grounds; if (!K.has(D)) { this.map = null; for (const o of K.values()) o.cv.width = 1; K.clear(); for (const k of [...G.Paint.cache.keys()]) if (/^[pfv]\//.test(k) || (k[0] === 'm' && k[1] === '/' && !this.belongs(k.split('/')[1], D))) G.Paint.cache.delete(k); } this.map = new G.GameMap(D); this.water = new G.Water(this); this.audio.tune = D.tune; this.audio.ambient = D.ambient; this.gloom = D.gloom || 0; this.nightTint = D.night || [122, 104, 156]; this.players = []; this.player = this.me = new G.Player(this, G.Net.on ? G.Net.seat(G.Net.id) : this.map.data.start); this.players.push(this.me); G.Net.tap = false; G.Net.at = null; this.enemies = new G.EnemyManager(this); this.bullets = new G.Bullets(this); this.wonders = new G.Wonders(this); this.fx = new G.Particles(this); this.economy = new G.Economy(this); this.rounds = new G.Rounds(this); this.drops = new G.Drops(this); this.map.g = this; this.events = new G.ParkEvents(this); this.hazards = new G.Hazards(this); this.boss = new G.Boss(this); this.box = new G.LuckyBox(this); this.audio.setBoss(false); this.actions = new G.Interactions(this); G.Net.wire(this);
     this.puddles = []; this.stats = { kills: 0, heads: 0, shots: 0, hits: 0 }; this.time = 0; this.hitStop = 0; this.dizzy = 0; this.hurtFlash = 0; this.whiteout = 0; this.hitMark = 0; this.overT = 0; this.rot = 0; this.iris = 0; G.Input.clear(); this.cam.snap(this.player, this.map); this.ui.reset(); }
   // does this monster ever turn up in this park? If not, its pictures can go
   belongs(type, D) { return type in G.Config.rounds.weights || type === 'butcher' || type in (D.weights || {}) || type === (D.boss || 'giggles'); }
@@ -3142,7 +3256,7 @@ G.Game = class {
     else if (this.state === 'paused' && In.hit('pause') && this.menus.current === 'pause') this.resume(); In.endFrame();
   }
   update(dt) {
-    this.time += dt; const p = this.player, N = G.Net, In = this.away ? G.Idle : G.Input; this.water.update(dt); p.update(dt, In); for (const q of this.players) if (q !== p) q.update(dt); N.world_(() => this.enemies.update(dt)); this.bullets.update(dt); this.fx.update(dt); this.economy.update(dt); this.drops.update(dt); this.events.update(dt); this.hazards.update(dt); N.world_(() => this.boss.update(dt)); this.box.update(dt);
+    this.time += dt; const p = this.player, N = G.Net, In = this.away ? G.Idle : G.Input; this.water.update(dt); p.update(dt, In); for (const q of this.players) if (q !== p) q.update(dt); N.world_(() => this.enemies.update(dt)); this.bullets.update(dt); this.wonders.update(dt); this.fx.update(dt); this.economy.update(dt); this.drops.update(dt); this.events.update(dt); this.hazards.update(dt); N.world_(() => this.boss.update(dt)); this.box.update(dt);
     if (!N.guest && !this.ending && !N.holding(dt)) { if (this.players.some(q => !q.dead)) N.world_(() => this.rounds.update(dt)); else if (N.on) this.finish(); } this.actions.update(In, dt);
     this.puddles = this.puddles.filter(q => { q.t -= dt; if (Math.hypot(p.x - q.x, (p.y - q.y) * 1.6) < q.r && q.t > 0.4) p.hurt(G.Config.bloatedBurst.puddleDps * dt, null, true); return q.t > 0; });
     this.dizzy = Math.max(0, this.dizzy - dt); this.hurtFlash = Math.max(0, this.hurtFlash - dt * 2.6); this.whiteout = Math.max(0, this.whiteout - dt); this.hitMark = Math.max(0, this.hitMark - dt); this.rot = G.U.damp(this.rot, G.U.clamp((this.rounds.round - 1) / 11, 0, 1), 0.5, dt); this.cam.update(dt, p.dead && N.on && p.down <= 0 && !this.ending ? this.players.find(q => !q.dead) || p : p, this.map, this.dizzy);      // out for the round: watch a friend
@@ -3158,11 +3272,11 @@ G.Game = class {
     c.fillStyle = m.data.base || '#25382a'; c.fillRect(0, 0, W, H); cam.apply(c, this.dpr); this.backdrop(c, x0, vw, T); const gs = m.gs, sx = Math.max(0, x0), sy = Math.max(0, y0), sw = Math.min(m.w, x0 + vw) - sx, sh = Math.min(m.h, y0 + vh) - sy;
     if (sw > 0 && sh > 0) { c.drawImage(m.ground, sx * gs, sy * gs, sw * gs, sh * gs, sx, sy, sw, sh); c.globalAlpha = 0.85; c.drawImage(m.decal, sx / 2, sy / 2, sw / 2, sh / 2, sx, sy, sw, sh); c.globalAlpha = 1; }
     for (const q of this.puddles) { G.Ink.begin(q.x | 0); c.globalAlpha = Math.min(1, q.t) * 0.85; G.Ink.blob(c, q.x, q.y, q.r, q.r * 0.6, '#7f8f2e', 3, 0, 3); G.Ink.blob(c, q.x - q.r * 0.2 + Math.sin(T * 3) * 6, q.y - 5, q.r * 0.3, q.r * 0.15, 'rgba(235,255,170,.5)', 0); for (let i = 0; i < 3; i++) { const b = (T * 0.8 + i / 3) % 1; G.Ink.blob(c, q.x + (i - 1) * q.r * 0.45, q.y + (i % 2) * 8, 6 * b, 5 * b, '#a3b548', 1.8); } c.globalAlpha = 1; }
-    this.water.draw(c, T); this.events.draw(c, T); this.hazards.draw(c); this.boss.draw(c, T, false);
+    this.water.draw(c, T); this.events.draw(c, T); this.hazards.draw(c); this.wonders.under(c); this.boss.draw(c, T, false);
     const flick = o => !hush && Math.sin(T * 9 + o.x) + Math.sin(T * 23 + o.y) * 0.6 > -1.55 + this.rot * 1.1, env = { t: T, dt: this.state === 'playing' ? dt : 0, rot: this.rot, player: p, flicker: flick };
     const L = []; for (const it of m.items) if (cam.sees(it.x, it.y - it.h / 2, Math.max(it.w, it.h) / 2 + 40)) L.push(it); for (const e of this.enemies.list) if (cam.sees(e.x, e.y - 60, 170)) L.push(e); const act = this.events.actor; if (act) L.push(act); for (const q of this.players) L.push(q); const low_ = a => a.def?.flat ? a.y - 40 : a.dead && a.def ? a.y - 18 : a.y; L.sort((a, b) => low_(a) - low_(b));
     for (const it of L) it.drawShadow ? it.drawShadow(c) : m.drawShadow(c, it);
-    for (const it of L) it.kind ? m.drawItem(c, it, env) : (it.draw(c), this.water.wade(c, it, T)); this.drops.draw(c, T); this.box.draw(c, T); this.boss.draw(c, T, true); this.hazards.drawAir(c); this.bullets.draw(c); this.fx.draw(c, cam); if (this.players.length > 1) this.tags(c, T);
+    for (const it of L) it.kind ? m.drawItem(c, it, env) : (it.draw(c), this.water.wade(c, it, T)); this.drops.draw(c, T); this.box.draw(c, T); this.boss.draw(c, T, true); this.hazards.drawAir(c); this.bullets.draw(c); this.wonders.draw(c, T); this.fx.draw(c, cam); if (this.players.length > 1) this.tags(c, T);
     if ((G.Input.touch || G.Input.pad) && G.Input.aim.mag > 0.2 && !p.dead) { c.setLineDash([9, 13]); c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.65)'; c.beginPath(); c.moveTo(p.x + Math.cos(p.aim) * 60, p.y - 34 + Math.sin(p.aim) * 60); c.lineTo(p.x + Math.cos(p.aim) * 300, p.y - 34 + Math.sin(p.aim) * 300); c.stroke(); c.setLineDash([]); }
     // slow cloud shade, and low sun from the left while the day lasts
     const cl = this.cloud || (this.cloud = (() => { const q = G.U.canvas(128, 128), x = q.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(14,14,34,1)'); g.addColorStop(0.5, 'rgba(14,14,34,.6)'); g.addColorStop(1, 'rgba(14,14,34,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return q; })()); c.globalAlpha = 0.2; for (let i = 0; i < 4; i++) c.drawImage(cl, (i * 1130 + T * 17) % (m.w + 1500) - 1200, (i * 733) % m.h - 260, 1100, 640); c.globalAlpha = 1;
