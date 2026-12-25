@@ -132,6 +132,7 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
 .tv #maps.on,.tv #lobby.on,.tv #cast.on{grid-template-columns:minmax(0,1fr) min(560px,41vw)}.tv #park,.tv #party,.tv #hero-card,.tv #b-maps-back,.tv #b-cast-back{zoom:1.35}.tv #world>h2,.tv #troupe>h2{font-size:52px}
 #xbox-tip{position:fixed;left:50%;top:calc(10px + var(--t));transform:translate(-50%,-200px);transition:transform .3s;z-index:8;pointer-events:none;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:10px 22px 12px;text-align:center;width:max-content;max-width:92vw;font-size:22px;line-height:1.3;display:none}.xbox #xbox-tip{display:block}#xbox-tip.on{transform:translate(-50%,0)}#xbox-tip>b{display:block;font:26px var(--show);color:var(--red)}#xbox-tip span b{font:22px var(--show);font-weight:400}#xbox-tip i{display:inline-block;font-style:normal;background:var(--ink);color:#fff;border-radius:50%;width:30px;line-height:30px;font-size:17px}.tv #xbox-tip{zoom:1.3}body:has(#menu.on) #xbox-tip{top:33vh}body.tv:has(#menu.on) #xbox-tip{top:25.5vh}
 #keys{position:fixed;inset:0;z-index:9;display:none;place-items:center;background:rgba(20,10,18,.72)}#keys.on{display:grid}#keys .card{width:min(620px,94vw);padding:16px 20px 20px;gap:10px;display:grid}#keys-text{font:34px/1.2 var(--show);text-align:center;background:#fff;border:4px solid var(--ink);border-radius:12px;padding:4px 10px;letter-spacing:.06em}#keys-pad{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}#keys-pad button{padding:0;min-height:46px;font-size:22px;min-width:0}#keys-pad .wide{grid-column:span 3}#keys-pad .done{background:var(--teal);color:#fff}.pad #keys :focus{box-shadow:0 0 0 7px var(--red);outline:3px solid #fff;outline-offset:0}.tv #keys .card{zoom:1.35}
+.full{position:absolute;right:calc(12px + env(safe-area-inset-right));top:calc(10px + var(--t));width:48px;height:48px;min-height:0;padding:9px;border-radius:14px;background:var(--cream);line-height:0;z-index:2}.full svg{width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.full .shrink,.isfull .full .grow{display:none}.isfull .full .shrink{display:block}.full[hidden]{display:none}.tv #pause .full{zoom:1.35}@media(max-width:639px) and (orientation:portrait){#menu .full{top:calc(max(5vh,20px + var(--t)) + 188px)}}#settings .row{flex-wrap:wrap}@media(max-width:639px){#settings .row button{flex:1 1 40%}}
 </style>
 <script>window.GRINWOOD_SINGLE = true;</script>
 </head>
@@ -168,6 +169,7 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
   <p class="tag">Fun for all the family. What's left of it.</p>
   <nav id="signs"><button id="b-new" class="big">New game</button><button id="b-coop">Play together</button><button id="b-cast">Characters</button><button id="b-prize">Prize Counter <small class="tok" id="prize-n"></small></button><button id="b-how">How to play</button><button id="b-set">Settings</button></nav>
   <p class="foot"><span id="best"></span><span>Witherbloom Studios</span></p>
+  <button class="full" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="grow" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="shrink" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
 </section>
 
 <section class="screen" id="maps">
@@ -207,7 +209,7 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
   <p>Survive each round. Some rounds come with a surprise, and a mini-boss is waiting on round 5. Hits and kills earn tickets. Spend them on guns, ammo, health, perks and new areas, or try the Lucky Dip box for a surprise. Three snack machines in each park sell special perks, and their flavours change every five rounds. Every park sells one wonder weapon, and the Lucky Dip hides all four. Aim for the head. Every tenth round, a statue wakes up. In Soggy Bottom, water slows you down, so don't stand in it.</p>
   <p>Every game wins you prize tokens, even when you lose. Spend them at the <b>Prize Counter</b> on upgrades you keep forever.</p>
   <p>With friends, choose <b>Play together</b>. If someone goes down, stand next to them for 3 seconds to get them up. Anyone still down comes back when the round ends.</p>
-  <div class="cols"><div><h3>Computer</h3><dl><dt>WASD</dt><dd>Move</dd><dt>Mouse</dt><dd>Aim, click to shoot</dd><dt>Shift</dt><dd>Sprint</dd><dt>R</dt><dd>Reload</dd><dt>E</dt><dd>Buy or open</dd><dt>Q, wheel, numbers</dt><dd>Swap weapon</dd><dt>Esc</dt><dd>Pause</dd></dl></div>
+  <div class="cols"><div><h3>Computer</h3><dl><dt>WASD</dt><dd>Move</dd><dt>Mouse</dt><dd>Aim, click to shoot</dd><dt>Shift</dt><dd>Sprint</dd><dt>R</dt><dd>Reload</dd><dt>E</dt><dd>Buy or open</dd><dt>Q, wheel, numbers</dt><dd>Swap weapon</dd><dt>Esc</dt><dd>Pause</dd><dt>F</dt><dd>Full screen</dd></dl></div>
   <div><h3>Phone</h3><dl><dt>Left thumb</dt><dd>Move, push all the way to sprint</dd><dt>Right thumb</dt><dd>Aim and shoot</dd><dt>Reload, Swap</dt><dd>Buttons on the right</dd><dt>Yellow sign</dt><dd>Tap to buy or open</dd></dl></div><div><h3>Controller</h3><dl><dt>Left stick</dt><dd>Move</dd><dt>Right stick</dt><dd>Aim</dd><dt>Right trigger</dt><dd>Shoot</dd><dt>Left trigger</dt><dd>Sprint</dd><dt>A or ✕</dt><dd>Buy or open</dd><dt>X or □</dt><dd>Reload</dd><dt>Y, bumpers</dt><dd>Swap weapon</dd><dt>Start or D-pad up</dt><dd>Pause</dd></dl><p class="tip">Pair it in your Bluetooth settings, then press any button here.</p></div></div>
   <p class="tip">Your flame is your health. When it burns low, find a pink heart machine.</p>
   <div class="row"><button id="b-teach" class="big">Practice round</button><button id="b-how-back">Back</button></div></div></section>
@@ -231,9 +233,9 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
   <label>Screen shake<input id="s7" type="range" min="0" max="1.5" step=".1" data-set="shake"><output></output></label>
   <label class="check">Controller vibration<input id="s9" type="checkbox" data-set="rumble"></label>
   <label class="check">Blood<input id="s8" type="checkbox" data-set="blood"></label>
-  <div class="row"><button id="b-set-back">Done</button><button id="b-get" hidden>Download the game</button><button id="b-reset" class="plain">Reset</button></div></div></section>
+  <div class="row"><button id="b-set-back">Done</button><button id="b-full" class="fulltext" hidden>Full screen</button><button id="b-get" hidden>Download the game</button><button id="b-reset" class="plain">Reset</button></div></div></section>
 
-<section class="screen panel" id="pause"><div class="card small"><h2>Intermission</h2><button id="b-resume" class="big">Resume</button><button id="b-pset">Settings</button><button id="b-restart">Start over</button><button id="b-quit">Main menu</button></div></section>
+<section class="screen panel" id="pause"><div class="card small"><h2>Intermission</h2><button id="b-resume" class="big">Resume</button><button id="b-pset">Settings</button><button id="b-restart">Start over</button><button id="b-quit">Main menu</button></div><button class="full" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="grow" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="shrink" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></section>
 
 <section class="screen panel" id="over"><div class="card small"><h2 id="over-title">That's all, Wick</h2><p id="over-line">Your flame went out in round</p><div id="over-round"></div>
   <dl class="score"><dt>Kills</dt><dd id="over-kills"></dd><dt>Headshot kills</dt><dd id="over-heads"></dd><dt>Accuracy</dt><dd id="over-acc"></dd><dt>Tickets earned</dt><dd id="over-points"></dd><dt>Prize tokens won</dt><dd><span class="tok" id="over-tokens"></span></dd></dl><p id="over-note"></p>
@@ -701,7 +703,7 @@ window.G = window.G || {};
       gp.buttons.forEach((b, i) => { const d = s.on(i); if (d && !this.was[i]) { hit[i] = true; any = true; } this.was[i] = d; });
       if (any || Math.hypot(s.lx, s.ly) > 0.5 || (this.pad && (Math.hypot(s.rx, s.ry) > 0.3 || s.rt))) { this.padAt = now; if (!this.pad) { this.setPad(true, gp); if (!playing) for (const k in hit) delete hit[k]; } }       // the first press only wakes it up
       this.wake(this.pad && playing); if (!this.pad) return; this.setPad(true, gp);
-      if (any) this.sound();
+      if (any) { this.sound(); G.Full.nudge(); }
       if (playing) {
         const m = Math.hypot(s.lx, s.ly), k = m < 0.2 ? 0 : Math.min(1, (m - 0.2) / 0.72); this.move.mag = k; this.move.x = k ? s.lx / m * k : 0; this.move.y = k ? s.ly / m * k : 0;
         const a = Math.hypot(s.rx, s.ry); this.aim.mag = a < 0.28 ? 0 : Math.min(1, a); if (this.aim.mag) { this.aim.x = s.rx / a; this.aim.y = s.ry / a; }
@@ -741,6 +743,26 @@ window.G = window.G || {};
   let last = null; addEventListener('pointermove', e => { if (!In.pad || e.pointerType !== 'mouse') return; if (!last) last = [e.clientX, e.clientY, performance.now()]; if (performance.now() - last[2] > 700) last = [e.clientX, e.clientY, performance.now()]; if (Math.hypot(e.clientX - last[0], e.clientY - last[1]) > 40) { last = null; In.setPad(false); } });
   addEventListener('pointerdown', () => In.pad && In.setPad(false), true);
   addEventListener('keydown', e => { if (e.keyCode >= 195 && e.keyCode <= 218) return; if (In.pad && performance.now() - In.padAt > 600) In.setPad(false); }, true);
+})();
+</script>
+<script>/* js/fullscreen.js */
+/* Full screen: a corner button on the title and pause screens, one in Settings, and the F key. An Xbox goes there by itself on the first press.
+   Browsers only allow it right after a press or tap, so a refused try simply waits for the next one. */
+window.G = window.G || {};
+G.Full = (() => {
+  const d = document, root = d.documentElement, ask = root.requestFullscreen || root.webkitRequestFullscreen, leave = d.exitFullscreen || d.webkitExitFullscreen, xbox = /xbox/i.test(navigator.userAgent) || /[?&]xbox\b/.test(location.search);
+  const can = !!ask && (d.fullscreenEnabled ?? d.webkitFullscreenEnabled ?? false), on = () => !!(d.fullscreenElement || d.webkitFullscreenElement); let want = can && xbox, last = -1e9;
+  const enter = () => { if (!can || on()) return; last = performance.now(); try { ask.call(root, { navigationUI: 'hide' })?.catch?.(() => { }); } catch { /* not now */ } };
+  const F = {
+    can, on, toggle() { want = !on(); if (want) enter(); else try { leave.call(d)?.catch?.(() => { }); } catch { /* already out */ } },
+    // called on every press: goes back in if the console dropped out of it
+    nudge() { if (want && xbox && !on() && performance.now() - last > 1200) enter(); }
+  };
+  const show = () => { const f = on(); d.body.classList.toggle('isfull', f); for (const b of d.querySelectorAll('.full')) b.setAttribute('aria-label', f ? 'Leave full screen' : 'Full screen'); d.getElementById('b-full').textContent = f ? 'Leave full screen' : 'Full screen'; };
+  for (const b of d.querySelectorAll('.full,#b-full')) { b.hidden = !can; b.addEventListener('click', e => { e.stopPropagation(); F.toggle(); }); }
+  for (const t of ['fullscreenchange', 'webkitfullscreenchange']) d.addEventListener(t, () => { show(); if (!on() && !xbox) { want = false; if (G.game?.state === 'playing' && !G.Input.touch) G.game.pause(); } });      // Esc leaves full screen, so let it pause too
+  addEventListener('keydown', e => { if (e.code === 'KeyF' && can && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && d.activeElement?.type !== 'text') F.toggle(); });
+  if (xbox) addEventListener('click', () => F.nudge()); show(); return F;
 })();
 </script>
 <script>/* js/xbox.js */
