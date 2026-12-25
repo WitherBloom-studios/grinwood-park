@@ -78,7 +78,13 @@ button.big{background:var(--red);color:#fff;font-size:30px;padding:16px 34px;tex
 .touch.pad #prompt{bottom:calc(34px + var(--b));max-width:min(560px,calc(100vw - 24px))}.touch.pad #prompt:not(.blocked) kbd{display:block}
 
 /* screens */
-.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.maps button{display:grid;gap:4px;padding:10px 10px 14px;background:#fff;text-align:center}.maps button:hover{background:#ffeeb8}.maps canvas{width:100%;border:3px solid var(--ink);border-radius:9px;display:block}.maps b{font-size:28px;font-weight:400;color:var(--red);margin-top:6px}.maps span{font:19px/1.2 var(--hand)}.maps i{font:normal 17px var(--hand);color:var(--plum)}.maps button.locked{background:#d9cfc0}.maps .locked canvas{filter:grayscale(1) brightness(.45)}.maps .locked i::before{content:'Locked. ';color:var(--red)}.maps .nope{animation:nope .35s}@keyframes nope{25%{translate:-8px}50%{translate:7px}75%{translate:-4px}}
+@keyframes nope{25%{translate:-8px}50%{translate:7px}75%{translate:-4px}}
+/* the island map: drawWorld paints it, these sit on top. #world marks out the part of the screen the island may use */
+#maps{padding:0;overflow:hidden}#maps.on{display:grid;grid-template-rows:minmax(0,1fr) minmax(calc(346px + var(--b)),auto);justify-items:stretch;align-items:stretch}#world{position:relative;min-height:0}#world>h2{position:absolute;left:0;right:0;top:calc(9px + var(--t));font-size:34px;pointer-events:none}#b-maps-back{position:absolute;left:12px;top:calc(9px + var(--t));padding:8px 15px;font-size:18px;min-height:44px}
+#spots button{position:absolute;background:none;border:0;box-shadow:none;padding:0;min-height:0;border-radius:26px;transform:none}#spots button:focus-visible{outline:none}#spots button[aria-pressed=false]:focus-visible{outline:4px dashed #fff}
+#park{align-self:end;margin:0 auto calc(14px + var(--b));width:min(520px,calc(100vw - 20px));padding:15px 18px 16px;gap:9px;max-height:none}#park.pop{animation:parkpop .3s cubic-bezier(.2,1.6,.4,1);display:grid}@keyframes parkpop{0%{transform:translateY(26px) scale(.93);opacity:.2}}#park h2{font-size:31px;text-align:left;-webkit-text-stroke-width:5px}#park p{font-size:18px;line-height:1.2}#park .about{display:grid;gap:5px}#park-facts{font-size:17px;line-height:1.15;gap:3px 12px}#park-lock{color:#a02b1e}#park-lock:empty,#park-bar[hidden]{display:none}#park-bar{height:18px;border-width:3px}#park .big{padding:12px 20px}#park .big:disabled{background:#8d8378;opacity:1;font-size:22px}#park.shut h2{color:#8d7f86}
+@media(min-width:640px) and (orientation:landscape){#maps.on{grid-template-rows:none;grid-template-columns:minmax(0,1fr) min(380px,41vw)}#park{align-self:center;width:auto;margin:10px calc(14px + env(safe-area-inset-right)) 10px 0;gap:12px}#b-maps-back{left:calc(12px + env(safe-area-inset-left))}}
+@media(max-height:480px){#park{gap:7px;padding-block:11px}#park h2{font-size:27px}#park p{font-size:16px}#park-facts{font-size:15px}#world>h2{font-size:26px}}@media(max-height:680px) and (orientation:portrait){#maps.on{grid-template-rows:minmax(0,1fr) minmax(306px,auto)}#park{gap:6px;padding-block:11px 13px}#park h2{font-size:27px}#park p{font-size:16px}#park-facts{font-size:15px}#park .big{padding:8px 20px;font-size:26px}}
 .screen{position:fixed;inset:0;display:none;z-index:5;overflow:auto;touch-action:pan-y;padding:calc(18px + var(--t)) 16px calc(18px + var(--b))}.screen.on{display:flex;flex-direction:column;align-items:center}
 #menu{padding-top:max(5vh,calc(20px + var(--t)))}
 h1{font:clamp(66px,12.5vw,148px)/.86 var(--show);color:var(--red);text-align:center;-webkit-text-stroke:clamp(9px,1.1vw,15px) var(--ink);paint-order:stroke fill;text-shadow:0 .055em 0 var(--ink),0 .1em 0 var(--gold),0 .13em 0 var(--ink)}h1 span{display:inline-block;transform:rotate(-3deg)}h1 span+span{transform:rotate(2deg);color:var(--teal)}
@@ -103,7 +109,6 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
 #lobby-maps{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lobby-maps button{font-size:16px;padding:8px 6px;min-height:48px;background:#fff;box-shadow:none;border-width:3px;opacity:1}#lobby-maps button:active{transform:none}#lobby-maps .locked{background:#d9cfc0;color:#8d8378}#lobby-maps .sel{background:var(--teal);color:#fff}
 #team{left:16px;top:calc(104px + var(--t));display:grid;gap:6px;width:130px}#team b{display:block;font-size:17px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#team .bar{height:12px;border-width:3px;border-radius:6px}#team .bar i{background:linear-gradient(#ffb02e,#ff6a1f)}#team .down .bar{background:#8d1420}#team .down .bar i{background:#7bd651}#team .down b::after{content:' - down!';color:#ff6a5c}#team .out{opacity:.45}.touch #team{top:calc(224px + var(--t));width:112px}.touch #team b{font-size:15px}@media(max-height:480px){.touch #team{top:calc(204px + var(--t));left:max(16px,env(safe-area-inset-left));grid-auto-flow:column;width:auto;grid-auto-columns:88px}}
 .load{height:26px;border:4px solid var(--ink);border-radius:11px;background:#4a2230;overflow:hidden}.load i{display:block;height:100%;width:0;background:linear-gradient(#ffb02e,#ff6a1f)}
-@media(max-height:480px){.maps{grid-template-columns:1fr 1fr}.maps canvas{height:92px;object-fit:cover}.maps span{font-size:16px}}
 .tok::before{content:'';display:inline-block;width:.78em;height:.78em;margin-right:.28em;border-radius:50%;background:radial-gradient(circle,#ffe88a 34%,#c98a1c 37% 47%,#ffd23f 50%);border:.1em solid var(--ink);vertical-align:-.1em}
 #b-prize small{font-size:.86em;white-space:nowrap}.purse{display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap}.purse b{font:34px var(--show);background:var(--ink);color:var(--gold);padding:3px 18px;border-radius:12px}.purse span{flex:1 1 260px;font-size:18px;line-height:1.25}
 #upgrades{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}.good{display:flex;align-items:center;gap:11px;padding:9px 12px;background:#fff;text-align:left}.good>i{flex:none;width:42px;height:42px;font:22px/36px var(--show);text-align:center;color:#fff;border:3px solid var(--ink);border-radius:50%;text-shadow:0 0 3px var(--ink),0 2px 0 var(--ink)}
@@ -147,13 +152,9 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
   <p class="foot"><span id="best"></span><span>Witherbloom Studios</span></p>
 </section>
 
-<section class="screen panel" id="maps"><div class="card"><h2>Pick a park</h2><div class="maps">
-  <button id="m-grinwood"><canvas id="t-grinwood" width="560" height="320"></canvas><b>Grinwood Park</b><span>Rides, booths and bright lights</span><i id="r-grinwood"></i></button>
-  <button id="m-soggy"><canvas id="t-soggy" width="560" height="320"></canvas><b>Soggy Bottom</b><span>A water park with something in the water</span><i id="r-soggy"></i></button>
-  <button id="m-zoo"><canvas id="t-zoo" width="560" height="320"></canvas><b>The Freak Zoo</b><span>Broken cages, loose beasts</span><i id="r-zoo"></i></button>
-  <button id="m-aquarium"><canvas id="t-aquarium" width="560" height="320"></canvas><b>The Drowned Aquarium</b><span>Dark, half flooded and full of eels</span><i id="r-aquarium"></i></button>
-  <button id="m-multiverse"><canvas id="t-multiverse" width="560" height="320"></canvas><b>Multiversal Massacre</b><span>Eight art styles, one bad night</span><i id="r-multiverse"></i></button></div>
-  <button id="b-maps-back">Back</button></div></section>
+<section class="screen" id="maps">
+  <div id="world"><h2>Pick a park</h2><div id="spots"></div><button id="b-maps-back" class="plain">Back</button></div>
+  <div id="park" class="card" aria-live="polite"><div class="about"><h2 id="park-name"></h2><p id="park-text"></p></div><dl id="park-facts"></dl><p id="park-lock"></p><div class="load" id="park-bar"><i></i></div><button id="b-play" class="big">Play</button></div></section>
 
 <section class="screen panel" id="prizes"><div class="card"><h2>Prize Counter</h2>
   <p class="purse"><b class="tok" id="purse"></b><span>Survive rounds, take down monsters and beat bosses to win tokens. Upgrades last forever.</span></p>
@@ -393,7 +394,7 @@ window.G = window.G || {};
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
   const defaults = { master: 0.8, music: 0.55, sfx: 0.85, sensitivity: 1, zoom: 1, resolution: 1, shake: 1, blood: 1, rumble: 1 };
   G.Settings = {
-    defaults, data: read(KEY, defaults), bests: Object.assign({ grinwood: read(BEST, { round: 0, kills: 0, points: 0 }) }, read('grinwood.bests', {})), listeners: [], reached: read('grinwood.reached', {}),
+    defaults, data: read(KEY, defaults), bests: Object.assign({ grinwood: read(BEST, { round: 0, kills: 0, points: 0 }) }, read('grinwood.bests', {})), last: (() => { try { return localStorage.getItem('grinwood.last') || 'grinwood'; } catch { return 'grinwood'; } })(), played(k) { this.last = k; try { localStorage.setItem('grinwood.last', k); } catch { /* no storage */ } }, listeners: [], reached: read('grinwood.reached', {}),
     get(k) { return this.data[k]; },
     set(k, v) { this.data[k] = v; write(KEY, this.data); this.listeners.forEach(f => f(k, v)); },
     reset() { for (const k in defaults) this.set(k, defaults[k]); },
@@ -3583,7 +3584,7 @@ G.Menus = class {
   constructor(game) {
     this.g = game; const $ = id => document.getElementById(id); this.current = 'menu'; this.back = 'menu';
     const on = (id, f) => $(id).addEventListener('click', () => { game.audio.unlock(); game.audio.play('click'); f(); });
-    on('b-new', () => { this.thumbs(); this.show('maps'); }); for (const k in G.Maps) on('m-' + k, () => { if (G.Settings.unlocked(k)) return game.start(k); game.audio.play('deny'); const e = $('m-' + k); e.classList.remove('nope'); void e.offsetWidth; e.classList.add('nope'); }); on('b-maps-back', () => this.show('menu')); on('b-how', () => this.show('how')); on('b-set', () => { this.back = 'menu'; this.show('settings'); }); on('b-get', () => { G.Install.refresh(); this.show('get'); }); on('b-get-back', () => this.show('menu')); on('b-install', () => G.Install.prompt()); on('b-how-back', () => this.show('menu')); on('b-prize', () => { this.till = 'menu'; this.show('prizes'); }); on('b-over-prize', () => { this.till = 'over'; this.show('prizes'); }); on('b-prize-back', () => this.show(this.till)); this.counter(); on('b-set-back', () => this.show(this.back)); on('b-reset', () => { G.Settings.reset(); this.sync(); });
+    on('b-new', () => { this.pick(this.park || G.Settings.last); this.show('maps'); }); for (const k in G.Maps) { const e = document.createElement('button'); e.id = 'm-' + k; e.setAttribute('aria-label', G.Maps[k].name); $('spots').append(e); on(e.id, () => { if (this.park === k) $('b-play').focus({ preventScroll: true }); this.pick(k, true); }); e.addEventListener('focus', () => { if ((G.Input.pad || e.matches(':focus-visible')) && this.park !== k) this.pick(k, true); }); } on('b-play', () => { if (G.Settings.unlocked(this.park)) game.start(this.park); }); on('b-maps-back', () => this.show('menu')); on('b-how', () => this.show('how')); on('b-set', () => { this.back = 'menu'; this.show('settings'); }); on('b-get', () => { G.Install.refresh(); this.show('get'); }); on('b-get-back', () => this.show('menu')); on('b-install', () => G.Install.prompt()); on('b-how-back', () => this.show('menu')); on('b-prize', () => { this.till = 'menu'; this.show('prizes'); }); on('b-over-prize', () => { this.till = 'over'; this.show('prizes'); }); on('b-prize-back', () => this.show(this.till)); this.counter(); on('b-set-back', () => this.show(this.back)); on('b-reset', () => { G.Settings.reset(); this.sync(); });
     on('b-resume', () => game.resume()); on('b-pset', () => { this.back = 'pause'; this.show('settings'); }); on('b-restart', () => G.Net.on ? G.Net.launch() : game.start()); on('b-quit', () => { G.Net.leave(true); game.quit(); }); on('b-again', () => G.Net.on ? G.Net.launch() : game.start()); on('b-menu', () => { G.Net.leave(true); game.quit(); }); on('b-lobby', () => G.Net.regroup());
     on('b-coop', () => this.coop()); on('b-coop-back', () => { G.Net.leave(true); this.show('menu'); }); on('b-host', () => this.connect(n => G.Net.open(n), 'Opening a room...')); on('b-join', () => { const code = this.code(); if (code.length !== 5) return this.note('Type the 5-letter code your friend gave you.'); this.connect(n => G.Net.join(code, n), 'Looking for the room...'); });
     on('b-start', () => G.Net.launch()); on('b-leave', () => { G.Net.leave(true); this.coop(); }); on('b-share', () => this.share()); $('in-code').addEventListener('input', () => { const c = this.code(); if ($('in-code').value !== c) $('in-code').value = c; }); $('in-code').addEventListener('keydown', e => { if (e.key === 'Enter') $('b-join').click(); });
@@ -3626,17 +3627,17 @@ G.Menus = class {
     if (id === 'menu' || id === 'prizes') this.till_();
     if (id === 'menu') { const L = Object.keys(G.Maps).map(k => [k, G.Settings.best(k)]).sort((a, b) => b[1].round - a[1].round), [k, b] = L[0]; document.getElementById('best').textContent = b.round ? `Best night: round ${b.round} in ${G.Maps[k].name}` : 'Nobody has lasted a night yet'; }
     const on = G.Net.on; document.getElementById('b-restart').hidden = on && !G.Net.host; document.getElementById('b-again').hidden = on && !G.Net.host; document.getElementById('b-lobby').hidden = !(on && G.Net.host); document.getElementById('b-quit').textContent = document.getElementById('b-menu').textContent = on ? 'Leave the game' : 'Main menu';
-    if (id && G.Input.pad) G.Input.focusFirst(); else if (id && !G.Input.touch) document.querySelector(`#${id} button`)?.focus({ preventScroll: true });
+    if (id === 'maps' && !G.Input.touch) document.getElementById('m-' + this.park).focus({ preventScroll: true }); else if (id && G.Input.pad) G.Input.focusFirst(); else if (id && !G.Input.touch) document.querySelector(`#${id} button`)?.focus({ preventScroll: true });
   }
-  // one monster, cut into strips from four worlds
-  multi(cv) { const c = cv.getContext('2d'), I = G.Ink, W = cv.width / 4, d = G.Config.enemies.grinning; ['anime', 'paper', 'comic', 'toy'].forEach((k, i) => { const L = G.Looks[k]; c.save(); c.beginPath(); c.rect(i * W, 0, W, 320); c.clip(); c.fillStyle = L.tint; c.fillRect(i * W, 0, W, 320); c.fillStyle = 'rgba(255,255,255,.35)'; for (let a = 0; a < 7; a++) { c.beginPath(); c.moveTo((i + 0.5) * W, 170); c.arc((i + 0.5) * W, 170, 330, a * 0.9 + i, a * 0.9 + i + 0.4); c.fill(); } I.look = L; const e = { type: 'grinning', def: d, anim: { state: 'walk', k: 0.3, t: 0.3 }, stride: 1.2, clock: 0.6, twitch: 0, pal: G.Art.palette('grinning') }, s = G.Paint.bake([-100, -200, 110, 30], 1.4, x => { x.scale(...L.body); I.begin(72); G.Art.monsters.grinning(x, e, e.pal); }, 'flesh'); I.look = null; c.translate((i + 0.47) * W, 322); c.scale(1.72, 1.72); G.Paint.put(c, s); c.restore(); c.fillStyle = '#1b1016'; if (i) c.fillRect(i * W - 3, 0, 6, 320); }); }
-  // a little painting and the best score on each map's card
-  thumbs() {
-    for (const [k, prop, q, y, sky] of [['grinwood', 'bigtop', 0.4, 140, ['#5d6f86', '#e0a968', '#54703f']], ['soggy', 'octopus', 0.5, 152, ['#2c5566', '#8fb8a4', '#3d807c']], ['zoo', 'bigcage', 0.5, 146, ['#6a4a5c', '#d99a5c', '#8a7440']], ['aquarium', 'sharktank', 0.5, 148, ['#0c2c3a', '#1f6272', '#2a4650']], ['multiverse']]) {
-      const b = G.Settings.best(k), cv = document.getElementById('t-' + k); const open = G.Settings.unlocked(k); document.getElementById('m-' + k).classList.toggle('locked', !open); document.getElementById('r-' + k).textContent = !open ? G.Maps[k].unlock.text : b.round ? `Best: round ${b.round}` : 'Not played yet'; if (cv.done) continue; cv.done = 1; if (k === 'multiverse') { this.multi(cv); continue; }
-      const c = cv.getContext('2d'), g = c.createLinearGradient(0, 0, 0, 160); g.addColorStop(0, sky[0]); g.addColorStop(0.72, sky[1]); g.addColorStop(0.73, sky[2]); g.addColorStop(1, sky[2]); c.scale(2, 2); c.fillStyle = g; c.fillRect(0, 0, 280, 160); const e = { t: 2, dt: 0, rot: 0.5, player: { x: 0, y: 400 }, flicker: () => true }; const put = (n, x, Y, s, o) => { c.save(); c.translate(x, Y); c.scale(s, s); G.Ink.begin(x); G.Props[n].draw(c, { x, y: Y, ...o }, e); c.restore(); };
-      if (k === 'soggy') { put('palm', 34, 134, 0.62); put('guard', 246, 136, 0.62); } else if (k === 'zoo') { put('zoosign', 34, 140, 0.62, { v: 1 }); put('hay', 252, 138, 0.62, { v: 2 }); } else if (k === 'aquarium') { put('jellytank', 26, 142, 0.52, { v: 0 }); put('jellytank', 254, 142, 0.52, { v: 1 }); } else { put('tree', 32, 132, 0.6, { v: 0, face: 1 }); put('statue', 250, 138, 0.62); } put(prop, 140, y, q);
-    }
+  /* ---------- the island map ---------- */
+  // open the sign for one park
+  pick(k, pop) {
+    if (!G.Maps[k]) k = 'grinwood'; const $ = id => document.getElementById(id), S = G.Settings, M = G.Maps[k], A = G.World.parks[k], open = S.unlocked(k), best = S.best(k).round, C = G.Config, guns = [...new Set(M.stations.filter(q => q.kind === 'wonder').map(q => C.weapons[q.weapon].name))], boss = [M.boss || 'giggles'].flat().map(b => C.enemies[b].name);
+    if (pop && open && this.park !== k) this.g.audio.play('swap'); this.park = k; if (open) this.stand = k; this.picked = performance.now() / 1000; $('park-name').textContent = M.name; $('park-text').textContent = A.text; $('park').classList.toggle('shut', !open);
+    const rows = [['Boss', boss.length > 1 ? 'All of them, in turn' : boss[0]], ['Watch out for', A.beware], [guns.length > 1 ? 'Wonder weapons' : 'Wonder weapon', guns.length > 1 ? 'All four' : guns[0]]]; if (open) rows.push(['Your best', best ? 'Round ' + best : 'Not played yet']);
+    $('park-facts').replaceChildren(...rows.flatMap(([a, b]) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = a; d.textContent = b; return [t, d]; }));
+    const u = M.unlock, far = u ? Math.max(...u.from.map(q => S.furthest(q))) : 0; $('park-lock').textContent = open ? '' : `${u.text} to open it.${far ? ` You have reached round ${far}.` : ''}`; $('park-bar').hidden = open; $('park-bar').firstElementChild.style.width = u ? Math.min(100, far / u.round * 100) + '%' : '0';
+    $('b-play').textContent = open ? 'Play' : 'Locked'; $('b-play').disabled = !open; for (const q in G.Maps) $('m-' + q).setAttribute('aria-pressed', q === k); if (pop) { const e = $('park'); e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }
   }
   over(s, record) { const $ = id => document.getElementById(id), n = G.game.players.length; $('over-round').textContent = s.round; $('over-kills').textContent = s.kills; $('over-heads').textContent = s.heads; $('over-points').textContent = s.earned.toLocaleString('en-US'); $('over-tokens').textContent = '+' + (this.g.won || 0); $('over-acc').textContent = s.shots ? Math.min(100, Math.round(s.hits / s.shots * 100)) + '%' : '0%'; $('over-title').textContent = G.Net.on && n > 1 ? "That's all, folks" : "That's all, Wick"; $('over-line').textContent = G.Net.on && n > 1 ? 'The last flame went out in round' : 'Your flame went out in round'; $('over-note').textContent = G.Net.on ? G.Net.guest ? 'Waiting for the host to start another.' : 'Play again, or pick another park.' : record ? 'A new record!' : `Best night here: round ${G.Settings.best(this.g.mapKey).round}, ${G.Settings.best(this.g.mapKey).kills} kills`; this.show('over'); }
 
@@ -3683,6 +3684,86 @@ G.Menus = class {
   }
 };
 </script>
+<script>/* js/world.js */
+/* The island you pick a park from. Everything is placed on a small design sheet, one for wide screens and one for tall, then fitted to #world. */
+window.G = window.G || {};
+G.World = (() => {
+  const U = G.U, TAU = Math.PI * 2, { sin, cos, max, min } = Math;
+  const parks = {
+    grinwood: { sign: 'GRINWOOD PARK', text: 'Where it all began. Rides, booths and bright lights, with something crawling out from under the paving.', beware: 'The statues', box: [-88, -122, 90, 14], bg: '#9c342a', props: [['bigtop', 28, 0, 0.29], ['tree', -72, 4, 0.34, { v: 0, face: 1 }], ['balloons', 80, 8, 0.3], ['lamp', -26, 8, 0.32]] },
+    soggy: { sign: 'SOGGY BOTTOM', text: 'A water park with something in the water. Wading slows you down, and something grabs you if you linger.', beware: 'The wave siren', box: [-86, -104, 88, 16], bg: '#1f6f80', props: [['octopus', 2, -2, 0.32], ['palm', -66, 6, 0.42], ['guard', 68, 8, 0.36], ['umbrella', -34, 14, 0.32], ['floaty', 32, 14, 0.36]] },
+    zoo: { sign: 'THE FREAK ZOO', text: 'Broken cages and loose beasts. They stampede out of the tunnels, so never stand in front of one.', beware: 'The Longneck', box: [-86, -122, 88, 14], bg: '#7a4a22', props: [['bigcage', 2, 0, 0.32], ['zoosign', -68, 8, 0.5, { v: 1 }], ['den', 66, 6, 0.4], ['hay', 30, 12, 0.36, { v: 2 }], ['palm', -52, -4, 0.3]] },
+    aquarium: { sign: 'DROWNED AQUARIUM', text: 'Dark, half flooded and full of eels. When the water glows, get out of it.', beware: 'The Angler', box: [-84, -112, 86, 16], bg: '#1c4a6a', props: [['sharktank', 2, -2, 0.31], ['jellytank', -68, 4, 0.36, { v: 0 }], ['diver', 70, 10, 0.4], ['anchor', -40, 14, 0.34], ['coral', 40, 14, 0.36, { v: 1 }]] },
+    multiverse: { sign: 'MULTIVERSAL MASSACRE', text: 'Eight art styles, one bad night. Every portal redraws the world, and you with it.', beware: 'Everything, from everywhere', box: [-80, -92, 84, 14], bg: '#4a2090', props: [['skyscraper', -54, 0, 0.3], ['paperhouse', 56, 2, 0.36], ['oldoak', 26, -6, 0.24], ['snowman', 32, 10, 0.3], ['toadstools', -28, 10, 0.4]] }
+  };
+  // x, y of each park's front step; land = blobs of [x, y, rx, ry]
+  const sheets = {
+    tall: { w: 400, h: 468, at: { multiverse: [196, 106], zoo: [98, 266], aquarium: [302, 262], grinwood: [102, 424], soggy: [300, 414] }, land: [[102, 246, 92, 52], [118, 388, 112, 66], [292, 394, 100, 56], [200, 368, 90, 44], [108, 318, 74, 52]], reef: [302, 254, 84, 26] },
+    wide: { w: 660, h: 430, at: { multiverse: [332, 128], zoo: [118, 212], aquarium: [548, 224], grinwood: [204, 376], soggy: [438, 386] }, land: [[124, 196, 108, 54], [214, 348, 150, 66], [420, 362, 140, 58], [318, 336, 120, 50], [158, 266, 92, 60]], reef: [548, 216, 90, 28] }
+  };
+  const roads = [['grinwood', 'soggy'], ['grinwood', 'zoo'], ['zoo', 'aquarium'], ['grinwood', 'multiverse']];
+  const ring = (x, y, rx, ry, seed, grow = 0, wob = 0.09) => Array.from({ length: 16 }, (_, i) => { const a = i / 16 * TAU, q = 1 + (sin(a * 3 + seed) + sin(a * 5 + seed * 2.3) * 0.6) * wob; return [x + cos(a) * (rx * q + grow), y + sin(a) * (ry * q + grow * 0.72)]; });
+  const env = { t: 1, dt: 0, rot: 0.15, player: { x: 0, y: 900 }, flicker: () => true };
+  const prop = (c, n, x, y, q, o) => { c.save(); c.translate(x, y); c.scale(q, q); G.Ink.begin((x * 7 + y) & 255); G.Props[n].draw(c, { x, y, ...o }, env); c.restore(); };
+  // fill several overlapping blobs as if they were one piece of land
+  const mass = (c, L, seed, grow, col, edge) => { const I = G.Ink; if (edge) L.forEach((b, i) => I.shape(c, ring(...b, seed + i, grow), col, 7, 0)); L.forEach((b, i) => I.shape(c, ring(...b, seed + i, grow), col, 0, 0)); };
+
+  // the island itself, painted once
+  const island = (S, res, name) => G.Paint.get(`t/isle/${name}/${res}`, () => G.Paint.bake([-24, -24, S.w + 24, S.h + 24], res, c => {
+    const I = G.Ink, r = U.rng(41), A = S.at; I.begin(3); mass(c, S.land, 1, 6, '#dcc486', true); mass(c, S.land, 1, -7, '#6d9350');
+    const patch = (k, col, rx, ry, dy = -10) => I.shape(c, ring(A[k][0], A[k][1] + dy, rx, ry, k.length, 0, 0.07), col, 0, 0); patch('zoo', '#b7994f', 76, 30, -8); patch('soggy', '#e4cf96', 80, 32); patch('grinwood', '#83ab5a', 80, 32, -8); I.shape(c, ring(...S.reef, 9), '#7d8c86', 5, 0); I.shape(c, ring(S.reef[0], S.reef[1] - 3, S.reef[2] - 12, S.reef[3] - 8, 9), '#a9b3a4', 0, 0);
+    const near = (x, y) => Object.values(A).some(([a, b]) => Math.abs(x - a) < 88 && y > b - 74 && y < b + 34), inside = (x, y) => S.land.some(([a, b, p, q]) => ((x - a) / (p - 14)) ** 2 + ((y - b) / (q - 12)) ** 2 < 0.8);
+    const spots = []; for (let i = 0; i < 500 && spots.length < 34; i++) { const x = r() * S.w, y = r() * S.h; if (inside(x, y) && !near(x, y) && spots.every(q => Math.hypot(q[0] - x, (q[1] - y) * 1.6) > 17)) spots.push([x, y]); }
+    for (const [x, y] of spots.sort((a, b) => a[1] - b[1])) { const q = 6 + r() * 4, g = ['#3f6a35', '#4e7d3c', '#5c8a40'][r() * 3 | 0]; I.line(c, [[x, y], [x, y - q]], 3, '#5a3a20'); I.blob(c, x, y - q * 1.7, q, q * 1.1, g, 1.8); I.dot(c, x - q * 0.3, y - q * 2.1, q * 0.28, '#86ad5a'); }
+    for (let i = 0; i < 70; i++) { const x = r() * S.w, y = r() * S.h; if (inside(x, y)) I.line(c, [[x - 2, y], [x - 3, y - 4]], 1, 'rgba(40,64,24,.6)'); }
+  }, 'leaf'));
+  // the rock the last park floats on
+  const rock = res => G.Paint.get('t/rock/' + res, () => G.Paint.bake([-100, -30, 100, 72], res, c => { const I = G.Ink; I.begin(6); I.shape(c, [[-86, 0], [-70, 24], [-44, 32], [-30, 54], [-6, 44], [8, 66], [26, 42], [50, 40], [70, 18], [88, -2], [0, -8]], '#6b5a80', 4, 0.5); for (const [x, y] of [[-46, 18], [-8, 28], [34, 24]]) I.line(c, [[x, y - 8], [x + 5, y + 8]], 2, 'rgba(30,16,48,.6)'); I.shape(c, ring(0, -2, 88, 18, 4, 0, 0.05), '#7fa868', 3.4, 0); }, 'stone'));
+  const place = (k, res, dim, must) => G.Paint.get(`t/park/${k}/${res}/${dim ? 1 : 0}`, () => { if (dim) { const p = place(k, res, false, true), cv = U.canvas(p.cv.width, p.cv.height), x = cv.getContext('2d'); x.drawImage(p.cv, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(22,16,44,.68)'; x.fillRect(0, 0, cv.width, cv.height); return { ...p, cv }; } const P = parks[k]; return G.Paint.bake([P.box[0] - 24, P.box[1] - 24, P.box[2] + 24, P.box[3] + 12], res, c => { for (const q of [...P.props].sort((a, b) => a[2] - b[2])) prop(c, ...q); }, 'prop'); }, must);
+
+  let fit = null, wick = null;
+  // fit the sheet into #world and lay the buttons over the parks
+  const layout = (W, H) => {
+    const g = G.game, dpr = W / g.w, q = document.getElementById('world').getBoundingClientRect(), sig = [W, H, q.width | 0, q.height | 0, q.top | 0].join(); if (fit && fit.sig === sig) return fit; const top = g.h < 480 ? 26 : 44, name = q.width > q.height * 1.12 ? 'wide' : 'tall', S = sheets[name], k = max(0.2, min((q.width - 8) / S.w, (q.height - top - 8) / S.h, 1.7)), x = q.left + (q.width - S.w * k) / 2, y = q.top + top + (q.height - top - S.h * k) / 2;
+    for (const p in parks) { const B = parks[p].box, [a, b] = S.at[p], e = document.getElementById('m-' + p); Object.assign(e.style, { left: x - q.left + (a + B[0] + 4) * k + 'px', top: y - q.top + (b + B[1] + 14) * k + 'px', width: (B[2] - B[0] - 8) * k + 'px', height: (B[3] - B[1] + 14) * k + 'px' }); }
+    return fit = { sig, S, name, u: k * dpr, x: x * dpr, y: y * dpr, res: U.clamp(Math.ceil(k * dpr * 4) / 4, 1, G.Input.touch ? 2 : 2.25), sign: U.clamp(12.5 / k, 13.5, 15.5), w: W / (k * dpr), h: H / (k * dpr) };
+  };
+  const bend = (S, a, b) => { const p = S.at[a], q = S.at[b], up = b === 'multiverse'; return [p[0], p[1] + 6, (p[0] + q[0]) / 2 + (up ? -10 : 0), (p[1] + q[1]) / 2 + (up ? 0 : a === 'zoo' ? 34 : 26), q[0], q[1] + (up ? 24 : 6)]; };
+  const along = ([a, b, x, y, d, e], k) => { const m = 1 - k; return [m * m * a + 2 * m * k * x + k * k * d, m * m * b + 2 * m * k * y + k * k * e]; };
+
+  return {
+    parks,
+    draw(c, W, H, t) {
+      const I = G.Ink, M = G.game.menus, F = layout(W, H), S = F.S, sel = M.park, sea = c.createLinearGradient(0, 0, 0, H), glow = G.game.glow; for (const a of [[0, '#1d4f66'], [0.45, '#23758a'], [1, '#175068']]) sea.addColorStop(...a); c.fillStyle = sea; c.fillRect(0, 0, W, H); c.save(); c.translate(F.x, F.y); c.scale(F.u, F.u); I.begin(2);
+      const x0 = -F.x / F.u, y0 = -F.y / F.u, L = S.land; c.lineCap = 'round';
+      // open water: lines of light that drift and fade
+      for (let i = 0; i < 64; i++) { const a = (i * 0.618 % 1), b = (i * 0.7548 % 1), k = sin(t * 0.7 + i * 1.7), x = x0 + ((a * F.w + t * (3 + i % 4)) % F.w), y = y0 + b * F.h, l = 7 + i % 5 * 3; if (k < -0.2) continue; c.globalAlpha = 0.16 * (k + 0.2); c.strokeStyle = '#d9f7f2'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - l, y); c.quadraticCurveTo(x - l / 2, y - 4, x, y); c.quadraticCurveTo(x + l / 2, y - 4, x + l, y); c.stroke(); } c.globalAlpha = 1;
+      for (const [grow, al] of [[26 + sin(t * 0.8) * 3, 0.16], [15 + sin(t * 0.8 + 1) * 2, 0.3]]) { c.globalAlpha = al; c.fillStyle = '#7fe0d4'; c.beginPath(); for (const [i, b] of [...L, S.reef].entries()) { const p = ring(...b, i === L.length ? 9 : 1 + i, grow); p.forEach((q, j) => c[j ? 'lineTo' : 'moveTo'](...q)); c.closePath(); } c.fill('nonzero'); } c.globalAlpha = 1;
+      const paint = p => { if (p) G.Paint.put(c, p); return p; }, land = paint(island(S, F.res, F.name));      // pieces still waiting to be painted arrive over the next few frames
+      // the way from park to park
+      for (const [a, b] of roads) { const R = bend(S, a, b), on = G.Settings.unlocked(b), up = b === 'multiverse', n = up ? 15 : 13; for (let i = 1; i < n; i++) { const [x, y] = along(R, i / n), run = on && (Math.floor(t * 5) % n) === i; if (up) { c.globalAlpha = on ? 0.55 + 0.45 * sin(t * 4 + i) : 0.25; I.dot(c, x + sin(t * 1.5 + i) * 3, y, on ? 3 : 2.2, on ? ['#ffe98a', '#ffb4e8', '#9fe8ff'][i % 3] : '#c9c0dc'); c.globalAlpha = 1; } else { I.dot(c, x, y + 0.8, 4.4, 'rgba(30,14,10,.55)'); I.dot(c, x, y, run ? 4.2 : 3.2, on ? '#fff1c9' : '#8d8a86'); } } }
+      const order = Object.keys(parks).sort((a, b) => S.at[a][1] - S.at[b][1]), since = t - (M.picked || 0);
+      for (const k of order) {
+        const [x, y] = S.at[k], open = G.Settings.unlocked(k), me = k === sel, float = k === 'multiverse' ? sin(t * 1.1) * 4 : 0, hop = me ? 1.05 + max(0, 0.12 * (1 - since * 3)) * sin(since * 22) + sin(t * 3) * 0.008 : 1; c.save(); c.translate(x, y + float);
+        if (k === 'multiverse') { c.globalAlpha = 0.3; c.fillStyle = '#0c1c34'; c.beginPath(); c.ellipse(0, 86 - float, 62, 9, 0, 0, 7); c.fill(); c.globalAlpha = 1; paint(rock(F.res)); }
+        if (me && glow) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.5 + sin(t * 3) * 0.08; c.drawImage(glow, -120, -118, 240, 190); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; } c.scale(hop, hop);
+        if (k === 'grinwood') { const e = { ...env, t }; c.save(); c.translate(-36, -4); c.scale(0.225, 0.225); I.begin(40); G.Props.ferris.draw(c, { x: 0, y: 0 }, e); c.restore(); }
+        if (k === 'multiverse') { const cy = -46, A = open ? 1 : 0.35; c.save(); c.globalAlpha = A; c.beginPath(); c.ellipse(-6, cy, 27, 40, 0, 0, 7); c.fillStyle = '#2a0f55'; c.fill(); c.clip(); for (let i = 0; i < 7; i++) { const a = t * (open ? 2.2 : 0.4) + i * TAU / 7; c.lineWidth = 6; c.strokeStyle = ['#ffb4e8', '#9fe8ff', '#ffe98a', '#b48cff'][i % 4]; c.globalAlpha = A * 0.75; c.beginPath(); for (let q = 0.05; q <= 1.05; q += 0.1) c.lineTo(-6 + cos(a + q * 3.4) * 28 * q, cy + sin(a + q * 3.4) * 41 * q); c.stroke(); } c.restore(); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; I.dot(c, -6 + cos(a) * 29, cy + sin(a) * 42, 4.6, I.INK); I.dot(c, -6 + cos(a) * 29, cy + sin(a) * 42, 3.2, open ? ['#ff6fae', '#ffd23f', '#43c7e8'][i % 3] : '#6b6478'); } if (open && glow) G.PropGlow(c, -6, cy, 70); }
+        const there = land && paint(place(k, F.res, !open)); if (!open && there) { const u = -44 + sin(t * 2 + x) * 2; I.begin(1); I.hose(c, [[-9, u - 11], [-8, u - 27], [8, u - 27], [9, u - 11]], 4.6, '#b9c4d4', 2.2); I.blob(c, 0, u, 18, 16, '#ffd23f', 3.2); I.dot(c, 0, u - 1, 3.8, I.INK); I.line(c, [[0, u], [0, u + 7]], 3); }
+        c.restore();
+      }
+      // painted name signs, above everything so they can always be read
+      for (const k of order) { const [x, y] = S.at[k], me = k === sel, open = G.Settings.unlocked(k); let z = F.sign * (me ? 1.12 : 1); if (parks[k].sign.length > 17) z *= 0.94; I.begin(7); const half = parks[k].sign.length * z * 0.34 + 6, sx = U.clamp(x, half, S.w - half); G.PropSign(c, parks[k].sign, sx, y + 25 + (k === 'multiverse' ? sin(t * 1.1) * 4 : 0), z, me ? '#ffd23f' : open ? parks[k].bg : '#4a4450', me ? '#fff6dc' : open ? '#ffe9b0' : '#bdb4c4'); }
+      // Wick walks to whichever open park you choose
+      const at = S.at[M.stand || 'grinwood'], goal = [at[0] - 74, at[1] + 10 + (M.stand === 'multiverse' ? sin(t * 1.1) * 4 : 0)]; if (!wick || wick.name !== F.name || t - wick.t > 0.6) wick = { x: goal[0], y: goal[1], name: F.name }; const dt = min(0.05, t - (wick.t || t)), dx = goal[0] - wick.x, dy = goal[1] - wick.y, d = Math.hypot(dx, dy), go = min(d, dt * max(120, d * 3.2)); wick.t = t; if (d > 0.5) { wick.x += dx / d * go; wick.y += dy / d * go; } const run = d > 4;
+      c.save(); c.translate(wick.x, wick.y - (run ? Math.abs(sin(t * 11)) * 9 : 0)); c.scale(0.44, 0.44); c.globalAlpha = 0.35; c.fillStyle = '#120a1c'; c.beginPath(); c.ellipse(0, 2, 26, 9, 0, 0, 7); c.fill(); c.globalAlpha = 1; G.Art.player(c, { anim: { state: 'idle', k: 0 }, hp: 100, maxHp: 100, aim: run ? (dx < 0 ? Math.PI : 0) : 0.05 + sin(t) * 0.1, clock: t, stride: t * 11, moving: run, vx: run ? Math.sign(dx) * 200 : 0, vy: 0, recoil: 0, reloadK: 0, hurtT: 0, flash: 0, weapon: { id: 'shotgun', level: 0 }, perks: {}, coat: G.Prizes.coat }, 'live'); c.restore();
+      // a little weather
+      for (let i = 0; i < 3; i++) { const x = x0 - 90 + ((i * 0.41 * F.w + t * (5 + i * 2)) % (F.w + 180)), y = y0 + F.h * [0.1, 0.52, 0.93][i], p = G.Paint.puff('#e9f3f0'); c.globalAlpha = 0.34; for (const [a, b, q] of [[-34, 3, 30], [-8, -8, 40], [22, -4, 36], [44, 4, 24]]) c.drawImage(p, x + a - q, y + b - q * 0.7, q * 2, q * 1.4); } c.globalAlpha = 1; c.restore();
+      G.game.vignette(c, W, H, 0.5); G.game.grain(c, W, H, 0.07);
+    }
+  };
+})();
+</script>
 <script>/* js/game.js */
 /* Ties the systems together: states, the loop, and drawing order. */
 window.G = window.G || {};
@@ -3703,7 +3784,7 @@ G.Game = class {
   }
   // paint everything once behind a progress bar, then play from the finished pictures
   start(key) {
-    if (this.state === 'loading') return; this.ending = false; this.away = false; if (key) this.mapKey = key; this.state = 'loading'; this.menus.show('loading'); const bar = document.getElementById('load-bar'); bar.style.width = '4%';
+    if (this.state === 'loading') return; this.ending = false; this.away = false; if (key) this.mapKey = key; G.Settings.played(this.mapKey); this.state = 'loading'; this.menus.show('loading'); const bar = document.getElementById('load-bar'); bar.style.width = '4%';
     const first = !G.GameMap.grounds.has(G.Maps[this.mapKey]), go = () => { this.build(); if (first) { G.Paint.queue([...this.map.jobs(), ...['grinning', 'crawler'].flatMap(t => G.Paint.monsterJobs(t, null)), ...(this.map.data.lanes ? [0, 1, 2, 3, 4, 5, 6, 7].map(i => () => G.runawayFrame(i, true)) : [])]); } const tick = () => { if (this.state !== 'loading') return; const k = G.Paint.work(24); bar.style.width = 10 + k * 90 + '%'; if (G.Paint.jobs.length) return setTimeout(tick, 0); this.begin(); }; tick(); };
     setTimeout(go, first ? 60 : 0);
   }
@@ -3756,7 +3837,7 @@ G.Game = class {
   vignette(c, W, H, a) { if (!this.vig || this.vig.width !== Math.ceil(W / 4)) { const v = this.vig = G.U.canvas(W / 4, H / 4), x = v.getContext('2d'), g = x.createRadialGradient(W / 8, H / 8, Math.min(W, H) * 0.1, W / 8, H / 8, Math.hypot(W, H) / 8 * 1.04); g.addColorStop(0, 'rgba(40,8,30,0)'); g.addColorStop(0.6, 'rgba(40,8,30,.16)'); g.addColorStop(1, 'rgba(30,4,22,1)'); x.fillStyle = g; x.fillRect(0, 0, W, H); } c.globalAlpha = a; c.drawImage(this.vig, 0, 0, W, H); c.globalAlpha = 1; }
   grain(c, W, H, a) { if (!this.pat) this.pat = c.createPattern(this.noise, 'repeat'); const k = Math.floor(performance.now() / 80); c.save(); c.globalAlpha = a; c.globalCompositeOperation = 'overlay'; c.translate(-(k * 37 % 128), -(k * 53 % 128)); c.fillStyle = this.pat; c.fillRect(0, 0, W + 128, H + 128); c.restore(); }
   render(t, dt) {
-    const c = this.ctx, W = this.canvas.width, H = this.canvas.height; G.Ink.tick(t); G.Paint.beginFrame(); G.Ink.look = null; if (this.state === 'playing') this.worlds.work(); if (this.state === 'playing' && this.rounds.phase === 'rest') G.Paint.work(4); c.setTransform(1, 0, 0, 1, 0, 0); if (this.state === 'loading') return; if (this.state === 'menu') return this.menus.drawTitle(c, W, H, t);
+    const c = this.ctx, W = this.canvas.width, H = this.canvas.height; G.Ink.tick(t); G.Paint.beginFrame(); G.Ink.look = null; if (this.state === 'playing') this.worlds.work(); if (this.state === 'playing' && this.rounds.phase === 'rest') G.Paint.work(4); c.setTransform(1, 0, 0, 1, 0, 0); if (this.state === 'loading') return; if (this.state === 'menu') return this.menus.current === 'maps' ? G.World.draw(c, W, H, t) : this.menus.drawTitle(c, W, H, t);
     const cam = this.cam, m = this.map, p = this.player, hush = this.rounds.hushT > 0, T = this.time, x0 = cam.x - cam.w / 2 - 60, y0 = cam.y - cam.h / 2 - 60, vw = cam.w + 120, vh = cam.h + 120;
     c.fillStyle = m.data.base || '#25382a'; c.fillRect(0, 0, W, H); cam.apply(c, this.dpr); this.backdrop(c, x0, vw, T); const gs = m.gs, sx = Math.max(0, x0), sy = Math.max(0, y0), sw = Math.min(m.w, x0 + vw) - sx, sh = Math.min(m.h, y0 + vh) - sy;
     if (sw > 0 && sh > 0) { c.drawImage(m.ground, sx * gs, sy * gs, sw * gs, sh * gs, sx, sy, sw, sh); c.globalAlpha = 0.85; c.drawImage(m.decal, sx / 2, sy / 2, sw / 2, sh / 2, sx, sy, sw, sh); c.globalAlpha = 1; }
