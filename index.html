@@ -44,7 +44,7 @@ button.big{background:var(--red);color:#fff;font-size:30px;padding:16px 34px;tex
 .bar i{display:block;height:100%;transition:width .12s linear}
 .bar.hp{height:34px}.bar.hp i{background:linear-gradient(#ffb02e,#ff6a1f)}.bar.hp i.low{background:#e3182f}.bar.hp b{position:absolute;left:12px;top:0;font-size:21px;line-height:26px}
 .bar.stam{height:15px;margin-top:5px;width:72%}.bar.stam i{background:#7bd651}.bar.stam i.tired{background:#9a8f9c}
-#perks{display:flex;gap:6px;margin-bottom:7px}#perks i{font:20px/28px var(--show);width:34px;height:34px;text-align:center;border:3px solid var(--ink);border-radius:50%}
+#perks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}#perks i{font:20px/28px var(--show);width:34px;height:34px;text-align:center;border:3px solid var(--ink);border-radius:50%}
 #hud-br{right:18px;bottom:calc(14px + var(--b));text-align:right;min-width:150px}
 #gun{font-size:21px}#ammo{font-size:27px;line-height:1.05}#ammo b{font-size:52px}#ammo b.low{color:#ff6a5c}#ammo.reloading{opacity:.55}
 .bar.rel{height:11px;border-width:3px;background:none;border-color:transparent}.bar.rel i{background:var(--gold);transition:none;border-radius:5px}
@@ -67,7 +67,7 @@ button.big{background:var(--red);color:#fff;font-size:30px;padding:16px 34px;tex
 .stick.on{opacity:1}.stick i{position:absolute;inset:33px;border-radius:50%;background:var(--teal);border:4px solid var(--ink)}#stick-aim i{background:var(--red)}
 #stick-move{left:92px;top:calc(100% - 100px - var(--b))}#stick-aim{left:calc(100% - 92px);top:calc(100% - 100px - var(--b))}
 .round-btn{position:absolute;width:68px;height:68px;border-radius:50%;padding:0;font-size:16px;right:16px;bottom:calc(196px + var(--b));opacity:.92}#btn-swap{right:96px;background:#8fdcf5}#btn-swap.off{display:none}
-.touch #hud-bl{top:calc(98px + var(--t));bottom:auto;width:158px}.touch .bar.hp{height:28px}.touch .bar.hp b{font-size:17px;line-height:20px}.touch .bar.stam{height:12px}.touch #perks{position:absolute;top:52px;margin:0}
+.touch #hud-bl{top:calc(98px + var(--t));bottom:auto;width:158px}.touch .bar.hp{height:28px}.touch .bar.hp b{font-size:17px;line-height:20px}.touch .bar.stam{height:12px}.touch #perks{position:absolute;top:52px;margin:0;gap:4px;width:172px}.touch #perks i{width:29px;height:29px;font-size:17px;line-height:23px}
 .touch #hud-br{top:calc(70px + var(--t));bottom:auto;right:16px;min-width:0}.touch #ammo b{font-size:36px}.touch #ammo{font-size:21px}.touch #gun{font-size:18px}.touch .badge{width:66px;height:66px}.touch .badge b{font-size:31px}.touch .stack{font-size:18px}.touch .ticket{padding:3px 15px}.touch .ticket b{font-size:25px}.touch .ticket small{display:none}
 .touch #prompt{bottom:calc(276px + var(--b))}.touch #buffs{top:calc(150px + var(--t))}
 @media(max-height:480px){.touch #prompt{bottom:calc(14px + var(--b));max-width:46vw}.touch .round-btn{bottom:calc(178px + var(--b));width:60px;height:60px}.touch #btn-swap{right:86px}.touch #hud-tl{left:max(16px,env(safe-area-inset-left))}.touch #zone-move,.touch #zone-aim{top:30%}#round-card{top:18%}.touch #hud-br{top:calc(64px + var(--t))}}
@@ -98,9 +98,17 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
 #room{color:var(--teal);letter-spacing:.08em;user-select:text;-webkit-user-select:text}#seats{list-style:none;padding:0;display:grid;gap:6px;text-align:left}#seats li{display:flex;gap:10px;align-items:center;font:22px/1.2 var(--show);background:#fff;border:3px solid var(--ink);border-radius:10px;padding:7px 12px}#seats i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);flex:none}#seats .empty{opacity:.5;font-family:var(--hand)}
 .col{display:grid;gap:12px;align-content:start;text-align:center}#lobby-hint{text-align:center}#lobby-hint:empty,#coop-note:empty{display:none}#coop-note{background:#fff;border:3px solid var(--red);border-radius:10px;padding:5px 10px}@media(max-height:480px){#coop .card{gap:7px;padding-block:10px}}@media(max-height:480px){#lobby .cols,#coop .cols{grid-template-columns:1fr 1fr}#seats li{padding:4px 12px;font-size:19px}#lobby-maps button{min-height:42px;font-size:15px;padding:5px}#lobby .card{gap:8px}}
 #lobby-maps{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lobby-maps button{font-size:16px;padding:8px 6px;min-height:48px;background:#fff;box-shadow:none;border-width:3px;opacity:1}#lobby-maps button:active{transform:none}#lobby-maps .locked{background:#d9cfc0;color:#8d8378}#lobby-maps .sel{background:var(--teal);color:#fff}
-#team{left:16px;top:calc(104px + var(--t));display:grid;gap:6px;width:130px}#team b{display:block;font-size:17px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#team .bar{height:12px;border-width:3px;border-radius:6px}#team .bar i{background:linear-gradient(#ffb02e,#ff6a1f)}#team .down .bar{background:#8d1420}#team .down .bar i{background:#7bd651}#team .down b::after{content:' - down!';color:#ff6a5c}#team .out{opacity:.45}.touch #team{top:calc(160px + var(--t));width:112px}.touch #team b{font-size:15px}@media(max-height:480px){.touch #team{top:calc(148px + var(--t));left:max(16px,env(safe-area-inset-left));grid-auto-flow:column;width:auto;grid-auto-columns:88px}}
+#team{left:16px;top:calc(104px + var(--t));display:grid;gap:6px;width:130px}#team b{display:block;font-size:17px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#team .bar{height:12px;border-width:3px;border-radius:6px}#team .bar i{background:linear-gradient(#ffb02e,#ff6a1f)}#team .down .bar{background:#8d1420}#team .down .bar i{background:#7bd651}#team .down b::after{content:' - down!';color:#ff6a5c}#team .out{opacity:.45}.touch #team{top:calc(224px + var(--t));width:112px}.touch #team b{font-size:15px}@media(max-height:480px){.touch #team{top:calc(204px + var(--t));left:max(16px,env(safe-area-inset-left));grid-auto-flow:column;width:auto;grid-auto-columns:88px}}
 .load{height:26px;border:4px solid var(--ink);border-radius:11px;background:#4a2230;overflow:hidden}.load i{display:block;height:100%;width:0;background:linear-gradient(#ffb02e,#ff6a1f)}
 @media(max-height:480px){.maps{grid-template-columns:1fr 1fr}.maps canvas{height:92px;object-fit:cover}.maps span{font-size:16px}}
+.tok::before{content:'';display:inline-block;width:.78em;height:.78em;margin-right:.28em;border-radius:50%;background:radial-gradient(circle,#ffe88a 34%,#c98a1c 37% 47%,#ffd23f 50%);border:.1em solid var(--ink);vertical-align:-.1em}
+#b-prize small{font-size:.86em;white-space:nowrap}.purse{display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap}.purse b{font:34px var(--show);background:var(--ink);color:var(--gold);padding:3px 18px;border-radius:12px}.purse span{flex:1 1 260px;font-size:18px;line-height:1.25}
+#upgrades{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}.good{display:flex;align-items:center;gap:11px;padding:9px 12px;background:#fff;text-align:left}.good>i{flex:none;width:42px;height:42px;font:22px/36px var(--show);text-align:center;color:#fff;border:3px solid var(--ink);border-radius:50%;text-shadow:0 0 3px var(--ink),0 2px 0 var(--ink)}
+.good .what{flex:1;min-width:0;display:grid;gap:2px;font:17px/1.15 var(--hand)}.good .what b{font:21px/1.05 var(--show);color:var(--plum)}.pips{display:flex;gap:4px;margin-top:2px}.pips:empty{display:none}.pips u{width:17px;height:9px;border:2px solid var(--ink);border-radius:4px;background:#e6dcc8}.pips u.on{background:var(--teal)}
+.good .price,.coat span{font:20px/1.2 var(--show);background:var(--gold);border:3px solid var(--ink);border-radius:9px;padding:3px 9px;white-space:nowrap}.good.dear .price,.coat.dear span{background:#ddd2c0;color:#6f6358}.good.full{background:#dff2e4}.good.full .price,.coat.on span{background:var(--teal);color:#fff}
+#prizes .nope{animation:nope .35s}#prizes h3{margin:4px 0 0;text-align:center}#coats{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.coat{display:grid;justify-items:center;gap:5px;padding:9px 4px;background:#fff}.coat i{width:40px;height:44px;border:3px solid var(--ink);border-radius:13px 13px 8px 8px}.coat b{font:16px/1.05 var(--hand)}.coat span{font-size:16px;padding:1px 9px}.coat.on{background:#dff2e4}
+@media(min-width:700px) and (min-height:521px){nav{width:min(520px,80vw);grid-template-columns:1fr 1fr}nav .big,nav button:nth-child(6){grid-column:1/-1}}
+@media(max-height:520px){nav{grid-auto-flow:row;grid-template-columns:repeat(3,auto)}}
 .by{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--cream);padding:3px 14px;border-radius:9px;font-size:17px}
 </style>
 <script>window.GRINWOOD_SINGLE = true;</script>
@@ -133,7 +141,7 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
 <section class="screen" id="menu">
   <h1><span>Grinwood</span> <span>Park</span></h1>
   <p class="tag">Fun for all the family. What's left of it.</p>
-  <nav><button id="b-new" class="big">New game</button><button id="b-coop">Play together</button><button id="b-how">How to play</button><button id="b-set">Settings</button><button id="b-get" hidden>Download</button></nav>
+  <nav><button id="b-new" class="big">New game</button><button id="b-coop">Play together</button><button id="b-prize">Prize Counter <small class="tok" id="prize-n"></small></button><button id="b-how">How to play</button><button id="b-set">Settings</button><button id="b-get" hidden>Download</button></nav>
   <p class="best" id="best"></p>
   <p class="by">Witherbloom Studios</p>
 </section>
@@ -145,6 +153,12 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
   <button id="m-aquarium"><canvas id="t-aquarium" width="560" height="320"></canvas><b>The Drowned Aquarium</b><span>Dark, half flooded and full of eels</span><i id="r-aquarium"></i></button>
   <button id="m-multiverse"><canvas id="t-multiverse" width="560" height="320"></canvas><b>Multiversal Massacre</b><span>Eight art styles, one bad night</span><i id="r-multiverse"></i></button></div>
   <button id="b-maps-back">Back</button></div></section>
+
+<section class="screen panel" id="prizes"><div class="card"><h2>Prize Counter</h2>
+  <p class="purse"><b class="tok" id="purse"></b><span>Survive rounds, take down monsters and beat bosses to win tokens. Upgrades last forever.</span></p>
+  <div id="upgrades"></div>
+  <h3>Wick's coat</h3><div id="coats"></div>
+  <button id="b-prize-back">Back</button></div></section>
 
 <section class="screen panel" id="coop"><div class="card small"><h2>Play together</h2>
   <p>Up to 3 players, each on their own phone or computer.</p>
@@ -165,7 +179,8 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
 
 <section class="screen panel" id="how"><div class="card">
   <h2>How to play</h2>
-  <p>Survive each round. Hits and kills earn tickets. Spend them on guns, ammo, health, perks and new areas, or try the Lucky Dip box for a surprise. Every park sells one wonder weapon, and the Lucky Dip hides all four. Aim for the head. Every tenth round, a statue wakes up. In Soggy Bottom, water slows you down, so don't stand in it.</p>
+  <p>Survive each round. Hits and kills earn tickets. Spend them on guns, ammo, health, perks and new areas, or try the Lucky Dip box for a surprise. Three snack machines in each park sell special perks, and their flavours change every five rounds. Every park sells one wonder weapon, and the Lucky Dip hides all four. Aim for the head. Every tenth round, a statue wakes up. In Soggy Bottom, water slows you down, so don't stand in it.</p>
+  <p>Every game wins you prize tokens, even when you lose. Spend them at the <b>Prize Counter</b> on upgrades you keep forever.</p>
   <p>With friends, choose <b>Play together</b>. If someone goes down, stand next to them for 3 seconds to get them up. Anyone still down comes back when the round ends.</p>
   <div class="cols"><div><h3>Computer</h3><dl><dt>WASD</dt><dd>Move</dd><dt>Mouse</dt><dd>Aim, click to shoot</dd><dt>Shift</dt><dd>Sprint</dd><dt>R</dt><dd>Reload</dd><dt>E</dt><dd>Buy or open</dd><dt>Q, wheel, numbers</dt><dd>Swap weapon</dd><dt>Esc</dt><dd>Pause</dd></dl></div>
   <div><h3>Phone</h3><dl><dt>Left thumb</dt><dd>Move, push all the way to sprint</dd><dt>Right thumb</dt><dd>Aim and shoot</dd><dt>Reload, Swap</dt><dd>Buttons on the right</dd><dt>Yellow sign</dt><dd>Tap to buy or open</dd></dl></div><div><h3>Controller</h3><dl><dt>Left stick</dt><dd>Move</dd><dt>Right stick</dt><dd>Aim</dd><dt>Right trigger</dt><dd>Shoot</dd><dt>Left trigger</dt><dd>Sprint</dd><dt>A or ✕</dt><dd>Buy or open</dd><dt>X or □</dt><dd>Reload</dd><dt>Y, bumpers</dt><dd>Swap weapon</dd><dt>Start</dt><dd>Pause</dd></dl><p class="tip">Pair it in your Bluetooth settings, then press any button here.</p></div></div>
@@ -196,8 +211,8 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
 <section class="screen panel" id="pause"><div class="card small"><h2>Intermission</h2><button id="b-resume" class="big">Resume</button><button id="b-pset">Settings</button><button id="b-restart">Start over</button><button id="b-quit">Main menu</button></div></section>
 
 <section class="screen panel" id="over"><div class="card small"><h2 id="over-title">That's all, Wick</h2><p id="over-line">Your flame went out in round</p><div id="over-round"></div>
-  <dl class="score"><dt>Kills</dt><dd id="over-kills"></dd><dt>Headshot kills</dt><dd id="over-heads"></dd><dt>Accuracy</dt><dd id="over-acc"></dd><dt>Tickets earned</dt><dd id="over-points"></dd></dl><p id="over-note"></p>
-  <button id="b-again" class="big">Light another</button><button id="b-lobby" hidden>Back to the room</button><button id="b-menu">Main menu</button></div></section>
+  <dl class="score"><dt>Kills</dt><dd id="over-kills"></dd><dt>Headshot kills</dt><dd id="over-heads"></dd><dt>Accuracy</dt><dd id="over-acc"></dd><dt>Tickets earned</dt><dd id="over-points"></dd><dt>Prize tokens won</dt><dd><span class="tok" id="over-tokens"></span></dd></dl><p id="over-note"></p>
+  <button id="b-again" class="big">Light another</button><button id="b-over-prize">Prize Counter</button><button id="b-lobby" hidden>Back to the room</button><button id="b-menu">Main menu</button></div></section>
 
 <script>/* js/config.js */
 /* All tunable numbers live here: weapons, monsters, rounds, prices. */
@@ -303,10 +318,36 @@ G.Config = {
     fury: { name: 'KNOCKOUT', color: '#b86bff', time: 15 }
   },
   perks: {
-    taffy: { name: 'Tough Taffy', desc: '+60 max health', price: 2000, color: '#ff6fae' },
-    fizz:  { name: 'Quick Fizz', desc: 'Reload 45% faster', price: 1800, color: '#58d66b' },
-    zoom:  { name: 'Zoom Juice', desc: 'Run faster, tire slower', price: 1500, color: '#ffb02e' },
-    wick:  { name: 'Spare Wick', desc: 'Relight once when you die', price: 2500, color: '#5aa9ff' }
+    taffy: { name: 'Tough Taffy', desc: '+60 max health', price: 2000, color: '#ff6fae', icon: '♥' },
+    fizz:  { name: 'Quick Fizz', desc: 'Reload 45% faster', price: 1800, color: '#58d66b', icon: '⟳' },
+    zoom:  { name: 'Zoom Juice', desc: 'Run faster, tire slower', price: 1500, color: '#ffb02e', icon: '»' },
+    wick:  { name: 'Spare Wick', desc: 'Relight once when you die', price: 2500, color: '#5aa9ff', icon: '✦' },
+    // snack: true = sold by the snack machines, which stock three of these at a time
+    pop:     { name: 'Popping Candy', desc: 'Headshot kills explode', price: 2200, color: '#c86bff', icon: '✸', snack: true, radius: 125, damage: 85 },
+    hot:     { name: 'Hot Foot', desc: 'Sprinting leaves a trail of fire', price: 2000, color: '#ff6a3c', icon: '▲', snack: true, damage: 13, every: 0.35, life: 2.6, radius: 32 },
+    toffee:  { name: 'Penny Toffee', desc: 'Earn 25% more tickets', price: 1500, color: '#e0a93a', icon: '$', snack: true, more: 0.25 },
+    second:  { name: 'Second Helping', desc: 'Every kill heals 3 health', price: 2000, color: '#ff5f7a', icon: '+', snack: true, heal: 3 },
+    sugar:   { name: 'Sugar Rush', desc: 'Shoot 25% faster', price: 2400, color: '#35c9e8', icon: '⇈', snack: true, rate: 1.25 },
+    prickly: { name: 'Prickly Pear', desc: 'Getting hit blasts monsters back', price: 1700, color: '#8fc93a', icon: '✹', snack: true, radius: 180, damage: 75, knock: 640 }
+  },
+  snacks: { restock: 5 },      // the machines change flavours every so many rounds
+
+  // The Prize Counter: tokens are kept between games. costs = price of each level, step = what one level adds
+  prizes: {
+    pay: { round: 2, roundEvery: 3, boss: 15, kills: 12, heads: 12, least: 2 },      // round r pays round + r / roundEvery; one more for every so many kills
+    list: {
+      flame:   { name: 'Brighter Flame', icon: '♥', color: '#ff6fae', step: 10, costs: [10, 20, 35, 55, 80], say: n => `+${n} max health` },
+      pocket:  { name: 'Pocket Money', icon: '$', color: '#ffd23f', step: 150, costs: [8, 16, 30, 45, 65], say: n => `Start with ${n} extra tickets` },
+      hands:   { name: 'Steady Hands', icon: '◎', color: '#ff6a5c', step: 5, costs: [15, 30, 50, 75, 110], say: n => `Guns do ${n}% more damage` },
+      fingers: { name: 'Quick Fingers', icon: '⟳', color: '#58d66b', step: 5, costs: [12, 24, 40, 60], say: n => `Reload ${n}% faster` },
+      shoes:   { name: 'New Shoes', icon: '»', color: '#ffb02e', step: 3, costs: [12, 24, 40, 60], say: n => `Move ${n}% faster` },
+      deep:    { name: 'Deep Pockets', icon: '≡', color: '#43c7e8', step: 10, costs: [10, 20, 35, 50], say: n => `Carry ${n}% more spare ammo` },
+      card:    { name: 'Loyalty Card', icon: '%', color: '#c9a0ff', step: 5, costs: [15, 30, 45, 70], say: n => `Perks cost ${n}% less` },
+      sal:     { name: 'Polished Sal', icon: '★', color: '#ffb347', step: 1, costs: [90], say: () => 'Start with Six-Shot Sal already punched up' },
+      treat:   { name: 'Free Sample', icon: '✦', color: '#5aa9ff', step: 1, costs: [160], say: () => 'Start every game with a random perk' }
+    },
+    // shades: light, middle, dark
+    coats: { teal: ['Classic Teal', 0, ['#19b5b0', '#17a2a2', '#0f8585']], red: ['Ringmaster', 15, ['#d8402f', '#bf3526', '#8f2419']], pink: ['Candyfloss', 25, ['#ff8fc4', '#ee77b0', '#c75590']], slime: ['Slime', 25, ['#8ecb3c', '#79b22f', '#587f22']], night: ['Midnight', 40, ['#46548f', '#394579', '#272f56']], bone: ['Ghost', 60, ['#efe9d8', '#d8d0bb', '#aaa18a']], gold: ['Solid Gold', 120, ['#ffd23f', '#eeb52a', '#b8841a']] }
   },
 
   /* Optional hand-made art. Add an entry and the game uses the sheet instead of the
@@ -367,6 +408,31 @@ window.G = window.G || {};
       if (better) { this.bests[map] = s; write('grinwood.bests', this.bests); }
       return better;
     }
+  };
+})();
+</script>
+<script>/* js/prizes.js */
+/* What is kept between games: prize tokens, upgrades and coats. */
+window.G = window.G || {};
+G.Prizes = (() => {
+  const C = G.Config.prizes, KEY = 'grinwood.prizes', COATS = Object.keys(C.coats), whole = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0; let raw = {};
+  try { raw = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { /* no storage */ }
+  const d = { tokens: whole(raw.tokens), lv: {}, coats: ['teal', ...COATS.filter(k => k !== 'teal' && Array.isArray(raw.coats) && raw.coats.includes(k))], coat: 'teal' };
+  for (const k in C.list) d.lv[k] = Math.min(C.list[k].costs.length, whole(raw.lv?.[k])); if (d.coats.includes(raw.coat)) d.coat = raw.coat;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* storage blocked */ } };
+  const first = G.Config.net.coats.length; for (const k of COATS) G.Config.net.coats.push(C.coats[k][2]);      // the first three belong to the seats in a shared game
+  return {
+    get tokens() { return d.tokens; }, get coat() { return first + COATS.indexOf(d.coat); }, wearing: k => d.coat === k, hasCoat: k => d.coats.includes(k),
+    level: k => d.lv[k], worth: k => d.lv[k] * C.list[k].step, up: k => 1 + d.lv[k] * C.list[k].step / 100, down: k => 1 - d.lv[k] * C.list[k].step / 100, cost: k => C.list[k].costs[d.lv[k]],
+    add(n) { d.tokens += n; save(); },
+    buy(k) { const n = this.cost(k); if (n === undefined || d.tokens < n) return false; d.tokens -= n; d.lv[k]++; save(); return true; },
+    dress(k) { if (!d.coats.includes(k)) { const n = C.coats[k][1]; if (d.tokens < n) return false; d.tokens -= n; d.coats.push(k); } d.coat = k; save(); return true; },
+    // tokens are banked at the end of every round, so closing the page never loses them
+    round(g) { const P = C.pay, r = g.rounds.round; this.bank(g, P.round + Math.floor(r / P.roundEvery) + (r % G.Config.boss.every ? 0 : P.boss)); this.settle(g); },
+    bank(g, n) { if (n <= 0) return; g.won = (g.won || 0) + n; this.add(n); },
+    settle(g, last) { if (!g.stats) return; const P = C.pay, n = Math.floor(g.stats.kills / P.kills) + Math.floor(g.stats.heads / P.heads), was = g.wonKills || 0; if (n > was) { g.wonKills = n; this.bank(g, n - was); } if (last && g.stats.kills > 0 && (g.won || 0) < P.least) this.bank(g, P.least - (g.won || 0)); },
+    // what the upgrades do to you when a game starts
+    equip(p, g) { p.maxHp += this.worth('flame'); p.hp = p.maxHp; g.economy.points += this.worth('pocket'); if (d.lv.sal) { p.weapons[0].level = 1; p.weapons[0].refill(); } if (!G.Net.on) p.coat = this.coat; if (d.lv.treat) { const k = G.U.pick(Object.keys(G.Config.perks)); p.gain(k); return k; } }
   };
 })();
 </script>
@@ -544,7 +610,7 @@ window.G = window.G || {};
    Standard layout: 0 bottom, 1 right, 2 left, 3 top, 4/5 bumpers, 6/7 triggers, 8 back, 9 start, 10/11 stick clicks, 12-15 d-pad. */
 window.G = window.G || {};
 (() => {
-  const In = G.Input, $ = id => document.getElementById(id), BACK = { how: 'b-how-back', get: 'b-get-back', settings: 'b-set-back', maps: 'b-maps-back', pause: 'b-resume', over: 'b-menu' };
+  const In = G.Input, $ = id => document.getElementById(id), BACK = { how: 'b-how-back', get: 'b-get-back', settings: 'b-set-back', maps: 'b-maps-back', pause: 'b-resume', over: 'b-menu', prizes: 'b-prize-back' };
   const PLAY = { 0: 'interact', 2: 'reload', 3: 'next', 5: 'next', 4: 'prev', 15: 'next', 14: 'prev', 9: 'pause', 8: 'pause' };
   Object.assign(In, {
     pad: false, padFire: false, padSprint: false, was: {}, active: -1, padAt: 0, navT: 0, navDir: '', keepOn: false, lock: null,
@@ -1420,7 +1486,7 @@ window.G = window.G || {};
     luckybox: { w: 110, h: 100, draw(c, o, e) { const op = o.open; if (op) { I.poly(c, [[-46, -48], [46, -48], [40, -92], [-40, -92]], '#4a2f63', 3.4); I.text(c, '?', 0, -70, 34, '#e8c65a', 6); I.poly(c, [[-42, -46], [42, -46], [38, -54], [-38, -54]], '#120a10', 0); } I.poly(c, [[-46, 0], [46, 0], [46, -48], [-46, -48]], '#43295c', 3.6); for (let i = 0; i < 4; i++) I.poly(c, [[-40 + i * 21, -6], [-24 + i * 21, -6], [-24 + i * 21, -42], [-40 + i * 21, -42]], i % 2 ? '#ab372b' : '#cfa23c', 2.4); if (!op) { I.shape(c, [[-49, -46], [-44, -66], [0, -76], [44, -66], [49, -46], [0, -42]], '#ab372b', 3.4); I.text(c, '?', 0, -59, 24, '#e8c65a', 5); } I.blob(c, 0, -25, 19, 17, '#ddd2b8', 3); G.PropFace(c, 0, -26, 0.66, e.rot); I.hose(c, [[46, -26], [60, -26], [60, -40]], 5, '#b9c4d4', 2.2); I.blob(c, 60, -44, 6, 6, '#ab372b', 2.2); } },
     ammo: { w: 80, h: 120, draw(c, o, e) { I.shape(c, [[-20, 0], [-14, -34], [14, -34], [20, 0]], '#ab372b', 3.4); I.poly(c, [[-22, -34], [22, -34], [20, -50], [-20, -50]], '#cfa23c', 3); I.blob(c, 0, -74, 28, 27, '#d9f3ff', 3.4); for (let i = 0; i < 9; i++) { const x = -15 + (i % 4) * 10, y = -60 - (i / 4 | 0) * 10; I.poly(c, [[x - 3, y + 5], [x + 3, y + 5], [x + 3, y - 3], [x, y - 8], [x - 3, y - 3]], '#f3b53a', 1.8, 0.3); } I.shape(c, [[-17, -98], [0, -112], [17, -98]], '#ab372b', 3.2); I.text(c, 'AMMO', 0, -42, 15, '#fff', 4); I.poly(c, [[-7, -10], [7, -10], [7, -22], [-7, -22]], '#22101c', 2.4); } },
     heal: { w: 90, h: 130, draw(c) { I.poly(c, [[-26, 0], [26, 0], [26, -74], [-26, -74]], '#cf98a6', 3.6); I.poly(c, [[-20, -8], [20, -8], [20, -30], [-20, -30]], '#fff', 2.6); I.text(c, 'HEAL', 0, -18, 15, '#ff5a8a', 4); I.shape(c, [[0, -68], [-30, -96], [-22, -118], [0, -108], [22, -118], [30, -96]], '#ff3d5e', 3.6); I.poly(c, [[-4, -82], [4, -82], [4, -90], [12, -90], [12, -98], [4, -98], [4, -106], [-4, -106], [-4, -98], [-12, -98], [-12, -90], [-4, -90]], '#fff', 2.4, 0.3); I.dot(c, -14, -50, 4, '#ffe667'); I.dot(c, 0, -50, 4, '#7a9a4c'); I.dot(c, 14, -50, 4, '#4fc3f7'); } },
-    perk: { w: 90, h: 150, light: [0, -80, 110], draw(c, o, e) { const p = G.Config.perks[o.perk]; I.shape(c, [[-30, 0], [-32, -112], [-20, -128], [20, -128], [32, -112], [30, 0]], p.color, 3.8); I.shape(c, [[-22, -74], [-22, -104], [0, -118], [22, -104], [22, -74]], '#ddd2b8', 2.8); const ic = { taffy: '♥', fizz: '⟳', zoom: '»', wick: '✦' }[o.perk]; I.text(c, ic, 0, -91, 30, p.color, 5); I.poly(c, [[-22, -24], [22, -24], [22, -46], [-22, -46]], '#22101c', 2.8); I.shape(c, [[-7, -26], [-6, -40], [6, -40], [7, -26]], '#fff', 2); I.text(c, p.name.split(' ')[1].toUpperCase(), 0, -60, 15, '#fff', 4); if (e.rot > 0.5) { I.line(c, [[-14, -24], [-13, -8]], 4, '#7a0f18'); I.line(c, [[4, -24], [5, -13]], 3, '#7a0f18'); } } },
+    perk: { w: 90, h: 150, light: [0, -80, 110], draw(c, o, e) { const p = G.Config.perks[o.perk]; I.shape(c, [[-30, 0], [-32, -112], [-20, -128], [20, -128], [32, -112], [30, 0]], p.color, 3.8); I.shape(c, [[-22, -74], [-22, -104], [0, -118], [22, -104], [22, -74]], '#ddd2b8', 2.8); I.text(c, p.icon, 0, -91, 30, p.color, 5); I.poly(c, [[-22, -24], [22, -24], [22, -46], [-22, -46]], '#22101c', 2.8); I.shape(c, [[-7, -26], [-6, -40], [6, -40], [7, -26]], '#fff', 2); I.text(c, p.name.split(' ')[1].toUpperCase(), 0, -60, 15, '#fff', 4); if (e.rot > 0.5) { I.line(c, [[-14, -24], [-13, -8]], 4, '#7a0f18'); I.line(c, [[4, -24], [5, -13]], 3, '#7a0f18'); } } },
     punchup: { w: 110, h: 150, light: [0, -90, 130], draw(c) { I.poly(c, [[-38, 0], [38, 0], [34, -58], [-34, -58]], '#5d4386', 3.8); I.text(c, 'PUNCH-UP', 0, -30, 18, '#ffe667', 5); I.poly(c, [[-7, -58], [7, -58], [7, -84], [-7, -84]], '#b9c4d4', 3); for (let i = 0; i < 3; i++) I.line(c, [[-9, -63 - i * 7], [9, -67 - i * 7]], 3); I.shape(c, [[-26, -90], [-28, -122], [-8, -138], [20, -134], [30, -114], [24, -90]], '#ab372b', 3.8); I.shape(c, [[-26, -104], [-38, -116], [-32, -130], [-18, -120]], '#ab372b', 3.2); I.poly(c, [[-22, -82], [22, -82], [22, -94], [-22, -94]], '#ddd2b8', 3); } }
   };
   G.PropFace = face; G.PropSign = sign;
@@ -1701,7 +1767,7 @@ G.Maps.grinwood = {
   ],
   boxSpots: [['midway', 1700, 1905], ['carousel', 1250, 190], ['candy', 420, 930], ['bigtop', 2620, 420], ['ferris', 2230, 1560]],
   stations: [
-    { kind: 'box', x: 1700, y: 1905 },
+    { kind: 'box', x: 1700, y: 1905 }, { kind: 'perk', slot: 0, x: 1510, y: 1920 }, { kind: 'perk', slot: 1, x: 490, y: 1460 }, { kind: 'perk', slot: 2, x: 1530, y: 1060 },
     { kind: 'gun', weapon: 'shotgun', x: 1010, y: 1300 }, { kind: 'ammo', x: 1790, y: 1300 }, { kind: 'heal', x: 1170, y: 1900 },
     { kind: 'gun', weapon: 'smg', x: 180, y: 1130 }, { kind: 'perk', perk: 'zoom', x: 560, y: 1870 },
     { kind: 'gun', weapon: 'rifle', x: 2620, y: 1720 }, { kind: 'perk', perk: 'fizz', x: 2210, y: 960 },
@@ -1781,7 +1847,7 @@ G.Maps.soggy = {
   ],
   boxSpots: [['entry', 1130, 1960], ['river', 1400, 1215], ['lagoon', 2480, 1840], ['slides', 1010, 140], ['pump', 2470, 640]],
   stations: [
-    { kind: 'box', x: 1130, y: 1960 }, { kind: 'gun', weapon: 'shotgun', x: 520, y: 1560 }, { kind: 'ammo', x: 1200, y: 1590 }, { kind: 'heal', x: 380, y: 2110 },
+    { kind: 'box', x: 1130, y: 1960 }, { kind: 'perk', slot: 0, x: 730, y: 2030 }, { kind: 'perk', slot: 1, x: 570, y: 1180 }, { kind: 'perk', slot: 2, x: 930, y: 600 }, { kind: 'gun', weapon: 'shotgun', x: 520, y: 1560 }, { kind: 'ammo', x: 1200, y: 1590 }, { kind: 'heal', x: 380, y: 2110 },
     { kind: 'punchup', x: 960, y: 1085 }, { kind: 'ammo', x: 90, y: 1130 }, { kind: 'heal', x: 1420, y: 880 },
     { kind: 'gun', weapon: 'smg', x: 1420, y: 2120 }, { kind: 'perk', perk: 'zoom', x: 2510, y: 1590 }, { kind: 'perk', perk: 'fizz', x: 2500, y: 2130 },
     { kind: 'gun', weapon: 'rifle', x: 2330, y: 822 }, { kind: 'perk', perk: 'taffy', x: 2520, y: 1300 },
@@ -1853,7 +1919,7 @@ G.Maps.zoo = {
   lanes: [[100, 920, 1960, 'gates'], [1090, 1910, 1960, 'cages'], [2090, 2700, 1290, 'petting'], [100, 800, 1180, 'reptile'], [1000, 1900, 1200, 'king'], [2090, 2700, 880, 'aviary']],
   boxSpots: [['gates', 780, 1560], ['cages', 1840, 1560], ['king', 1060, 1010], ['reptile', 760, 200], ['petting', 2660, 1700]],
   stations: [
-    { kind: 'box', x: 780, y: 1560 }, { kind: 'gun', weapon: 'shotgun', x: 220, y: 1540 }, { kind: 'heal', x: 640, y: 1540 }, { kind: 'ammo', x: 100, y: 1660 },
+    { kind: 'box', x: 780, y: 1560 }, { kind: 'perk', slot: 0, x: 510, y: 1860 }, { kind: 'perk', slot: 1, x: 810, y: 1060 }, { kind: 'perk', slot: 2, x: 2530, y: 960 }, { kind: 'gun', weapon: 'shotgun', x: 220, y: 1540 }, { kind: 'heal', x: 640, y: 1540 }, { kind: 'ammo', x: 100, y: 1660 },
     { kind: 'gun', weapon: 'dart', x: 1720, y: 1880 }, { kind: 'gun', weapon: 'smg', x: 1330, y: 1880 }, { kind: 'ammo', x: 1660, y: 1500 },
     { kind: 'gun', weapon: 'rifle', x: 2640, y: 1500 }, { kind: 'perk', perk: 'zoom', x: 2100, y: 1980 }, { kind: 'perk', perk: 'fizz', x: 780, y: 1330 }, { kind: 'heal', x: 100, y: 1330 },
     { kind: 'punchup', x: 1450, y: 1010 }, { kind: 'ammo', x: 1880, y: 1010 }, { kind: 'heal', x: 960, y: 330 }, { kind: 'perk', perk: 'taffy', x: 1900, y: 180 },
@@ -1928,7 +1994,7 @@ G.Maps.aquarium = {
   ],
   boxSpots: [['lobby', 1640, 1960], ['kelp', 660, 1130], ['jelly', 2060, 1140], ['wreck', 700, 180], ['bones', 2560, 840]],
   stations: [
-    { kind: 'box', x: 1640, y: 1960 }, { kind: 'gun', weapon: 'shotgun', x: 1060, y: 1580 }, { kind: 'ammo', x: 1640, y: 1580 }, { kind: 'heal', x: 1060, y: 1970 },
+    { kind: 'box', x: 1640, y: 1960 }, { kind: 'perk', slot: 0, x: 650, y: 1880 }, { kind: 'perk', slot: 1, x: 2020, y: 1900 }, { kind: 'perk', slot: 2, x: 510, y: 800 }, { kind: 'gun', weapon: 'shotgun', x: 1060, y: 1580 }, { kind: 'ammo', x: 1640, y: 1580 }, { kind: 'heal', x: 1060, y: 1970 },
     { kind: 'gun', weapon: 'smg', x: 180, y: 1960 }, { kind: 'perk', perk: 'zoom', x: 720, y: 1560 }, { kind: 'ammo', x: 100, y: 1130 },
     { kind: 'gun', weapon: 'harpoon', x: 2480, y: 1660 }, { kind: 'perk', perk: 'fizz', x: 2580, y: 1960 }, { kind: 'heal', x: 2590, y: 1100 },
     { kind: 'punchup', x: 1130, y: 1330 }, { kind: 'ammo', x: 1780, y: 830 }, { kind: 'gun', weapon: 'rifle', x: 180, y: 800 }, { kind: 'perk', perk: 'wick', x: 100, y: 400 },
@@ -2295,6 +2361,7 @@ G.Maps = G.Maps || {};
   const far = k => AT[k][0] !== 1 && AT[k][1] !== 1, gate = (a, b, r) => { if (b === 'hub' || (far(a) && !far(b))) [a, b] = [b, a]; doors.push({ ...r, a, b, price: a === 'hub' ? { paper: 750, comic: 1000, anime: 750, reef: 1000 }[b] : 1500, name: 'the portal to ' + name(b) }); };
   for (const x of [1, 2]) for (let r = 0; r < 3; r++) { walls.push([x * 1000 - 12, r * 800, 24, 325], [x * 1000 - 12, r * 800 + 475, 24, 325]); gate(at(x - 1, r), at(x, r), { x: x * 1000 - 12, y: r * 800 + 325, w: 24, h: 150 }); }
   for (const y of [1, 2]) for (let k = 0; k < 3; k++) { walls.push([k * 1000, y * 800 - 12, 425, 24], [k * 1000 + 575, y * 800 - 12, 425, 24]); gate(at(k, y - 1), at(k, y), { x: k * 1000 + 425, y: y * 800 - 12, w: 150, h: 24 }); }
+  stations.push({ kind: 'perk', slot: 0, x: 1630, y: 940 }, { kind: 'perk', slot: 1, x: 810, y: 1280 }, { kind: 'perk', slot: 2, x: 1190, y: 480 });
   G.Maps.multiverse = {
     name: 'Multiversal Massacre', intro: 'Every portal redraws the world, and you with it', looks: true, w: 3000, h: 2400, start: { x: 1500, y: 1270 }, startZone: 'hub', tune: 'grinwood', base: '#120722', boss: ['giggles', 'mange', 'chum'], weights: { longneck: 1, angler: 1 }, dip: { dart: 2, harpoon: 2 },
     unlock: { round: 5, from: ['grinwood', 'soggy', 'zoo', 'aquarium'], text: 'Reach round 5 in any park' }, zones, walls, doors, stations, props, spawns, stains, boxSpots,
@@ -2306,14 +2373,14 @@ G.Maps = G.Maps || {};
 /* Builds a playable map from map data: ground picture, colliders, fences, doors, drawables, spawn points. */
 window.G = window.G || {};
 G.GameMap = class {
-  constructor(data) {
+  constructor(data, snacks) {
     Object.assign(this, { data, w: data.w, h: data.h }); this.col = new G.Collision(data.w, data.h);
     this.open = new Set([data.startZone]); this.items = []; this.cache = new Map(); this.stains = data.stains || [];
     for (const [x, y, w, h] of data.walls) { this.col.add({ x, y, w, h }); this.fence(x, y, w, h); }
     for (const p of data.pools || []) for (const q of G.Water.colliders(p)) this.col.add(q);
     this.doors = data.doors.map(d => { const o = { ...d, door: true, openT: 0, col: this.col.add({ x: d.x, y: d.y, w: d.w, h: d.h }) }; this.items.push({ kind: 'door', o, x: d.x + d.w / 2, y: d.y + d.h, w: d.w + 60, h: 130 }); return o; });
     for (const p of data.props) this.place(p, p.t);
-    this.stations = data.stations.map(s => { const o = { ...s }; this.place(o, { gun: 'wallgun', wonder: 'wonderstand', box: 'luckybox' }[s.kind] || s.kind, [s.kind === 'wonder' ? 116 : s.kind === 'gun' ? 100 : s.kind === 'box' ? 92 : 60, 24]); return o; });
+    this.stations = data.stations.map(s => { const o = { ...s }; if (o.slot !== undefined) o.perk = snacks[o.slot]; this.place(o, { gun: 'wallgun', wonder: 'wonderstand', box: 'luckybox' }[s.kind] || s.kind, [s.kind === 'wonder' ? 116 : s.kind === 'gun' ? 100 : s.kind === 'box' ? 92 : 60, 24]); return o; });
     this.spawns = data.spawns.map(([zone, x, y]) => ({ zone, x, y, cool: 0 }));
     this.items.forEach(it => { it.look = this.lookOf(it); }); this.col.bake(); const K = G.GameMap.grounds, had = K.get(data); if (had) { this.ground = had.cv; this.gs = had.gs; } else { this.paintGround(); K.set(data, { cv: this.ground, gs: this.gs }); } this.decal = G.U.canvas(this.w / 2, this.h / 2); this.dctx = this.decal.getContext('2d'); this.dctx.scale(0.5, 0.5);
     this.items.sort((a, b) => a.y - b.y); this.lights = this.items.filter(i => i.def && i.def.light);
@@ -2387,7 +2454,7 @@ G.GameMap = class {
   pictured(it, rot = 0, must) {
     const I = G.Ink, P = G.Paint, st = (rot < 0.34 ? 0 : rot < 0.67 ? 1 : 2) + (it.o?.open ? 3 : 0) + (it.name === 'statue' && G.game?.boss?.up ? 6 : 0), r = Math.min(1.5, P.res), old = it.pic; if (old && it.st === st) return old; let key, make;
     if (it.kind === 'prop') {
-      const n = it.name; if (n === 'carousel' || n === 'ferris') return null; const split = G.PropSplit[n], part = it.name === 'statue' && st > 5 ? 'ped' : split ? split[0] : n === 'lamp' ? 'on' : undefined; key = `p/${n}/${it.x},${it.y}/${st}`; const env = { t: 1, dt: 0, part, rot: [0.1, 0.5, 0.9][st % 3], player: { x: it.x, y: it.y + 300 }, flicker: () => true }, pad = n === 'funhouse' || n === 'gullet' ? 60 : 36;
+      const n = it.name; if (n === 'carousel' || n === 'ferris') return null; const split = G.PropSplit[n], part = it.name === 'statue' && st > 5 ? 'ped' : split ? split[0] : n === 'lamp' ? 'on' : undefined; key = `p/${n}/${it.x},${it.y}/${it.o?.slot === undefined ? '' : it.o.perk}${st}`; const env = { t: 1, dt: 0, part, rot: [0.1, 0.5, 0.9][st % 3], player: { x: it.x, y: it.y + 300 }, flicker: () => true }, pad = n === 'funhouse' || n === 'gullet' ? 60 : 36;
       make = (e2 = env) => P.bake([-it.w / 2 - pad, -it.h - pad, it.w / 2 + pad, 22], r, c => { I.begin((it.x * 3 + it.y) | 0); it.def.draw(c, it.o, e2); }, { tree: 'leaf', bush: 'leaf', jellytank: 'metal', tank: 'metal', sharktank: 'metal', diver: 'metal', submarine: 'metal', anchor: 'metal', snakehouse: 'wax', clam: 'wax', coral: 'wax', kelp: 'wax', den: 'stone', whalebones: 'wax', bumper: 'metal', lamp: 'metal', perk: 'metal', ammo: 'metal', heal: 'metal', pipe: 'metal', octopus: 'wax', gullet: 'wax', floaty: 'wax' }[n] || 'prop'); if (n === 'luckybox') key = 'p/luckybox/' + st; if (n === 'lamp') { key = `p/lamp/${st}`; it.dark = P.get('p/lamp/off', () => make({ ...env, part: 'off' }), true); }
     } else if (it.kind === 'fenceH') { key = `f/${it.seed}/${it.n}`; make = () => P.bake([-it.n / 2 - 4, -90, it.n / 2 + 4, 8], r, c => { I.begin(it.seed & 511); if (I.look) return G.LookWall(c, it.n, it.seed); this.boards(c, it); }, 'prop'); }
     else if (it.kind === 'fenceV') { const k = Math.abs(it.seed) % 5 | 0; key = 'v/' + k; make = () => P.bake([-20, -100, 20, 8], r, c => { I.begin(k * 9); if (I.look) return G.LookWall(c, 24, k); if (this.data.wall === 'glass') { I.poly(c, [[-13, 0], [13, 0], [13, -80], [-13, -80]], it.cols[k], 2.6, 0.3); for (let i = 0; i < 4; i++) I.poly(c, [[-11, -3 - i * 19], [11, -3 - i * 19], [11, -19 - i * 19], [-11, -19 - i * 19]], (i + k) % 2 ? '#54808a' : '#466e7a', 1.5, 0.3); return I.poly(c, [[-14, -78], [14, -78], [14, -87], [-14, -87]], '#b8903c', 2.2, 0.3); } if (this.data.wall === 'bars') { I.poly(c, [[-12, 0], [12, 0], [12, -14], [-12, -14]], '#857a68', 2.4); I.poly(c, [[-6, -12], [6, -12], [6, -84], [-6, -84]], it.cols[k], 2.6, 0.3); return I.blob(c, 0, -88, 7, 7, '#a8894a', 2.2); } I.poly(c, [[-11, 0], [11, 0], [11, -78], [0, -90], [-11, -78]], it.cols[k], 2.8, 0.4); for (const x of [-5, 1, 6]) I.line(c, [[x, -4], [x + 1, -40], [x - 1, -76]], 1.2, 'rgba(40,20,14,.45)'); I.poly(c, [[-12, -40], [12, -40], [12, -48], [-12, -48]], '#c8bb9c', 2); }, 'prop'); }
@@ -2486,7 +2553,7 @@ window.G = window.G || {};
 G.Economy = class {
   constructor(game) { this.g = game; this.points = G.Config.economy.start; this.earned = 0; this.doubleT = 0; }
   update(dt) { this.doubleT = Math.max(0, this.doubleT - dt); }
-  earn(n, x, y, color = '#ffe667') { n = Math.round(n * (this.doubleT > 0 ? 2 : 1) / 5) * 5; this.points += n; this.earned += n; if (x !== undefined) this.g.fx.text(x, y, '+' + n, color, n >= 100 ? 24 : 17); }
+  earn(n, x, y, color = '#ffe667') { n = Math.round(n * (this.doubleT > 0 ? 2 : 1) * (this.g.me?.perks.toffee ? 1 + G.Config.perks.toffee.more : 1) / 5) * 5; this.points += n; this.earned += n; if (x !== undefined) this.g.fx.text(x, y, '+' + n, color, n >= 100 ? 24 : 17); }
   can(n) { return this.points >= n; }
   spend(n) { if (!this.can(n)) return false; this.points -= n; return true; }
 };
@@ -2494,11 +2561,12 @@ G.Economy = class {
 <script>/* js/weapons.js */
 window.G = window.G || {};
 G.Weapon = class {
-  constructor(id) { this.id = id; this.def = G.Config.weapons[id]; this.level = 0; this.ammo = this.magSize; this.reserve = this.def.reserve; this.cool = 0; }
+  constructor(id) { this.id = id; this.def = G.Config.weapons[id]; this.level = 0; this.ammo = this.magSize; this.reserve = this.maxReserve; this.cool = 0; }
+  get maxReserve() { return this.def.reserve === Infinity ? Infinity : Math.round(this.def.reserve * G.Prizes.up('deep')); }
   get magSize() { return Math.round(this.def.mag * (1 + this.level * G.Config.punchUp.mag)); }
-  get damage() { return this.def.damage * (1 + this.level * G.Config.punchUp.damage); }
-  get full() { return this.reserve >= this.def.reserve && this.ammo >= this.magSize; }
-  refill() { this.reserve = this.def.reserve; this.ammo = this.magSize; }
+  get damage() { return this.def.damage * (1 + this.level * G.Config.punchUp.damage) * G.Prizes.up('hands'); }
+  get full() { return this.reserve >= this.maxReserve && this.ammo >= this.magSize; }
+  refill() { this.reserve = this.maxReserve; this.ammo = this.magSize; }
   load() { const n = Math.min(this.magSize - this.ammo, this.reserve); this.ammo += n; this.reserve -= n; }
 };
 /* Bullets travel in the drawn plane: what the crosshair touches is what gets hit. LIFT is gun height above the feet. */
@@ -2566,8 +2634,9 @@ G.Player = class {
   has(id) { return this.weapons.find(w => w.id === id); }
   give(id) { const w = new G.Weapon(id); this.weapons.push(w); this.weapons.sort((a, b) => G.Config.weaponOrder.indexOf(a.id) - G.Config.weaponOrder.indexOf(b.id)); this.slot = this.weapons.indexOf(w); this.cancelReload(); }
   cancelReload() { this.reloadT = this.reloadK = 0; }
+  gain(k) { if (this.perks[k]) return; this.perks[k] = true; if (k === 'taffy') { this.maxHp += 60; this.hp += 60; } }
   swap(i) { i = (i + this.weapons.length) % this.weapons.length; if (i === this.slot) return; this.cancelReload(); this.slot = i; this.weapon.cool = Math.max(this.weapon.cool, 0.18); this.recoil = 0.6; this.g.audio.play('swap'); }
-  reload() { const w = this.weapon; if (this.reloadT > 0 || w.ammo >= w.magSize || w.reserve <= 0) return false; this.reloadLen = this.reloadT = w.def.reload * (this.perks.fizz ? 0.55 : 1); this.g.audio.play('reload'); return true; }
+  reload() { const w = this.weapon; if (this.reloadT > 0 || w.ammo >= w.magSize || w.reserve <= 0) return false; this.reloadLen = this.reloadT = w.def.reload * (this.perks.fizz ? 0.55 : 1) * G.Prizes.down('fingers'); this.g.audio.play('reload'); return true; }
   update(dt, In) {
     const C = G.Config.player, g = this.g; this.clock += dt; this.anim.update(dt); this.recoil = Math.max(0, this.recoil - dt * 8); this.flash = Math.max(0, this.flash - dt); this.hurtT = Math.max(0, this.hurtT - dt); this.invuln = Math.max(0, this.invuln - dt); this.furyT = Math.max(0, this.furyT - dt); this.sinceHit += dt;
     if (this.dead) return this.waiting(dt);
@@ -2575,11 +2644,12 @@ G.Player = class {
     const v = In.vector(), mag = Math.hypot(v.x, v.y), zoom = this.perks.zoom, want = In.sprinting() && mag > 0.6;
     if (this.stamina <= 0) this.tired = true; if (this.stamina > 30) this.tired = false; this.sprinting = want && !this.tired;
     this.stamina = G.U.clamp(this.stamina + (this.sprinting ? -C.staminaDrain * (zoom ? 0.5 : 1) : C.staminaRegen) * dt, 0, C.stamina);
-    const sp = C.speed * (this.sprinting ? C.sprintMult : 1) * (zoom ? 1.15 : 1) * (this.wet ? G.Config.water.player : 1), tx = v.x * sp, ty = v.y * sp, dx = tx - this.vx, dy = ty - this.vy, d = Math.hypot(dx, dy), step = (mag > 0.05 ? C.accel : C.friction) * dt;
+    const sp = C.speed * G.Prizes.up('shoes') * (this.sprinting ? C.sprintMult : 1) * (zoom ? 1.15 : 1) * (this.wet ? G.Config.water.player : 1), tx = v.x * sp, ty = v.y * sp, dx = tx - this.vx, dy = ty - this.vy, d = Math.hypot(dx, dy), step = (mag > 0.05 ? C.accel : C.friction) * dt;
     if (d <= step) { this.vx = tx; this.vy = ty; } else { this.vx += dx / d * step; this.vy += dy / d * step; }
     this.x += this.vx * dt; this.y += this.vy * dt; g.map.col.resolve(this, C.radius);
     const s = Math.hypot(this.vx, this.vy); this.moving = s > 25; const old = this.stride; this.stride += s * dt * 0.052;
     if (this.moving && Math.floor(old / Math.PI) !== Math.floor(this.stride / Math.PI)) { g.audio.play(this.wet ? 'splash' : 'step'); if (this.sprinting) g.fx.dust(this.x, this.y, 1); }
+    if (this.perks.hot && this.sprinting && this.moving) g.snacks.blaze(this);
     if (this.anim.state !== 'hurt') this.anim.set(this.moving ? (this.sprinting ? 'run' : 'walk') : 'idle');
     // aim
     if (In.touch || In.pad) {
@@ -2606,10 +2676,10 @@ G.Player = class {
     if (this.hp < this.maxHp * 0.32) { this.beat -= dt; if (this.beat <= 0) { this.beat = 0.75; g.audio.play('heart'); } }
   }
   assist(a) { let best = null, bd = 0.24; for (const e of this.g.enemies.list) { if (!e.hittable) continue; const dx = e.x - this.x, dy = e.y - e.height * 0.45 - (this.y - 34); if (Math.hypot(dx, dy) > 620) continue; const t = Math.atan2(dy, dx), d = Math.abs(G.U.angDiff(a, t)); if (d < bd) { bd = d; best = t; } } return best; }
-  shoot(w) { this.buffer = 0; w.ammo--; w.cool = 1 / w.def.rate; this.recoil = 1; G.Input.rumble(0.12 + w.def.shake * 0.07, 70); this.g.stats.shots++; this.g.bullets.fire(this, w); G.Net.shot(this, w); this.g.cam.shake(w.def.shake); this.vx -= Math.cos(this.aim) * w.def.shake * 7; this.vy -= Math.sin(this.aim) * w.def.shake * 7; this.g.audio.play('shot_' + w.id); }
+  shoot(w) { this.buffer = 0; w.ammo--; w.cool = 1 / w.def.rate / (this.perks.sugar ? G.Config.perks.sugar.rate : 1); this.recoil = 1; G.Input.rumble(0.12 + w.def.shake * 0.07, 70); this.g.stats.shots++; this.g.bullets.fire(this, w); G.Net.shot(this, w); this.g.cam.shake(w.def.shake); this.vx -= Math.cos(this.aim) * w.def.shake * 7; this.vy -= Math.sin(this.aim) * w.def.shake * 7; this.g.audio.play('shot_' + w.id); }
   daze(t) { this.g.dizzy = Math.max(this.g.dizzy, t); }
   // what the others need to know about me, twenty times a second
-  pack() { const w = this.weapon, r = Math.round; return [this.id, r(this.x), r(this.y), r(this.vx), r(this.vy), r(this.aim * 100), r(this.hp), this.maxHp, (this.moving ? 1 : 0) | (this.sprinting ? 2 : 0) | (this.dead ? 4 : 0) | (this.perks.wick ? 8 : 0) | (this.hurtT > 0 ? 16 : 0), G.Config.weaponOrder.indexOf(w.id), w.level, r(this.reloadK * 100), r(this.down * 10), r(this.rev * 100)]; }
+  pack() { const w = this.weapon, r = Math.round; return [this.id, r(this.x), r(this.y), r(this.vx), r(this.vy), r(this.aim * 100), r(this.hp), this.maxHp, (this.moving ? 1 : 0) | (this.sprinting ? 2 : 0) | (this.dead ? 4 : 0) | (this.perks.wick ? 8 : 0) | (this.hurtT > 0 ? 16 : 0) | (this.perks.hot ? 32 : 0), G.Config.weaponOrder.indexOf(w.id), w.level, r(this.reloadK * 100), r(this.down * 10), r(this.rev * 100)]; }
   // online: lying down until a friend stands close for a few seconds, or until the round is over
   waiting(dt) {
     if (!G.Net.on || this.g.ending || this.down <= 0) return; const C = G.Config.net, near = this.g.players.some(p => p !== this && !p.dead && G.U.dist(p, this) < C.reach);
@@ -2620,7 +2690,7 @@ G.Player = class {
   hurt(n, from, dot) { G.Net.hush_(() => this.ouch(n, from, dot)); }
   ouch(n, from, dot) {
     if (this.dead || (this.invuln > 0 && !dot)) return; this.hp -= n; this.sinceHit = 0; const g = this.g;
-    if (!dot) { this.invuln = G.Config.player.invuln; this.flash = 0.09; this.hurtT = 0.28; this.anim.set('hurt', true); g.cam.shake(7 + n * 0.2); g.audio.play('hurt'); G.Input.rumble(0.8, 220); const a = from ? Math.atan2(this.y - from.y, this.x - from.x) : 0; this.vx += Math.cos(a) * 260; this.vy += Math.sin(a) * 260; g.fx.blood(this.x, this.y, 44, a, 7); g.hurtFlash = 1; }
+    if (!dot) { this.invuln = G.Config.player.invuln; this.flash = 0.09; this.hurtT = 0.28; this.anim.set('hurt', true); g.cam.shake(7 + n * 0.2); g.audio.play('hurt'); G.Input.rumble(0.8, 220); const a = from ? Math.atan2(this.y - from.y, this.x - from.x) : 0; this.vx += Math.cos(a) * 260; this.vy += Math.sin(a) * 260; g.fx.blood(this.x, this.y, 44, a, 7); g.hurtFlash = 1; if (this.perks.prickly) g.snacks.bang(this.x, this.y, G.Config.perks.prickly); }
     if (this.hp <= 0) this.die();
   }
   die() {
@@ -2755,7 +2825,7 @@ window.G = window.G || {};
       if (!this.boss && this.stagger <= 0 && ['walk', 'idle', 'stare', 'inhale'].includes(this.anim.state)) { this.anim.set('hurt', true); this.stagger = m > 2 ? 2.6 : 0.7; } else if (this.stagger <= 0 && m < 2 && this.anim.state === 'windup' && (o.knock || 0) > 85) { this.anim.set('hurt', true); this.stagger = 0.9; }
     }
     die(o) {
-      const g = this.g, E = G.Config.economy, by = o.by || g.me; this.killer = by; this.dead = true; if (this.bubble) { this.bubble = null; this.z = 0; } this.hp = 0; this.deathT = 0; this.anim.set('death', true); this.vx = this.vy = 0; if (by === g.me) g.stats.kills++; else G.Net.to(by.id, ['k', o.head ? 1 : 0]); g.audio.play('death_' + this.type, this.x);
+      const g = this.g, E = G.Config.economy, by = o.by || g.me; this.killer = by; this.dead = true; if (this.bubble) { this.bubble = null; this.z = 0; } this.hp = 0; this.deathT = 0; this.anim.set('death', true); this.vx = this.vy = 0; if (by === g.me) { g.stats.kills++; g.snacks.kill(o.head, this.x, this.y); } else G.Net.to(by.id, ['k', o.head ? 1 : 0, this.x | 0, this.y | 0]); g.audio.play('death_' + this.type, this.x);
       let p = this.def.kill * this.points; if (o.head) { p += E.headKillBonus; if (by === g.me) g.stats.heads++; g.fx.confetti(this.x, this.y, this.height * 0.8, 12); g.audio.play('ding', this.x); } if (o.blast) p += E.explosiveBonus;
       by.kills = (by.kills || []).filter(t => g.time - t < 0.7); by.kills.push(g.time); if (by.kills.length === 3) { p += E.multiKillBonus; g.fx.text(this.x, this.y - this.height - 26, 'TRIPLE!', '#ff8fd0', 24); }
       if (g.map.data.looks && this.lk?.id === 'comic' && Math.random() < 0.6) g.fx.text(this.x, this.y - this.height * 0.6, G.U.pick(['POW!', 'WHAM!', 'KRAK!', 'BOOM!', 'SPLAT!']), '#ffdf2e', 34);
@@ -2861,7 +2931,7 @@ G.Rounds = class {
     P.queue([...need].flatMap(k => P.monsterJobs(...k.split('/'))));
   }
   end() {
-    const g = this.g, E = G.Config.economy, b = E.roundBonus + E.roundBonusStep * (this.round - 1); this.phase = 'rest'; this.timer = G.Config.rounds.intermission; g.payAll(b); g.me.comeBack(); g.ui.banner('ROUND ' + this.round + ' SURVIVED', '+' + b + ' tickets. Shop while you can'); g.audio.play('round_end'); g.map.fadeDecals(); this.warm();
+    const g = this.g, E = G.Config.economy, b = E.roundBonus + E.roundBonusStep * (this.round - 1); this.phase = 'rest'; this.timer = G.Config.rounds.intermission; g.payAll(b); g.me.comeBack(); G.Prizes.round(g); if (this.round % G.Config.snacks.restock === 0) g.snacks.restock(); g.ui.banner('ROUND ' + this.round + ' SURVIVED', '+' + b + ' tickets. Shop while you can'); g.audio.play('round_end'); g.map.fadeDecals(); this.warm();
     if (this.round % G.Config.rounds.stampedeEvery === 0 && this.round % G.Config.boss.every) { const p = g.someone(); g.drops.spawn('ammo', p.x + 60, p.y); }
   }
 };
@@ -3147,7 +3217,7 @@ G.Interactions = class {
       case 'wonder': case 'gun': { const W = C.weapons[s.weapon], own = p.has(s.weapon); if (!own) return { label: `Buy ${W.name} (${W.kind})`, price: W.price, run: () => { p.give(s.weapon); g.audio.play(W.wonder ? 'wonder' : 'buy'); g.ui.banner(W.name.toUpperCase(), W.wonder ? 'Wonder weapon!' : W.kind); if (W.wonder) g.fx.confetti(p.x, p.y, 60, 30); } }; if (own.full) return { label: `${W.name}: ammo full`, blocked: true }; return { label: `Refill ${W.name}`, price: W.ammoPrice, run: () => { own.refill(); g.audio.play('buy'); } }; }
       case 'ammo': { const w = p.weapon; if (w.reserve === Infinity) return { label: `${w.def.name} never runs out. Swap weapon to refill it`, blocked: true }; if (w.full) return { label: `${w.def.name}: ammo full`, blocked: true }; return { label: `Refill ${w.def.name}`, price: w.def.ammoPrice, run: () => { w.refill(); g.audio.play('buy'); } }; }
       case 'heal': if (p.hp >= p.maxHp) return { label: 'Health is full', blocked: true }; return { label: 'Heal to full', price: C.economy.heal, run: () => { p.hp = p.maxHp; g.audio.play('heal'); g.fx.confetti(p.x, p.y, 60, 14); } };
-      case 'perk': { const k = C.perks[s.perk]; if (p.perks[s.perk]) return { label: `${k.name}: already yours`, blocked: true }; return { label: `${k.name}: ${k.desc}`, price: k.price, run: () => { p.perks[s.perk] = true; if (s.perk === 'taffy') { p.maxHp += 60; p.hp += 60; } g.audio.play('perk'); g.ui.banner(k.name.toUpperCase(), k.desc); g.fx.confetti(p.x, p.y, 60, 18); } }; }
+      case 'perk': { const k = C.perks[s.perk]; if (p.perks[s.perk]) return { label: `${k.name}: already yours`, blocked: true }; return { label: `${k.name}: ${k.desc}`, price: Math.round(k.price * G.Prizes.down('card') / 10) * 10, run: () => { p.gain(s.perk); g.audio.play('perk'); g.ui.banner(k.name.toUpperCase(), k.desc); g.fx.confetti(p.x, p.y, 60, 18); } }; }
       case 'punchup': { const w = p.weapon, U = C.punchUp; if (w.level >= U.maxLevel) return { label: `${w.def.name} is at full punch`, blocked: true }; return { label: `Punch up ${w.def.name} to level ${w.level + 1}`, price: U.prices[w.level], run: () => { w.level++; w.refill(); g.audio.play('perk'); g.cam.shake(6); g.ui.banner(`${w.def.name.toUpperCase()} +${w.level}`, 'More damage, bigger magazine'); g.fx.confetti(p.x, p.y, 60, 22); } }; }
     }
   }
@@ -3157,6 +3227,33 @@ G.Interactions = class {
     this.target = best; if (!best) return g.ui.prompt(null);
     const o = this.describe(best), ok = !o.blocked && g.economy.can(o.price); g.ui.prompt(o, ok);
     if (In.hit('interact')) { if (ok && g.economy.spend(o.price)) o.run(); else { g.audio.play('deny'); if (!o.blocked) g.ui.toast(`You need ${o.price - g.economy.points} more tickets`); } }
+  }
+};
+</script>
+<script>/* js/snacks.js */
+/* The snack machines and what their perks do. */
+window.G = window.G || {};
+G.Snacks = class {
+  constructor(game) { this.g = game; this.fires = []; this.bangs = []; this.menu = this.pick([]); }
+  pick(not) { const L = Object.keys(G.Config.perks).filter(k => G.Config.perks[k].snack && !not.includes(k)); return Array.from({ length: 3 }, () => L.splice(Math.random() * L.length | 0, 1)[0]); }
+  // put these three flavours in the machines
+  stock(menu) { if (!Array.isArray(menu) || menu.length !== 3 || !menu.every(k => G.Config.perks[k]?.snack)) return; this.menu = menu; for (const it of this.g.map.items) if (it.o?.slot !== undefined) { it.o.perk = menu[it.o.slot]; it.st = -1; } }
+  restock() { this.stock(this.pick(this.menu)); G.Net.put(['pk', this.menu], null); this.g.ui.toast('New flavours in the snack machines!', 2600); }
+  // damage from a perk always belongs to me, and never counts as a shot that hit
+  harm(e, n, ang, knock, seep) { const g = this.g; if (e.puppet) return G.Net.ask(['h', e.id, Math.round(n), Math.round(ang * 100) / 100, knock, 8, e.x | 0, e.y - 40 | 0]); const h = g.stats.hits, m = g.hitMark; e.takeDamage(n, { ang, knock, quiet: true, seep, x: e.x, y: e.y - 40, by: g.me }); g.stats.hits = h; g.hitMark = m; }
+  get tough() { return this.g.rounds.scaling().hp; }      // keeps up with the monsters
+  kill(head, x, y) { const p = this.g.me, C = G.Config.perks; if (p.perks.second && !p.dead) p.hp = Math.min(p.maxHp, p.hp + C.second.heal); if (head && p.perks.pop) this.bang(x, y, C.pop); }
+  bang(x, y, k) { this.bangs.push({ x, y, k, t: k.knock ? 0 : 0.09 }); }
+  blaze(p, ghost) { if (p.fireX !== undefined && Math.hypot(p.x - p.fireX, p.y - p.fireY) < 24) return; p.fireX = p.x; p.fireY = p.y; this.fires.push({ x: p.x, y: p.y + 2, t: G.Config.perks.hot.life, ghost, n: Math.random() * 9 }); if (this.fires.length > 130) this.fires.shift(); }
+  update(dt) {
+    const g = this.g, H = G.Config.perks.hot; if (this.bangs.length) { const now = this.bangs.filter(b => (b.t -= dt) <= 0); this.bangs = this.bangs.filter(b => b.t > 0); for (const b of now) this.burst(b); }
+    if (!this.fires.length) return; for (const f of this.fires) f.t -= dt; this.fires = this.fires.filter(f => f.t > 0); this.tick = (this.tick || 0) - dt; if (this.tick > 0) return; this.tick = H.every; const n = H.damage * this.tough;
+    for (const e of [...g.enemies.list]) { if (!e.hittable || e.z > 20) continue; const r = H.radius + e.def.body * e.scale * 0.5; if (this.fires.some(f => !f.ghost && Math.abs(f.x - e.x) < r && Math.hypot(f.x - e.x, (f.y - e.y) * 1.4) < r)) this.harm(e, n, 0, 0, true); }
+  }
+  burst({ x, y, k }) { const g = this.g; G.Net.hush_(() => { g.fx.ring(x, y, 24, k.radius, k.color, 0.4, 13); g.fx.ring(x, y, 24, k.radius * 0.6, '#fff', 0.28, 8); g.fx.confetti(x, y, 50, 12); if (!k.knock) g.fx.smoke(x, y, 40, 5, 14, '#ffe0a8'); g.cam.shake(5); g.audio.play('burst', x); }); const n = k.damage * this.tough; for (const e of [...g.enemies.list]) { if (!e.hittable) continue; const d = Math.hypot(e.x - x, e.y - y); if (d < k.radius + e.def.body) this.harm(e, n * (1 - 0.4 * Math.min(1, d / k.radius)), Math.atan2(e.y - y, e.x - x), k.knock || 160); } }
+  draw(c, t) {
+    for (const f of this.fires) { if (!this.g.cam.sees(f.x, f.y, 50)) continue; const k = Math.min(1, f.t * 1.6), s = k * (0.85 + Math.sin(t * 13 + f.n * 5) * 0.15); c.globalAlpha = 0.5 * k; c.fillStyle = '#1a0b08'; c.beginPath(); c.ellipse(f.x, f.y, 17, 7, 0, 0, 7); c.fill(); c.globalAlpha = 1; G.PropGlow(c, f.x, f.y - 10, 34 * s);
+      for (const [w, h, col] of [[11, 34, '#ff5a1f'], [7.5, 23, '#ffa02e'], [4, 13, '#fff0a0']]) { const lean = Math.sin(t * 9 + f.n * 3) * 5 * s; c.fillStyle = col; c.beginPath(); c.moveTo(f.x - w * s, f.y); c.quadraticCurveTo(f.x - w * s, f.y - h * 0.5 * s, f.x + lean, f.y - h * s); c.quadraticCurveTo(f.x + w * s, f.y - h * 0.5 * s, f.x + w * s, f.y); c.quadraticCurveTo(f.x, f.y + 5 * s, f.x - w * s, f.y); c.fill(); } }
   }
 };
 </script>
@@ -3170,7 +3267,7 @@ window.G = window.G || {};
     constructor(game) { this.g = game; this.list = []; }
     // p = {x, y, aim}, w = the gun, by = the player who gets the tickets
     fire(p, w, by) {
-      const d = w.def, act = { kind: d.wonder, w, by, hit: new Set(), t: 0, x: p.x + cos(p.aim) * 46, y: p.y + sin(p.aim) * 46, a: p.aim, power: 1 + w.level * G.Config.punchUp.damage }, g = this.g;
+      const d = w.def, act = { kind: d.wonder, w, by, hit: new Set(), t: 0, x: p.x + cos(p.aim) * 46, y: p.y + sin(p.aim) * 46, a: p.aim, power: (1 + w.level * G.Config.punchUp.damage) * (by === this.g.me ? G.Prizes.up('hands') : 1) }, g = this.g;
       if (g.map.col.blocksShot(act.x, act.y)) { act.x = p.x; act.y = p.y; }
       g.fx.add({ type: 'flash', x: act.x, y: act.y, z: LIFT, rot: p.aim, size: 20, life: 0.08 });
       if (d.wonder === 'cyclone') this.list.push({ ...act, life: d.life, tick: 0 });
@@ -3257,7 +3354,7 @@ window.G = window.G || {};
    Players talk to each other directly (WebRTC). A free public PeerJS server only introduces them, by room code. */
 window.G = window.G || {};
 (() => {
-  const U = G.U, PROTO = 3, $ = id => document.getElementById(id), LETTERS = 'BCDFGHJKLMNPQRSTVWXZ', pick = n => Array.from({ length: n }, () => LETTERS[Math.random() * LETTERS.length | 0]).join('');
+  const U = G.U, PROTO = 4, $ = id => document.getElementById(id), LETTERS = 'BCDFGHJKLMNPQRSTVWXZ', pick = n => Array.from({ length: n }, () => LETTERS[Math.random() * LETTERS.length | 0]).join('');
   const clean = s => String(s ?? '').replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 12), num = (v, d = 0) => Number.isFinite(v) ? v : d;
   const STATES = ['emerge', 'idle', 'walk', 'windup', 'strike', 'recover', 'hurt', 'stare', 'inhale', 'scream', 'rev', 'charge', 'stunned', 'crouch', 'hop', 'land', 'throw', 'dive', 'swim', 'breach', 'tired', 'roar', 'death'];
 
@@ -3337,7 +3434,7 @@ window.G = window.G || {};
     holding(dt) { if (!this.host || !(this.waitT > 0)) return false; const slow = [...this.links.values()].filter(L => L.id !== undefined && !L.in); this.waitT -= dt; if (!slow.length) { this.waitT = 0; return false; } G.game.ui.toast(`Waiting for ${slow.map(L => this.nameOf(L.id)).join(' and ')}...`, 400); return true; },
     seatGuest(L) {
       const g = G.game, me = g.players.find(p => !p.dead) || g.me, late = g.rounds.round > 0, pos = late ? { x: me.x + 40, y: me.y + 20 } : this.seat(L.id); g.map.col.resolve(pos, 16); g.players = g.players.filter(p => p.id !== L.id); g.players.push(new G.RemotePlayer(g, pos, L.id)); L.in = true; L.out = [];
-      const b = g.box; L.say({ t: 'init', x: pos.x, y: pos.y, doors: g.map.doors.flatMap((d, i) => d.opened ? [i] : []), box: [b.s.x, b.s.y, b.state, b.prize, b.user], drops: g.drops.list.map(d => [d.id, d.type, d.x, d.y, d.t]), round: g.rounds.round, points: late ? 500 + g.rounds.round * 150 : 0, need: g.rounds.need || [] }); if (late) this.shout(['say', this.nameOf(L.id) + ' joined']);
+      const b = g.box; L.say({ t: 'init', x: pos.x, y: pos.y, doors: g.map.doors.flatMap((d, i) => d.opened ? [i] : []), box: [b.s.x, b.s.y, b.state, b.prize, b.user], drops: g.drops.list.map(d => [d.id, d.type, d.x, d.y, d.t]), round: g.rounds.round, points: late ? 500 + g.rounds.round * 150 : 0, need: g.rounds.need || [], snacks: g.snacks.menu }); if (late) this.shout(['say', this.nameOf(L.id) + ' joined']);
     },
 
     /* ---------- messages in ---------- */
@@ -3364,13 +3461,13 @@ window.G = window.G || {};
       switch (m.t) {
         case 'p': return this.links.get('host')?.say({ t: 'q', at: m.at }); case 'who': this.roster = m.roster; this.map = m.map; return g.menus.lobby(); case 'bye': return this.lost('The host closed the room.');
         case 'start': if (!G.Maps[m.map]) return; this.want = m.map; this.synced = false; if (g.state !== 'loading') g.start(m.map); return; case 'lobby': return g.toLobby();
-        case 'init': { if (g.state !== 'playing') return; const p = g.me; p.x = m.x; p.y = m.y; for (const i of m.doors) if (!g.map.doors[i].opened) g.openDoor(i, true); const b = g.box; if (b.s.x !== m.box[0] || b.s.y !== m.box[1]) g.map.moveStation(b.s, m.box[0], m.box[1]); b.prize = m.box[3]; b.user = m.box[4]; b.set(m.box[2]); g.drops.list = m.drops.map(([id, type, x, y, t]) => ({ id, type, x, y, t })); g.rounds.round = m.round; if (m.points) g.economy.points = m.points; g.rounds.paint(m.need); g.cam.snap(p, g.map); this.synced = true; return; }
+        case 'init': { if (g.state !== 'playing') return; const p = g.me; p.x = m.x; p.y = m.y; for (const i of m.doors) if (!g.map.doors[i].opened) g.openDoor(i, true); const b = g.box; if (b.s.x !== m.box[0] || b.s.y !== m.box[1]) g.map.moveStation(b.s, m.box[0], m.box[1]); b.prize = m.box[3]; b.user = m.box[4]; b.set(m.box[2]); g.drops.list = m.drops.map(([id, type, x, y, t]) => ({ id, type, x, y, t })); g.rounds.round = m.round; if (m.points) g.economy.points = m.points; g.rounds.paint(m.need); g.snacks.stock(m.snacks); g.cam.snap(p, g.map); this.synced = true; return; }
         case 'ev': if (this.synced && g.state === 'playing') for (const a of m.L) this.hear(a);
       }
     },
     /* ---------- the host's world, applied on a guest ---------- */
     world([, , r, ppl, foes, ring, wave]) {
-      const g = G.game, R = g.rounds, was = R.phase; if (r[0] !== R.round) { R.round = r[0]; g.audio.setRound(R.round); R.progress(); } R.phase = r[1] ? 'wave' : 'rest'; R.timer = r[2] / 10; R.left = r[3]; if (r[4] && !(R.hushT > 0)) g.audio.duck(3.8); R.hushT = r[4] / 10; if (was === 'wave' && R.phase === 'rest') g.me.comeBack();
+      const g = G.game, R = g.rounds, was = R.phase; if (r[0] !== R.round) { R.round = r[0]; g.audio.setRound(R.round); R.progress(); } R.phase = r[1] ? 'wave' : 'rest'; R.timer = r[2] / 10; R.left = r[3]; if (r[4] && !(R.hushT > 0)) g.audio.duck(3.8); R.hushT = r[4] / 10; if (was === 'wave' && R.phase === 'rest') { g.me.comeBack(); G.Prizes.round(g); }
       const ids = new Set(); for (const a of ppl) { ids.add(a[0]); if (a[0] === this.id) continue; let p = g.players.find(q => q.id === a[0]); if (!p) g.players.push(p = new G.RemotePlayer(g, { x: a[1], y: a[2] }, a[0])); p.recv(a); } g.players = g.players.filter(p => p === g.me || ids.has(p.id));
       const T = Object.keys(G.Config.enemies), V = Object.keys(G.Config.variants), L = g.enemies.list, by = new Map(L.map(e => [e.id, e])); if (Math.abs(g.water.wave.t - wave) > 0.4) g.water.wave.t = wave;
       for (const a of foes) { let e = by.get(a[0]); if (!e) { e = new G.Enemy(g, T[a[1]], a[3], a[4], V[a[2]], { hp: 1, speed: 1, damage: 1 }); e.id = a[0]; e.puppet = true; e.scale = a[12] / 100; e.height = e.def.height * e.scale; L.push(e); if (e.boss && ring) g.boss.start(e, { x: ring[0], y: ring[1] }); } else by.delete(a[0]); e.recv(a, STATES[a[6]]); }
@@ -3381,7 +3478,7 @@ window.G = window.G || {};
       const g = G.game, k = a[0]; switch (k) {
         case 'fx': return g.fx[a[1]]?.(...a[2].map(v => v ?? undefined)); case 'au': return g.audio.play(a[1], a[2] ?? undefined); case 'dk': return g.audio.duck(a[1]); case 'sk': return this.shake(a[1], a[2] === null ? null : { x: a[2], y: a[3] }); case 'sp': return g.map.splat(...a[1]); case 'fade': return g.map.fadeDecals(); case 'wt': return g.water.splash(...a[1]); case 'ui': return g.ui[a[1]]?.(...a[2]); case 'say': return g.ui.toast(a[1]); case 'said': return g.ui.toast(this.nameOf(a[1]) + ' ' + ({ down: 'is down! Stand by them to help', up: 'is back up' }[a[2]] || ''), 2600);
         case 'hz': { const h = a[1]; if (h.who !== undefined) { h.owner = g.enemies.list.find(e => e.id === h.who); if (!h.owner) delete h.owner; } g.hazards.list.push({ ...h, t: 0 }); return; }
-        case 'hu': return g.me.hurt(a[1], a[2] === null ? null : { x: a[2], y: a[3] }, a[4]); case 'dz': return g.me.daze(a[1]); case 'pay': return g.economy.earn(a[1], a[2] ?? undefined, a[3], a[4] ?? undefined); case 'back': g.economy.points += a[1]; return; case 'k': g.stats.kills++; if (a[1]) g.stats.heads++; return;
+        case 'hu': return g.me.hurt(a[1], a[2] === null ? null : { x: a[2], y: a[3] }, a[4]); case 'dz': return g.me.daze(a[1]); case 'pay': return g.economy.earn(a[1], a[2] ?? undefined, a[3], a[4] ?? undefined); case 'back': g.economy.points += a[1]; return; case 'k': g.stats.kills++; if (a[1]) g.stats.heads++; g.snacks.kill(a[1], num(a[2], g.me.x), num(a[3], g.me.y)); return; case 'pk': return g.snacks.stock(a[1]);
         case 'pd': g.puddles.push({ x: a[1], y: a[2], r: a[3], t: a[4] }); return; case 'door': return g.openDoor(a[1]); case 'dr': g.drops.list.push({ id: a[1], type: a[2], x: a[3], y: a[4], t: 20 }); return g.audio.play('drop', a[3]); case 'tk': { const d = g.drops.list.find(q => q.id === a[1]); g.drops.list = g.drops.list.filter(q => q !== d); if (d) g.drops.apply(d); return; }
         case 'bx': return g.box.told(...a.slice(1)); case 'rb': return g.events.loose(a[1], a[2]); case 'ee': return g.events.wake(); case 'nx': g.rounds.need = a[1]; return g.rounds.paint(a[1]); case 'sh': return this.shotFrom(a); case 'over': return g.finish();
       }
@@ -3424,10 +3521,10 @@ window.G = window.G || {};
   G.RemotePlayer = class extends G.Player {
     constructor(game, pos, id) { super(game, pos); Object.assign(this, { id, coat: id, remote: true, name: Net.nameOf(id), fx: pos.x, fy: pos.y, tx: pos.x, ty: pos.y, k: 1, taim: 0 }); }
     recv(a) {
-      if (!Array.isArray(a) || a.length < 14 || !a.every(Number.isFinite)) return; const [, x, y, vx, vy, aim, hp, max, f, w, lv, rl, down, rev] = a; if (Math.hypot(x - this.x, y - this.y) > 260) { this.x = x; this.y = y; } this.fx = this.x; this.fy = this.y; this.tx = x; this.ty = y; this.k = 0; this.vx = vx; this.vy = vy; this.taim = aim / 100; this.hp = hp; this.maxHp = Math.max(1, max); this.moving = !!(f & 1); this.sprinting = !!(f & 2); const dead = !!(f & 4); this.perks.wick = !!(f & 8); if (f & 16) this.hurtT = 0.15; this.reloadK = rl / 100; this.down = down / 10; this.rev = rev / 100;
+      if (!Array.isArray(a) || a.length < 14 || !a.every(Number.isFinite)) return; const [, x, y, vx, vy, aim, hp, max, f, w, lv, rl, down, rev] = a; if (Math.hypot(x - this.x, y - this.y) > 260) { this.x = x; this.y = y; } this.fx = this.x; this.fy = this.y; this.tx = x; this.ty = y; this.k = 0; this.vx = vx; this.vy = vy; this.taim = aim / 100; this.hp = hp; this.maxHp = Math.max(1, max); this.moving = !!(f & 1); this.sprinting = !!(f & 2); const dead = !!(f & 4); this.perks.wick = !!(f & 8); this.perks.hot = !!(f & 32); if (f & 16) this.hurtT = 0.15; this.reloadK = rl / 100; this.down = down / 10; this.rev = rev / 100;
       if (dead !== this.dead) { this.dead = dead; this.anim.set(dead ? 'death' : 'idle', true); } const id = G.Config.weaponOrder[w] || 'revolver', W = this.weapons[0]; if (W.id !== id || W.level !== lv) { const n = new G.Weapon(id); n.level = U.clamp(lv | 0, 0, 3); this.weapons = [n]; this.slot = 0; }
     }
-    update(dt) { this.clock += dt; this.anim.update(dt); this.recoil = Math.max(0, this.recoil - dt * 8); this.hurtT = Math.max(0, this.hurtT - dt); this.furyT = Math.max(0, this.furyT - dt); this.k = Math.min(1.3, this.k + dt * G.Config.net.rate * 0.85); this.x = U.lerp(this.fx, this.tx, this.k); this.y = U.lerp(this.fy, this.ty, this.k); this.aim += U.angDiff(this.aim, this.taim) * (1 - Math.exp(-18 * dt)); const s = Math.hypot(this.vx, this.vy); this.stride += s * dt * 0.052; if (!this.dead) this.anim.set(this.moving ? this.sprinting ? 'run' : 'walk' : 'idle'); }
+    update(dt) { this.clock += dt; this.anim.update(dt); this.recoil = Math.max(0, this.recoil - dt * 8); this.hurtT = Math.max(0, this.hurtT - dt); this.furyT = Math.max(0, this.furyT - dt); this.k = Math.min(1.3, this.k + dt * G.Config.net.rate * 0.85); this.x = U.lerp(this.fx, this.tx, this.k); this.y = U.lerp(this.fy, this.ty, this.k); this.aim += U.angDiff(this.aim, this.taim) * (1 - Math.exp(-18 * dt)); const s = Math.hypot(this.vx, this.vy); this.stride += s * dt * 0.052; if (!this.dead) this.anim.set(this.moving ? this.sprinting ? 'run' : 'walk' : 'idle'); if (this.perks.hot && this.sprinting && this.moving && !this.dead) this.g.snacks.blaze(this, true); }
     hurt(n, from, dot) { if (this.dead) return; Net.to(this.id, ['hu', Math.round(n * 10) / 10, from ? from.x | 0 : null, from ? from.y | 0 : null, dot ? 1 : 0]); }
     daze(t) { Net.to(this.id, ['dz', t]); }
   };
@@ -3459,7 +3556,7 @@ G.UI = class {
     if (this.set('round', String(Math.max(1, r.round)))) this.pop('round'); if (this.set('points', g.economy.points.toLocaleString('en-US'))) this.pop('points'); this.set('kills', String(g.stats.kills));
     this.set('left', g.boss.up ? 'Boss fight!' : r.phase === 'rest' ? `Next round in ${Math.ceil(r.timer)}` : `${r.remaining} left`); this.width('hp', p.hp / p.maxHp); this.set('hp-num', String(Math.max(0, Math.ceil(p.hp)))); this.cls('hp', 'low', p.hp < p.maxHp * 0.32); this.width('stam', p.stamina / 100); this.cls('stam', 'tired', p.tired);
     this.set('gun', w.def.name + (w.level ? ' +' + w.level : '')); this.set('mag', String(w.ammo)); this.set('reserve', w.reserve === Infinity ? '∞' : String(w.reserve)); this.cls('mag', 'low', w.ammo <= w.magSize * 0.25); this.cls('ammo', 'reloading', p.reloadT > 0); this.width('reload-bar', p.reloadT > 0 ? p.reloadK : 0); this.cls('btn-swap', 'off', p.weapons.length < 2);
-    const pk = Object.keys(p.perks).filter(k => p.perks[k]).join(); if (this.c.pk !== pk) { this.c.pk = pk; this.$('perks').innerHTML = pk ? pk.split(',').map(k => `<i style="background:${G.Config.perks[k].color}" title="${G.Config.perks[k].name}">${{ taffy: '♥', fizz: '⟳', zoom: '»', wick: '✦' }[k]}</i>`).join('') : ''; }
+    const pk = Object.keys(p.perks).filter(k => p.perks[k]).join(); if (this.c.pk !== pk) { this.c.pk = pk; this.$('perks').innerHTML = pk ? pk.split(',').map(k => `<i style="background:${G.Config.perks[k].color}" title="${G.Config.perks[k].name}">${G.Config.perks[k].icon}</i>`).join('') : ''; }
     const b = []; if (g.economy.doubleT > 0) b.push('Double tickets ' + Math.ceil(g.economy.doubleT)); if (p.furyT > 0) b.push('Knockout ' + Math.ceil(p.furyT)); this.set('buffs', b.join('   '));
     this.team(); if (this.toastT && performance.now() > this.toastT) { this.toastT = 0; this.$('toast').classList.remove('on'); }
   }
@@ -3485,7 +3582,7 @@ G.Menus = class {
   constructor(game) {
     this.g = game; const $ = id => document.getElementById(id); this.current = 'menu'; this.back = 'menu';
     const on = (id, f) => $(id).addEventListener('click', () => { game.audio.unlock(); game.audio.play('click'); f(); });
-    on('b-new', () => { this.thumbs(); this.show('maps'); }); for (const k in G.Maps) on('m-' + k, () => { if (G.Settings.unlocked(k)) return game.start(k); game.audio.play('deny'); const e = $('m-' + k); e.classList.remove('nope'); void e.offsetWidth; e.classList.add('nope'); }); on('b-maps-back', () => this.show('menu')); on('b-how', () => this.show('how')); on('b-set', () => { this.back = 'menu'; this.show('settings'); }); on('b-get', () => { G.Install.refresh(); this.show('get'); }); on('b-get-back', () => this.show('menu')); on('b-install', () => G.Install.prompt()); on('b-how-back', () => this.show('menu')); on('b-set-back', () => this.show(this.back)); on('b-reset', () => { G.Settings.reset(); this.sync(); });
+    on('b-new', () => { this.thumbs(); this.show('maps'); }); for (const k in G.Maps) on('m-' + k, () => { if (G.Settings.unlocked(k)) return game.start(k); game.audio.play('deny'); const e = $('m-' + k); e.classList.remove('nope'); void e.offsetWidth; e.classList.add('nope'); }); on('b-maps-back', () => this.show('menu')); on('b-how', () => this.show('how')); on('b-set', () => { this.back = 'menu'; this.show('settings'); }); on('b-get', () => { G.Install.refresh(); this.show('get'); }); on('b-get-back', () => this.show('menu')); on('b-install', () => G.Install.prompt()); on('b-how-back', () => this.show('menu')); on('b-prize', () => { this.till = 'menu'; this.show('prizes'); }); on('b-over-prize', () => { this.till = 'over'; this.show('prizes'); }); on('b-prize-back', () => this.show(this.till)); this.counter(); on('b-set-back', () => this.show(this.back)); on('b-reset', () => { G.Settings.reset(); this.sync(); });
     on('b-resume', () => game.resume()); on('b-pset', () => { this.back = 'pause'; this.show('settings'); }); on('b-restart', () => G.Net.on ? G.Net.launch() : game.start()); on('b-quit', () => { G.Net.leave(true); game.quit(); }); on('b-again', () => G.Net.on ? G.Net.launch() : game.start()); on('b-menu', () => { G.Net.leave(true); game.quit(); }); on('b-lobby', () => G.Net.regroup());
     on('b-coop', () => this.coop()); on('b-coop-back', () => { G.Net.leave(true); this.show('menu'); }); on('b-host', () => this.connect(n => G.Net.open(n), 'Opening a room...')); on('b-join', () => { const code = this.code(); if (code.length !== 5) return this.note('Type the 5-letter code your friend gave you.'); this.connect(n => G.Net.join(code, n), 'Looking for the room...'); });
     on('b-start', () => G.Net.launch()); on('b-leave', () => { G.Net.leave(true); this.coop(); }); on('b-share', () => this.share()); $('in-code').addEventListener('input', () => { const c = this.code(); if ($('in-code').value !== c) $('in-code').value = c; }); $('in-code').addEventListener('keydown', e => { if (e.key === 'Enter') $('b-join').click(); });
@@ -3493,6 +3590,17 @@ G.Menus = class {
     for (const b of document.querySelectorAll('.screen button')) b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') game.audio.play('hover'); });
     this.fields = [...document.querySelectorAll('[data-set]')]; for (const f of this.fields) f.addEventListener('input', () => { G.Settings.set(f.dataset.set, f.type === 'checkbox' ? +f.checked : +f.value); this.sync(); });
     this.sync();
+  }
+  /* ---------- the Prize Counter ---------- */
+  counter() {
+    const Z = G.Prizes, L = G.Config.prizes, el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s !== undefined) e.textContent = s; return e; }, deal = (b, f) => b.addEventListener('click', () => { const A = this.g.audio; A.unlock(); const ok = f(); A.play(ok ? 'perk' : 'deny'); if (!ok) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); } this.till_(); });
+    this.goods = Object.keys(L.list).map(k => { const q = L.list[k], b = el('button', 'good'), i = el('i', '', q.icon), t = el('span', 'what'), n = el('b', '', q.name), s = el('span'), pips = el('span', 'pips'), price = el('span', 'price tok'); b.id = 'u-' + k; i.style.background = q.color; if (q.costs.length > 1) for (const _ of q.costs) pips.append(el('u')); t.append(n, s, pips); b.append(i, t, price); document.getElementById('upgrades').append(b); deal(b, () => Z.buy(k)); return { k, q, b, s, pips, price }; });
+    this.rack = Object.keys(L.coats).map(k => { const [name, cost, shade] = L.coats[k], b = el('button', 'coat'), i = el('i'), s = el('span'); b.id = 'c-' + k; i.style.background = `linear-gradient(100deg,${shade[0]} 45%,${shade[2]})`; b.append(i, el('b', '', name), s); document.getElementById('coats').append(b); deal(b, () => Z.dress(k)); return { k, cost, b, s }; });
+  }
+  till_() {
+    const Z = G.Prizes, say = n => n.toLocaleString('en-US'); document.getElementById('purse').textContent = document.getElementById('prize-n').textContent = say(Z.tokens);
+    for (const { k, q, b, s, pips, price } of this.goods) { const l = Z.level(k), cost = Z.cost(k), full = cost === undefined; s.textContent = q.say((full ? l : l + 1) * q.step); [...pips.children].forEach((u, i) => u.classList.toggle('on', i < l)); price.textContent = full ? 'Yours' : say(cost); price.classList.toggle('tok', !full); b.classList.toggle('full', full); b.classList.toggle('dear', !full && cost > Z.tokens); }
+    for (const { k, cost, b, s } of this.rack) { const own = Z.hasCoat(k), on = Z.wearing(k); s.textContent = on ? 'Wearing' : own ? 'Wear' : say(cost); s.className = own ? '' : 'tok'; b.classList.toggle('on', on); b.classList.toggle('dear', !own && cost > Z.tokens); }
   }
   /* ---------- playing together ---------- */
   code() { return document.getElementById('in-code').value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5); }
@@ -3514,6 +3622,7 @@ G.Menus = class {
   sync() { for (const f of this.fields) { const v = G.Settings.get(f.dataset.set); if (f.type === 'checkbox') f.checked = !!v; else { f.value = v; f.nextElementSibling.textContent = Math.round(v * 100) + '%'; } } }
   show(id) {
     this.current = id; for (const s of document.querySelectorAll('.screen')) s.classList.toggle('on', s.id === id); document.body.classList.toggle('in-game', !id);
+    if (id === 'menu' || id === 'prizes') this.till_();
     if (id === 'menu') { const L = Object.keys(G.Maps).map(k => [k, G.Settings.best(k)]).sort((a, b) => b[1].round - a[1].round), [k, b] = L[0]; document.getElementById('best').textContent = b.round ? `Best night: round ${b.round} in ${G.Maps[k].name}` : 'Nobody has lasted a night yet'; }
     const on = G.Net.on; document.getElementById('b-restart').hidden = on && !G.Net.host; document.getElementById('b-again').hidden = on && !G.Net.host; document.getElementById('b-lobby').hidden = !(on && G.Net.host); document.getElementById('b-quit').textContent = document.getElementById('b-menu').textContent = on ? 'Leave the game' : 'Main menu';
     if (id && G.Input.pad) G.Input.focusFirst(); else if (id && !G.Input.touch) document.querySelector(`#${id} button`)?.focus({ preventScroll: true });
@@ -3528,7 +3637,7 @@ G.Menus = class {
       if (k === 'soggy') { put('palm', 34, 134, 0.62); put('guard', 246, 136, 0.62); } else if (k === 'zoo') { put('zoosign', 34, 140, 0.62, { v: 1 }); put('hay', 252, 138, 0.62, { v: 2 }); } else if (k === 'aquarium') { put('jellytank', 26, 142, 0.52, { v: 0 }); put('jellytank', 254, 142, 0.52, { v: 1 }); } else { put('tree', 32, 132, 0.6, { v: 0, face: 1 }); put('statue', 250, 138, 0.62); } put(prop, 140, y, q);
     }
   }
-  over(s, record) { const $ = id => document.getElementById(id), n = G.game.players.length; $('over-round').textContent = s.round; $('over-kills').textContent = s.kills; $('over-heads').textContent = s.heads; $('over-points').textContent = s.earned.toLocaleString('en-US'); $('over-acc').textContent = s.shots ? Math.min(100, Math.round(s.hits / s.shots * 100)) + '%' : '0%'; $('over-title').textContent = G.Net.on && n > 1 ? "That's all, folks" : "That's all, Wick"; $('over-line').textContent = G.Net.on && n > 1 ? 'The last flame went out in round' : 'Your flame went out in round'; $('over-note').textContent = G.Net.on ? G.Net.guest ? 'Waiting for the host to start another.' : 'Play again, or pick another park.' : record ? 'A new record!' : `Best night here: round ${G.Settings.best(this.g.mapKey).round}, ${G.Settings.best(this.g.mapKey).kills} kills`; this.show('over'); }
+  over(s, record) { const $ = id => document.getElementById(id), n = G.game.players.length; $('over-round').textContent = s.round; $('over-kills').textContent = s.kills; $('over-heads').textContent = s.heads; $('over-points').textContent = s.earned.toLocaleString('en-US'); $('over-tokens').textContent = '+' + (this.g.won || 0); $('over-acc').textContent = s.shots ? Math.min(100, Math.round(s.hits / s.shots * 100)) + '%' : '0%'; $('over-title').textContent = G.Net.on && n > 1 ? "That's all, folks" : "That's all, Wick"; $('over-line').textContent = G.Net.on && n > 1 ? 'The last flame went out in round' : 'Your flame went out in round'; $('over-note').textContent = G.Net.on ? G.Net.guest ? 'Waiting for the host to start another.' : 'Play again, or pick another park.' : record ? 'A new record!' : `Best night here: round ${G.Settings.best(this.g.mapKey).round}, ${G.Settings.best(this.g.mapKey).kills} kills`; this.show('over'); }
 
   // sunburst, hills, rides, and the cast coming up behind the fence
   drawTitle(c, W, H, t) {
@@ -3545,7 +3654,7 @@ G.Menus = class {
     const fence = G.Paint.get('t/fence', () => G.Paint.bake([-2, -64, 306, 70], 2, d => { for (let i = 0; i < 9; i++) { const x = i * 34, b = i === 4; I.begin(i * 5); I.poly(d, [[x, 68], [x + 30, 68], [x + 30, -34 + (b ? 30 : 0)], [x + 15, -52 + (b ? 18 : 0)], [x, -34 + (b ? 44 : 0)]], ['#a5493f', '#c79b42', '#4c84a0', '#c8bb9c'][i % 4], 4, 0.5); for (const k of [7, 15, 23]) I.line(d, [[x + k, 66], [x + k + 1, 10], [x + k, -24 + (b ? 34 : 0)]], 1.6, 'rgba(40,20,14,.45)'); } }, 'prop')); if (fence) for (let x = -10; x < w + 30; x += 306) { c.save(); c.translate(x, fy); G.Paint.put(c, fence); c.restore(); }
     else for (let x = -10, i = 0; x < w + 30; x += 34, i++) { I.begin(i * 5); const b = i % 9 === 4; I.poly(c, [[x, h + 10], [x + 30, h + 10], [x + 30, fy - 34 + (b ? 30 : 0)], [x + 15, fy - 52 + (b ? 18 : 0)], [x, fy - 34 + (b ? 44 : 0)]], ['#ff6b5e', '#ffd23f', '#4fb8e8', '#fff4dc'][i % 4], 4, 0.5); }
     // our hero, holding the door shut
-    c.save(); c.translate(mid + (port ? 0 : 0), h * 0.995); c.scale(port ? 1.5 : 1.75, port ? 1.5 : 1.75); const mx = Math.sin(t * 0.6); G.Art.player(c, { anim: { state: 'idle', k: 0 }, hp: 100, maxHp: 100, aim: mx > 0 ? -0.15 + Math.sin(t) * 0.1 : Math.PI + 0.15 - Math.sin(t) * 0.1, clock: t, stride: 0, moving: false, vx: 0, vy: 0, recoil: 0, reloadK: 0, hurtT: 0, flash: 0, weapon: { id: 'shotgun', level: 0 }, perks: {} }, 'live'); c.restore();
+    c.save(); c.translate(mid + (port ? 0 : 0), h * 0.995); c.scale(port ? 1.5 : 1.75, port ? 1.5 : 1.75); const mx = Math.sin(t * 0.6); G.Art.player(c, { anim: { state: 'idle', k: 0 }, hp: 100, maxHp: 100, aim: mx > 0 ? -0.15 + Math.sin(t) * 0.1 : Math.PI + 0.15 - Math.sin(t) * 0.1, clock: t, stride: 0, moving: false, vx: 0, vy: 0, recoil: 0, reloadK: 0, hurtT: 0, flash: 0, weapon: { id: 'shotgun', level: 0 }, perks: {}, coat: G.Prizes.coat }, 'live'); c.restore();
     c.restore(); G.game.vignette(c, W, H, 0.55 + dark * 0.12); G.game.grain(c, W, H, 0.09);
   }
 };
@@ -3575,8 +3684,9 @@ G.Game = class {
     setTimeout(go, first ? 60 : 0);
   }
   build() {
-    G.Paint.jobs.length = 0; const D = G.Maps[this.mapKey], K = G.GameMap.grounds; if (!K.has(D)) { this.map = null; for (const o of K.values()) o.cv.width = 1; K.clear(); for (const k of [...G.Paint.cache.keys()]) if (/^[pfv]\//.test(k) || (k[0] === 'm' && k[1] === '/' && !this.belongs(k.split('/')[1], D))) G.Paint.cache.delete(k); for (const k of [...G.Paint.cache.keys()]) if (k.startsWith('k/')) G.Paint.cache.delete(k); } this.map = new G.GameMap(D); this.water = new G.Water(this); this.audio.tune = D.tune; this.audio.ambient = D.ambient; this.gloom = D.gloom || 0; this.nightTint = D.night || [122, 104, 156]; this.players = []; this.player = this.me = new G.Player(this, G.Net.on ? G.Net.seat(G.Net.id) : this.map.data.start); this.players.push(this.me); G.Net.tap = false; G.Net.at = null; this.enemies = new G.EnemyManager(this); this.bullets = new G.Bullets(this); this.wonders = new G.Wonders(this); this.fx = new G.Particles(this); this.economy = new G.Economy(this); this.rounds = new G.Rounds(this); this.drops = new G.Drops(this); this.map.g = this; this.events = new G.ParkEvents(this); this.hazards = new G.Hazards(this); this.boss = new G.Boss(this); this.box = new G.LuckyBox(this); this.audio.setBoss(false); this.actions = new G.Interactions(this); G.Net.wire(this);
-    this.worlds = new G.Worlds(this); this.puddles = []; this.stats = { kills: 0, heads: 0, shots: 0, hits: 0 }; this.time = 0; this.hitStop = 0; this.dizzy = 0; this.hurtFlash = 0; this.whiteout = 0; this.hitMark = 0; this.overT = 0; this.rot = 0; this.iris = 0; G.Input.clear(); this.cam.snap(this.player, this.map); this.ui.reset(); }
+    G.Prizes.settle(this, true); this.won = this.wonKills = 0;
+    G.Paint.jobs.length = 0; const D = G.Maps[this.mapKey], K = G.GameMap.grounds; if (!K.has(D)) { this.map = null; for (const o of K.values()) o.cv.width = 1; K.clear(); for (const k of [...G.Paint.cache.keys()]) if (/^[pfv]\//.test(k) || (k[0] === 'm' && k[1] === '/' && !this.belongs(k.split('/')[1], D))) G.Paint.cache.delete(k); for (const k of [...G.Paint.cache.keys()]) if (k.startsWith('k/')) G.Paint.cache.delete(k); } this.snacks = new G.Snacks(this); this.map = new G.GameMap(D, this.snacks.menu); this.water = new G.Water(this); this.audio.tune = D.tune; this.audio.ambient = D.ambient; this.gloom = D.gloom || 0; this.nightTint = D.night || [122, 104, 156]; this.players = []; this.player = this.me = new G.Player(this, G.Net.on ? G.Net.seat(G.Net.id) : this.map.data.start); this.players.push(this.me); G.Net.tap = false; G.Net.at = null; this.enemies = new G.EnemyManager(this); this.bullets = new G.Bullets(this); this.wonders = new G.Wonders(this); this.fx = new G.Particles(this); this.economy = new G.Economy(this); this.rounds = new G.Rounds(this); this.drops = new G.Drops(this); this.map.g = this; this.events = new G.ParkEvents(this); this.hazards = new G.Hazards(this); this.boss = new G.Boss(this); this.box = new G.LuckyBox(this); this.audio.setBoss(false); this.actions = new G.Interactions(this); G.Net.wire(this);
+    this.worlds = new G.Worlds(this); this.puddles = []; this.stats = { kills: 0, heads: 0, shots: 0, hits: 0 }; this.time = 0; this.hitStop = 0; this.sample = G.Prizes.equip(this.me, this); this.dizzy = 0; this.hurtFlash = 0; this.whiteout = 0; this.hitMark = 0; this.overT = 0; this.rot = 0; this.iris = 0; G.Input.clear(); this.cam.snap(this.player, this.map); this.ui.reset(); }
   // does this monster ever turn up in this park? If not, its pictures can go
   belongs(type, D) { return type in G.Config.rounds.weights || type === 'butcher' || type in (D.weights || {}) || [D.boss || 'giggles'].flat().includes(type); }
   /* ---------- one player or three ---------- */
@@ -3591,12 +3701,12 @@ G.Game = class {
   begin() {
     if (G.Net.guest && G.Net.want && G.Net.want !== this.mapKey) { this.state = 'menu'; return this.start(G.Net.want); }
     G.Paint.queue([...Object.keys(this.map.data.weights || {}), 'bloated', 'screamer', 'butcher'].flatMap(t => G.Paint.monsterJobs(t, null)));      // painted in the breaks, well before they first appear
-    G.Input.clear(); this.lastT = performance.now(); this.menus.show(null); this.state = 'playing'; this.audio.setMode('play'); this.audio.goal = this.audio.level = 0; this.ui.banner(this.map.data.name.toUpperCase(), this.map.data.intro || 'Something is under the paving. Get ready'); G.Net.ready();
+    G.Input.clear(); this.lastT = performance.now(); this.menus.show(null); this.state = 'playing'; this.audio.setMode('play'); this.audio.goal = this.audio.level = 0; this.ui.banner(this.map.data.name.toUpperCase(), this.map.data.intro || 'Something is under the paving. Get ready'); if (this.sample) this.ui.toast(`Free sample: ${G.Config.perks[this.sample].name}. ${G.Config.perks[this.sample].desc}`, 4200); G.Net.ready();
   }
   pause() { if (this.state !== 'playing' || this.ending) return; if (G.Net.on) { this.away = true; G.Input.clear(); this.menus.show('pause'); return; } this.state = 'paused'; G.Input.clear(); this.audio.setMode('pause'); this.menus.show('pause'); }
   autoPause() { if (!G.Net.on) this.pause(); }
   resume() { if (this.away) { this.away = false; G.Input.clear(); return this.menus.show(null); } if (this.state !== 'paused') return; G.Input.clear(); this.state = 'playing'; this.audio.setMode('play'); this.menus.show(null); }
-  quit() { this.away = this.ending = false; this.state = 'menu'; this.audio.setMode('menu'); this.menus.show('menu'); }
+  quit() { G.Prizes.settle(this, true); this.away = this.ending = false; this.state = 'menu'; this.audio.setMode('menu'); this.menus.show('menu'); }
   onPlayerDeath() { this.ending = true; this.overT = 3.1; this.audio.setMode('over'); this.ui.prompt(null); G.Input.releaseSticks(); }
 
   frame(t) {
@@ -3611,11 +3721,11 @@ G.Game = class {
     else if (this.state === 'paused' && In.hit('pause') && this.menus.current === 'pause') this.resume(); In.endFrame();
   }
   update(dt) {
-    this.time += dt; const p = this.player, N = G.Net, In = this.away ? G.Idle : G.Input; this.water.update(dt); p.update(dt, In); this.worlds.update(dt); for (const q of this.players) if (q !== p) q.update(dt); N.world_(() => this.enemies.update(dt)); this.bullets.update(dt); this.wonders.update(dt); this.fx.update(dt); this.economy.update(dt); this.drops.update(dt); this.events.update(dt); this.hazards.update(dt); N.world_(() => this.boss.update(dt)); this.box.update(dt);
+    this.time += dt; const p = this.player, N = G.Net, In = this.away ? G.Idle : G.Input; this.water.update(dt); p.update(dt, In); this.worlds.update(dt); for (const q of this.players) if (q !== p) q.update(dt); N.world_(() => this.enemies.update(dt)); this.bullets.update(dt); this.wonders.update(dt); this.snacks.update(dt); this.fx.update(dt); this.economy.update(dt); this.drops.update(dt); this.events.update(dt); this.hazards.update(dt); N.world_(() => this.boss.update(dt)); this.box.update(dt);
     if (!N.guest && !this.ending && !N.holding(dt)) { if (this.players.some(q => !q.dead)) N.world_(() => this.rounds.update(dt)); else if (N.on) this.finish(); } this.actions.update(In, dt);
     this.puddles = this.puddles.filter(q => { q.t -= dt; if (Math.hypot(p.x - q.x, (p.y - q.y) * 1.6) < q.r && q.t > 0.4) p.hurt(G.Config.bloatedBurst.puddleDps * dt, null, true); return q.t > 0; });
     this.dizzy = Math.max(0, this.dizzy - dt); this.hurtFlash = Math.max(0, this.hurtFlash - dt * 2.6); this.whiteout = Math.max(0, this.whiteout - dt); this.hitMark = Math.max(0, this.hitMark - dt); this.rot = G.U.damp(this.rot, G.U.clamp((this.rounds.round - 1) / 11, 0, 1), 0.5, dt); this.cam.update(dt, p.dead && N.on && p.down <= 0 && !this.ending ? this.players.find(q => !q.dead) || p : p, this.map, this.dizzy);      // out for the round: watch a friend
-    if (this.ending) { this.overT -= dt / 0.45; this.iris = G.U.clamp(1 - (this.overT - 0.1) / 1.3, 0, 1); if (this.overT <= 0) { this.state = 'over'; const s = { round: this.rounds.round, kills: this.stats.kills, points: this.economy.earned }; this.menus.over({ ...s, heads: this.stats.heads, earned: this.economy.earned, shots: this.stats.shots, hits: this.stats.hits }, !N.on && G.Settings.submitScore(s, this.mapKey)); } }
+    if (this.ending) { this.overT -= dt / 0.45; this.iris = G.U.clamp(1 - (this.overT - 0.1) / 1.3, 0, 1); if (this.overT <= 0) { this.state = 'over'; G.Prizes.settle(this, true); const s = { round: this.rounds.round, kills: this.stats.kills, points: this.economy.earned }; this.menus.over({ ...s, heads: this.stats.heads, earned: this.economy.earned, shots: this.stats.shots, hits: this.stats.hits }, !N.on && G.Settings.submitScore(s, this.mapKey)); } }
   }
 
   /* ---------- drawing ---------- */
@@ -3626,6 +3736,7 @@ G.Game = class {
     const cam = this.cam, m = this.map, p = this.player, hush = this.rounds.hushT > 0, T = this.time, x0 = cam.x - cam.w / 2 - 60, y0 = cam.y - cam.h / 2 - 60, vw = cam.w + 120, vh = cam.h + 120;
     c.fillStyle = m.data.base || '#25382a'; c.fillRect(0, 0, W, H); cam.apply(c, this.dpr); this.backdrop(c, x0, vw, T); const gs = m.gs, sx = Math.max(0, x0), sy = Math.max(0, y0), sw = Math.min(m.w, x0 + vw) - sx, sh = Math.min(m.h, y0 + vh) - sy;
     if (sw > 0 && sh > 0) { c.drawImage(m.ground, sx * gs, sy * gs, sw * gs, sh * gs, sx, sy, sw, sh); c.globalAlpha = 0.85; c.drawImage(m.decal, sx / 2, sy / 2, sw / 2, sh / 2, sx, sy, sw, sh); c.globalAlpha = 1; }
+    this.snacks.draw(c, T);
     for (const q of this.puddles) { G.Ink.begin(q.x | 0); c.globalAlpha = Math.min(1, q.t) * 0.85; G.Ink.blob(c, q.x, q.y, q.r, q.r * 0.6, '#7f8f2e', 3, 0, 3); G.Ink.blob(c, q.x - q.r * 0.2 + Math.sin(T * 3) * 6, q.y - 5, q.r * 0.3, q.r * 0.15, 'rgba(235,255,170,.5)', 0); for (let i = 0; i < 3; i++) { const b = (T * 0.8 + i / 3) % 1; G.Ink.blob(c, q.x + (i - 1) * q.r * 0.45, q.y + (i % 2) * 8, 6 * b, 5 * b, '#a3b548', 1.8); } c.globalAlpha = 1; }
     this.water.draw(c, T); this.events.draw(c, T); this.hazards.draw(c); this.wonders.under(c); this.boss.draw(c, T, false);
     const flick = o => !hush && Math.sin(T * 9 + o.x) + Math.sin(T * 23 + o.y) * 0.6 > -1.55 + this.rot * 1.1, env = { t: T, dt: this.state === 'playing' ? dt : 0, rot: this.rot, player: p, flicker: flick };
