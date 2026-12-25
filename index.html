@@ -126,6 +126,12 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
 #coach{position:fixed;left:50%;top:calc(14px + var(--t));transform:translate(-50%,-30px);opacity:0;pointer-events:none;z-index:4;width:min(440px,calc(100vw - 32px));background:var(--cream);border:4px solid var(--ink);border-radius:18px 22px 17px 24px;box-shadow:0 5px 0 var(--ink);padding:10px 16px 11px;transition:transform .25s cubic-bezier(.2,1.7,.4,1),opacity .2s}#coach.on{opacity:1;transform:translate(-50%,0)}.in-game #coach.on button{pointer-events:auto}body:not(.in-game) #coach{display:none}
 #coach p{font-size:21px;line-height:1.2;text-align:center}#coach p b{font:22px var(--show);color:var(--red)}#coach div{display:flex;justify-content:space-between;align-items:center;margin-top:7px}#coach i{display:inline-block;width:13px;height:13px;margin-right:6px;border:3px solid var(--ink);border-radius:50%;background:#fff}#coach i.on{background:var(--teal)}#coach button{font-size:17px;padding:5px 14px;min-height:38px;background:#fff;box-shadow:0 3px 0 var(--ink);border-width:3px}
 .touch #coach{top:calc(208px + var(--t))}@media(max-height:480px){.touch #coach,#coach{top:calc(8px + var(--t));width:min(360px,44vw);padding:7px 13px}#coach p{font-size:17px}#coach p b{font-size:18px}}
+/* a television: keep clear of the edges, and everything bigger because the sofa is far away */
+.xbox{--t:2.4vh;--b:2.4vh}.xbox #hud{left:2.2vw;right:2.2vw}.xbox #b-get{display:none}
+.tv #hud,.tv #prompt,.tv #coach,.tv #pad-note{zoom:1.4}.tv #menu,.tv .panel .card{zoom:1.35}
+.tv #maps.on,.tv #lobby.on,.tv #cast.on{grid-template-columns:minmax(0,1fr) min(560px,41vw)}.tv #park,.tv #party,.tv #hero-card,.tv #b-maps-back,.tv #b-cast-back{zoom:1.35}.tv #world>h2,.tv #troupe>h2{font-size:52px}
+#xbox-tip{position:fixed;left:50%;top:calc(10px + var(--t));transform:translate(-50%,-200px);transition:transform .3s;z-index:8;pointer-events:none;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:10px 22px 12px;text-align:center;width:max-content;max-width:92vw;font-size:22px;line-height:1.3;display:none}.xbox #xbox-tip{display:block}#xbox-tip.on{transform:translate(-50%,0)}#xbox-tip>b{display:block;font:26px var(--show);color:var(--red)}#xbox-tip span b{font:22px var(--show);font-weight:400}#xbox-tip i{display:inline-block;font-style:normal;background:var(--ink);color:#fff;border-radius:50%;width:30px;line-height:30px;font-size:17px}.tv #xbox-tip{zoom:1.3}body:has(#menu.on) #xbox-tip{top:33vh}body.tv:has(#menu.on) #xbox-tip{top:25.5vh}
+#keys{position:fixed;inset:0;z-index:9;display:none;place-items:center;background:rgba(20,10,18,.72)}#keys.on{display:grid}#keys .card{width:min(620px,94vw);padding:16px 20px 20px;gap:10px;display:grid}#keys-text{font:34px/1.2 var(--show);text-align:center;background:#fff;border:4px solid var(--ink);border-radius:12px;padding:4px 10px;letter-spacing:.06em}#keys-pad{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}#keys-pad button{padding:0;min-height:46px;font-size:22px;min-width:0}#keys-pad .wide{grid-column:span 3}#keys-pad .done{background:var(--teal);color:#fff}.pad #keys :focus{box-shadow:0 0 0 7px var(--red);outline:3px solid #fff;outline-offset:0}.tv #keys .card{zoom:1.35}
 </style>
 <script>window.GRINWOOD_SINGLE = true;</script>
 </head>
@@ -152,6 +158,8 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
   <button class="round-btn" id="btn-swap" data-act="next">Swap</button>
 </div>
 <div id="coach" role="status"><p id="coach-text"></p><div><span id="coach-dots"></span><button id="coach-skip">Skip</button></div></div>
+<div id="xbox-tip" role="status"><b>Playing on Xbox?</b><span>Hold the <b>Menu</b> button <i>&#9776;</i>, pick <b>Use game controls</b>, then press <b>A</b></span></div>
+<div id="keys" role="dialog" aria-labelledby="keys-title"><div class="card"><h2 id="keys-title"></h2><p id="keys-text"></p><div id="keys-pad"></div></div></div>
 <div id="pad-note" role="status"></div>
 <button id="prompt"><kbd>E</kbd><span id="prompt-label"></span><b id="prompt-price"></b></button>
 
@@ -173,7 +181,7 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
   <button id="b-prize-back">Back</button></div></section>
 
 <section class="screen panel" id="coop"><div class="card small"><h2>Play together</h2>
-  <p>Up to 3 players, each on their own phone or computer.</p>
+  <p>Up to 3 players, each on their own phone, computer or Xbox.</p>
   <p id="coop-note" class="note" role="status"></p>
   <input id="in-name" type="text" maxlength="12" placeholder="Your name" aria-label="Your name" autocomplete="off">
   <button id="b-host" class="big">Host a game</button>
@@ -200,7 +208,7 @@ input[type=text]{font:24px/1 var(--hand);width:100%;min-width:0;min-height:48px;
   <p>Every game wins you prize tokens, even when you lose. Spend them at the <b>Prize Counter</b> on upgrades you keep forever.</p>
   <p>With friends, choose <b>Play together</b>. If someone goes down, stand next to them for 3 seconds to get them up. Anyone still down comes back when the round ends.</p>
   <div class="cols"><div><h3>Computer</h3><dl><dt>WASD</dt><dd>Move</dd><dt>Mouse</dt><dd>Aim, click to shoot</dd><dt>Shift</dt><dd>Sprint</dd><dt>R</dt><dd>Reload</dd><dt>E</dt><dd>Buy or open</dd><dt>Q, wheel, numbers</dt><dd>Swap weapon</dd><dt>Esc</dt><dd>Pause</dd></dl></div>
-  <div><h3>Phone</h3><dl><dt>Left thumb</dt><dd>Move, push all the way to sprint</dd><dt>Right thumb</dt><dd>Aim and shoot</dd><dt>Reload, Swap</dt><dd>Buttons on the right</dd><dt>Yellow sign</dt><dd>Tap to buy or open</dd></dl></div><div><h3>Controller</h3><dl><dt>Left stick</dt><dd>Move</dd><dt>Right stick</dt><dd>Aim</dd><dt>Right trigger</dt><dd>Shoot</dd><dt>Left trigger</dt><dd>Sprint</dd><dt>A or ✕</dt><dd>Buy or open</dd><dt>X or □</dt><dd>Reload</dd><dt>Y, bumpers</dt><dd>Swap weapon</dd><dt>Start</dt><dd>Pause</dd></dl><p class="tip">Pair it in your Bluetooth settings, then press any button here.</p></div></div>
+  <div><h3>Phone</h3><dl><dt>Left thumb</dt><dd>Move, push all the way to sprint</dd><dt>Right thumb</dt><dd>Aim and shoot</dd><dt>Reload, Swap</dt><dd>Buttons on the right</dd><dt>Yellow sign</dt><dd>Tap to buy or open</dd></dl></div><div><h3>Controller</h3><dl><dt>Left stick</dt><dd>Move</dd><dt>Right stick</dt><dd>Aim</dd><dt>Right trigger</dt><dd>Shoot</dd><dt>Left trigger</dt><dd>Sprint</dd><dt>A or ✕</dt><dd>Buy or open</dd><dt>X or □</dt><dd>Reload</dd><dt>Y, bumpers</dt><dd>Swap weapon</dd><dt>Start or D-pad up</dt><dd>Pause</dd></dl><p class="tip">Pair it in your Bluetooth settings, then press any button here.</p></div></div>
   <p class="tip">Your flame is your health. When it burns low, find a pink heart machine.</p>
   <div class="row"><button id="b-teach" class="big">Practice round</button><button id="b-how-back">Back</button></div></div></section>
 
@@ -666,11 +674,12 @@ window.G = window.G || {};
    Standard layout: 0 bottom, 1 right, 2 left, 3 top, 4/5 bumpers, 6/7 triggers, 8 back, 9 start, 10/11 stick clicks, 12-15 d-pad. */
 window.G = window.G || {};
 (() => {
-  const In = G.Input, $ = id => document.getElementById(id), BACK = { how: 'b-how-back', get: 'b-get-back', settings: 'b-set-back', maps: 'b-maps-back', pause: 'b-resume', over: 'b-menu', prizes: 'b-prize-back', cast: 'b-cast-back' };
-  const PLAY = { 0: 'interact', 2: 'reload', 3: 'next', 5: 'next', 4: 'prev', 15: 'next', 14: 'prev', 9: 'pause', 8: 'pause' };
+  const In = G.Input, $ = id => document.getElementById(id), BACK = { how: 'b-how-back', get: 'b-get-back', settings: 'b-set-back', maps: 'b-maps-back', pause: 'b-resume', over: 'b-menu', prizes: 'b-prize-back', cast: 'b-cast-back', coop: 'b-coop-back' };
+  const PLAY = { 0: 'interact', 2: 'reload', 3: 'next', 5: 'next', 4: 'prev', 15: 'next', 14: 'prev', 9: 'pause', 8: 'pause', 12: 'pause' };
   Object.assign(In, {
     pad: false, padFire: false, padSprint: false, was: {}, active: -1, padAt: 0, navT: 0, navDir: '', keepOn: false, lock: null,
     setPad(on, gp) {
+      if (!on && this.typed) this.typeEnd();
       if (gp) { const s = gp.id.toLowerCase(), k = /054c|dualshock|dualsense|playstation|^wireless controller/.test(s) ? '✕' : /057e|nintendo|joy-con|^pro controller/.test(s) ? 'B' : 'A'; if (k !== this.face) { this.face = k; if (this.pad) document.querySelector('#prompt kbd').textContent = k; } }
       if (this.pad === on) return; this.pad = on; this.padFire = this.padSprint = false; this.move.x = this.move.y = this.move.mag = this.aim.mag = 0; document.body.classList.toggle('pad', on); document.querySelector('#prompt kbd').textContent = on ? this.face : 'E';
       if (on) { this.releaseSticks(); this.mouse.down = false; this.note('Controller ready'); if (G.game.state !== 'playing') this.focusFirst(); }
@@ -699,31 +708,55 @@ window.G = window.G || {};
         if (hit[10]) this.runT = !this.runT; if (k < 0.4) this.runT = false; this.padSprint = s.lt || !!s.on(1) || !!this.runT; this.padFire = s.rt; for (const i in PLAY) if (hit[i]) this.pressed.add(PLAY[i]);
       } else if (g.state !== 'loading') this.menu(s, hit, dt);
     },
-    sound() { const a = G.game.audio; a.unlock(); if (this.told) return; setTimeout(() => { if (!this.told && a.ctx && a.ctx.state !== 'running') { this.told = true; this.note(this.touch ? 'Tap the screen once to turn on sound' : 'Click once to turn on sound', 5000); } }, 700); },
+    sound() { const a = G.game.audio; a.unlock(); if (this.told) return; setTimeout(() => { if (!this.told && a.ctx && a.ctx.state !== 'running') { this.told = true; this.note(this.xbox ? 'No sound? Hold Menu, use browsing controls, and press A once' : this.touch ? 'Tap the screen once to turn on sound' : 'Click once to turn on sound', 5000); } }, 700); },
     // phones dim when nobody touches the glass
     wake(on) { if (on === this.keepOn) return; this.keepOn = on; if (on) navigator.wakeLock?.request('screen').then(l => { if (this.keepOn) this.lock = l; else l.release(); }).catch(() => { }); else { this.lock?.release().catch(() => { }); this.lock = null; } },
 
     /* ---- menus ---- */
-    spots() { const id = G.game.menus.current; return id ? [...document.querySelectorAll(`#${id} button, #${id} a.btn, #${id} input`)].filter(e => e.offsetParent !== null || e.getClientRects().length) : []; },
+    spots() { if (this.typed) return [...document.querySelectorAll('#keys button')]; const id = G.game.menus.current; return id ? [...document.querySelectorAll(`#${id} button, #${id} a.btn, #${id} input`)].filter(e => e.offsetParent !== null || e.getClientRects().length) : []; },
     focusFirst() { const L = this.spots(); if (!L.includes(document.activeElement)) L[0]?.focus({ preventScroll: true }); },
+    // a little keyboard for names and room codes
+    type(field) {
+      const K = $('keys'), code = field.id === 'in-code', max = code ? 5 : field.maxLength; this.typed = field; field.blur(); $('keys-title').textContent = code ? 'Room code' : 'Your name'; const pad = $('keys-pad'), add = (t, f, cls) => { const b = document.createElement('button'); b.textContent = t; b.className = cls || ''; b.addEventListener('click', f); pad.append(b); }, press = c => { if (field.value.length < max) this.fill(field, field.value + c); if (code && field.value.length >= max) document.getElementById('keys-done').focus(); };
+      pad.replaceChildren(); for (const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') add(c, () => press(code || !field.value || field.value.endsWith(' ') ? c : c.toLowerCase())); if (!code) add('Space', () => field.value && press(' '), 'wide'); add('Delete', () => this.fill(field, field.value.slice(0, -1)), 'wide'); add('Done', () => this.typeEnd(), 'wide done'); pad.lastChild.id = 'keys-done'; this.fill(field, code ? '' : field.value); K.classList.add('on'); pad.firstChild.focus({ preventScroll: true });
+    },
+    fill(field, v) { field.value = v; field.dispatchEvent(new Event('input', { bubbles: true })); $('keys-text').textContent = field.value || '\u00a0'; },
+    typeEnd() { const f = this.typed; if (!f) return; this.typed = null; $('keys').classList.remove('on'); (f.id === 'in-code' && f.value ? $('b-join') : f).focus({ preventScroll: true }); },
     menu(s, hit, dt) {
+      if (this.typed) { if (hit[1]) return this.typeEnd(); if (hit[2]) return this.fill(this.typed, this.typed.value.slice(0, -1)); if (hit[9]) return this.typeEnd(); }
       if (hit[1] || hit[8]) { const id = BACK[G.game.menus.current]; if (id) $(id).click(); return; }
       if (hit[9] && G.game.state === 'paused' && G.game.menus.current === 'pause') return G.game.resume();
       this.focusFirst(); const cur = document.activeElement, L = this.spots(); if (!L.includes(cur)) return;
-      if (hit[0] || hit[9]) return cur.type === 'range' ? undefined : cur.click();
+      if (hit[0] || hit[9]) return cur.type === 'range' ? undefined : cur.type === 'text' ? this.type(cur) : cur.click();
       const x = s.dx || (Math.abs(s.lx) > 0.55 && Math.abs(s.lx) > Math.abs(s.ly) ? Math.sign(s.lx) : 0), y = x ? 0 : s.dy || (Math.abs(s.ly) > 0.55 ? Math.sign(s.ly) : 0), dir = x + ',' + y; if (dir === '0,0') { this.navDir = ''; return; }
       if (dir !== this.navDir) { this.navDir = dir; this.navT = 0.38; } else { this.navT -= dt; if (this.navT > 0) return; this.navT = 0.11; }
       if (x && cur.type === 'range') { x > 0 ? cur.stepUp() : cur.stepDown(); cur.dispatchEvent(new Event('input', { bubbles: true })); return; }
       const box = e => (e.closest('label') || e).getBoundingClientRect(), c = box(cur), mx = c.left + c.width / 2, my = c.top + c.height / 2; let best = null, bd = 1e9;
       for (const e of L) { if (e === cur) continue; const r = box(e), dx = r.left + r.width / 2 - mx, dy = r.top + r.height / 2 - my, f = dx * x + dy * y; if (f < 8) continue; const gapX = Math.max(0, r.left - c.right, c.left - r.right), gapY = Math.max(0, r.top - c.bottom, c.top - r.bottom), side = x ? gapY : gapX, d = f + side * 5 + (x && gapX === 0 ? 1e5 : 0); if (d < bd) { bd = d; best = e; } }
-      if (best && bd < 1e5) { best.focus(); best.scrollIntoView({ block: 'nearest' }); G.game.audio.play('hover'); } else if (y) { const w = cur.closest('.screen'), was = w.scrollTop; w.scrollBy(0, y * 90); if (w.scrollTop === was && L.length > 1) { const n = L[L.indexOf(cur) + y]; if (n) { n.focus(); G.game.audio.play('hover'); } } }
+      if (best && bd < 1e5) { best.focus(); best.scrollIntoView({ block: 'nearest' }); G.game.audio.play('hover'); } else if (y && !this.typed) { const w = cur.closest('.screen'), was = w.scrollTop; w.scrollBy(0, y * 90); if (w.scrollTop === was && L.length > 1) { const n = L[L.indexOf(cur) + y]; if (n) { n.focus(); G.game.audio.play('hover'); } } }
     }
   });
   const vis = () => { if (!document.hidden && In.keepOn) { In.keepOn = false; } }; document.addEventListener('visibilitychange', vis);       // the lock drops when the page is hidden, so ask again
   // picking up anything else hands control back
   let last = null; addEventListener('pointermove', e => { if (!In.pad || e.pointerType !== 'mouse') return; if (!last) last = [e.clientX, e.clientY, performance.now()]; if (performance.now() - last[2] > 700) last = [e.clientX, e.clientY, performance.now()]; if (Math.hypot(e.clientX - last[0], e.clientY - last[1]) > 40) { last = null; In.setPad(false); } });
   addEventListener('pointerdown', () => In.pad && In.setPad(false), true);
-  addEventListener('keydown', () => { if (In.pad && performance.now() - In.padAt > 600) In.setPad(false); }, true);
+  addEventListener('keydown', e => { if (e.keyCode >= 195 && e.keyCode <= 218) return; if (In.pad && performance.now() - In.padAt > 600) In.setPad(false); }, true);
+})();
+</script>
+<script>/* js/xbox.js */
+/* Playing on an Xbox, in Microsoft Edge. It starts as a mouse cursor; holding the Menu button swaps it to game controls, and the game says so.
+   Pressing B may also mean "previous page" there, so that is caught. Add ?xbox to the address to see all this on a computer. */
+window.G = window.G || {};
+(() => {
+  const In = G.Input; In.xbox = /xbox/i.test(navigator.userAgent) || /[?&]xbox\b/.test(location.search); if (!In.xbox) return;
+  document.body.classList.add('xbox'); try { navigator.gamepadInputEmulation = 'gamepad'; } catch { /* not this version */ }
+  for (const f of document.querySelectorAll('input[type=text]')) f.inputMode = 'none';
+  const tv = () => document.body.classList.toggle('tv', innerHeight >= 860); tv(); addEventListener('resize', tv);
+  const hold = () => { try { history.pushState({ grinwood: 1 }, ''); } catch { /* embedded */ } }; hold();
+  addEventListener('popstate', () => { hold(); if (In.pad) return; const g = G.game; if (g?.state === 'playing') g.pause(); });
+  addEventListener('beforeunload', e => { if (G.game?.state === 'playing' || G.game?.state === 'paused') { e.preventDefault(); e.returnValue = ''; } });
+  // the sign stays up until a controller is really reaching the game
+  const tip = document.getElementById('xbox-tip'); setInterval(() => tip.classList.toggle('on', !In.pad), 400);
 })();
 </script>
 <script>/* js/camera.js */
